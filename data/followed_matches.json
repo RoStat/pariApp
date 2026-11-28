@@ -1,45 +1,5 @@
 [
  {
-  "event_id": 1322939,
-  "match": "Le Havre-Strasbourg",
-  "home": "Le Havre",
-  "away": "Strasbourg",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795895100,
-  "fin_ts": 1795894800
- },
- {
-  "event_id": 1322934,
-  "match": "Le Mans-Lille",
-  "home": "Le Mans",
-  "away": "Lille",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795895100,
-  "fin_ts": 1795894800
- },
- {
-  "event_id": 1322935,
-  "match": "Nice-Troyes",
-  "home": "Nice",
-  "away": "Troyes",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795895100,
-  "fin_ts": 1795894800
- },
- {
-  "event_id": 1322936,
-  "match": "Paris SG-Lorient",
-  "home": "Paris SG",
-  "away": "Lorient",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795895100,
-  "fin_ts": 1795894800
- },
- {
   "event_id": 1322938,
   "match": "Auxerre-Marseille",
   "home": "Auxerre",
