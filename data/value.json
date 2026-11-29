@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T18:15:01Z",
+ "updated_at": "2026-11-29T18:25:01Z",
  "min_value_pct": 3.0,
  "rows": [
   {
@@ -11,15 +11,15 @@
    "market": "1/N/2",
    "pick": "N",
    "cote_fdj": 3.4,
-   "p_juste": 0.2756,
-   "cote_juste": 3.63,
-   "value_pct": -6.29,
+   "p_juste": 0.278,
+   "cote_juste": 3.6,
+   "value_pct": -5.47,
    "mise_pct_bankroll": 0.0,
    "market_id": 36500857,
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36500857,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1322941,
@@ -29,35 +29,16 @@
    "fin_ts": 1795981200,
    "market": "Double chance",
    "pick": "1/N",
-   "cote_fdj": 1.31,
-   "p_juste": 0.6998,
-   "cote_juste": 1.43,
-   "value_pct": -8.33,
+   "cote_fdj": 1.32,
+   "p_juste": 0.695,
+   "cote_juste": 1.44,
+   "value_pct": -8.25,
    "mise_pct_bankroll": 0.0,
    "market_id": 36883192,
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36883192,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
-  },
-  {
-   "event_id": 1322941,
-   "match": "Lyon-Monaco",
-   "comp": "L1 McDonald's",
-   "start": "2026-11-29T19:45:00Z",
-   "fin_ts": 1795981200,
-   "market": "Double chance",
-   "pick": "1/2",
-   "cote_fdj": 1.26,
-   "p_juste": 0.7244,
-   "cote_juste": 1.38,
-   "value_pct": -8.73,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 36883192,
-   "pos": 3,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36883192,3&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1322941,
@@ -68,15 +49,34 @@
    "market": "1/N/2",
    "pick": "2",
    "cote_fdj": 3.0,
-   "p_juste": 0.3002,
-   "cote_juste": 3.33,
-   "value_pct": -9.94,
+   "p_juste": 0.305,
+   "cote_juste": 3.28,
+   "value_pct": -8.51,
    "mise_pct_bankroll": 0.0,
    "market_id": 36500857,
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36500857,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
+  },
+  {
+   "event_id": 1322941,
+   "match": "Lyon-Monaco",
+   "comp": "L1 McDonald's",
+   "start": "2026-11-29T19:45:00Z",
+   "fin_ts": 1795981200,
+   "market": "Double chance",
+   "pick": "1/2",
+   "cote_fdj": 1.26,
+   "p_juste": 0.722,
+   "cote_juste": 1.39,
+   "value_pct": -9.03,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36883192,
+   "pos": 3,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36883192,3&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "pre"
   },
   {
    "event_id": 1322941,
@@ -87,15 +87,15 @@
    "market": "1/N/2",
    "pick": "1",
    "cote_fdj": 2.1,
-   "p_juste": 0.4242,
-   "cote_juste": 2.36,
-   "value_pct": -10.92,
+   "p_juste": 0.417,
+   "cote_juste": 2.4,
+   "value_pct": -12.42,
    "mise_pct_bankroll": 0.0,
    "market_id": 36500857,
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36500857,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1322941,
@@ -105,16 +105,16 @@
    "fin_ts": 1795981200,
    "market": "Double chance",
    "pick": "N/2",
-   "cote_fdj": 1.51,
-   "p_juste": 0.5758,
-   "cote_juste": 1.74,
-   "value_pct": -13.05,
+   "cote_fdj": 1.5,
+   "p_juste": 0.583,
+   "cote_juste": 1.72,
+   "value_pct": -12.55,
    "mise_pct_bankroll": 0.0,
    "market_id": 36883192,
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36883192,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   }
  ],
  "picks": []
