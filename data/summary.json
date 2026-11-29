@@ -1,19 +1,12 @@
 {
- "offer_created_at": "2026-11-29T19:29:22Z",
- "fetched_at": "2026-11-29T19:35:29Z",
- "events_count": 15,
- "followed_count": 1,
- "next_followed_kickoffs": [
-  {
-   "match": "Lyon-Monaco",
-   "comp": "L1 McDonald's",
-   "start": "2026-11-29T19:45:00Z",
-   "fin": "2026-11-29T19:40:00Z"
-  }
- ],
+ "offer_created_at": "2026-11-29T19:39:12Z",
+ "fetched_at": "2026-11-29T19:45:29Z",
+ "events_count": 13,
+ "followed_count": 0,
+ "next_followed_kickoffs": [],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-11-29T19:35:30Z",
+ "updated_at": "2026-11-29T19:45:29Z",
  "picks_count": 0,
  "value_rows": 6,
  "last_snapshot_at": "2026-11-29T19:35:30Z",
