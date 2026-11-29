@@ -1,7 +1,7 @@
 {
- "offer_created_at": "2026-11-29T13:54:30Z",
- "fetched_at": "2026-11-29T14:00:15Z",
- "events_count": 23,
+ "offer_created_at": "2026-11-29T14:24:45Z",
+ "fetched_at": "2026-11-29T14:30:15Z",
+ "events_count": 22,
  "followed_count": 2,
  "next_followed_kickoffs": [
   {
@@ -19,7 +19,7 @@
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-11-29T14:00:16Z",
+ "updated_at": "2026-11-29T14:30:16Z",
  "picks_count": 0,
  "value_rows": 18,
  "last_snapshot_at": "2026-11-29T13:50:17Z",
