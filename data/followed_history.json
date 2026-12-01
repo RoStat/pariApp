@@ -1,40 +1,4 @@
 {
- "1320975": {
-  "match": "Lens-Toulouse",
-  "home": "Lens",
-  "away": "Toulouse",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795290300,
-  "fin_ts": 1795290000
- },
- "1320980": {
-  "match": "Lille-Lyon",
-  "home": "Lille",
-  "away": "Lyon",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795290300,
-  "fin_ts": 1795290000
- },
- "1320974": {
-  "match": "Monaco-Auxerre",
-  "home": "Monaco",
-  "away": "Auxerre",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795290300,
-  "fin_ts": 1795290000
- },
- "1320977": {
-  "match": "Strasbourg-Brest",
-  "home": "Strasbourg",
-  "away": "Brest",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795290300,
-  "fin_ts": 1795290000
- },
  "1320978": {
   "match": "Paris FC-Angers",
   "home": "Paris FC",
@@ -727,5 +691,68 @@
   "comp": "ChampionsLeague",
   "start_ts": 1796751900,
   "fin_ts": 1796751600
+ },
+ "1306927": {
+  "match": "AEK Athènes-Galatasaray",
+  "home": "AEK Athènes",
+  "away": "Galatasaray",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796760000,
+  "fin_ts": 1796759700
+ },
+ "1306924": {
+  "match": "AS Rome-Sporting",
+  "home": "AS Rome",
+  "away": "Sporting",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796760000,
+  "fin_ts": 1796759700
+ },
+ "1306923": {
+  "match": "Aston Villa-Paris SG",
+  "home": "Aston Villa",
+  "away": "Paris SG",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796760000,
+  "fin_ts": 1796759700
+ },
+ "1306928": {
+  "match": "Bayern Munich-Slavia Prague",
+  "home": "Bayern Munich",
+  "away": "Slavia Prague",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796760000,
+  "fin_ts": 1796759700
+ },
+ "1306929": {
+  "match": "FC Barcelone-Man. City",
+  "home": "FC Barcelone",
+  "away": "Man. City",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796760000,
+  "fin_ts": 1796759700
+ },
+ "1306926": {
+  "match": "Man. United-RB Leipzig",
+  "home": "Man. United",
+  "away": "RB Leipzig",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796760000,
+  "fin_ts": 1796759700
+ },
+ "1306925": {
+  "match": "Naples-Club Bruges",
+  "home": "Naples",
+  "away": "Club Bruges",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796760000,
+  "fin_ts": 1796759700
  }
 }
