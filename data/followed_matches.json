@@ -88,5 +88,25 @@
   "comp": "L1 McDonald's",
   "start_ts": 1796586300,
   "fin_ts": 1796586000
+ },
+ {
+  "event_id": 1306911,
+  "match": "Viking FK-Feyenoord",
+  "home": "Viking FK",
+  "away": "Feyenoord",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796751900,
+  "fin_ts": 1796751600
+ },
+ {
+  "event_id": 1306910,
+  "match": "Villarreal-Sabah FK",
+  "home": "Villarreal",
+  "away": "Sabah FK",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796751900,
+  "fin_ts": 1796751600
  }
 ]
