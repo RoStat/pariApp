@@ -178,5 +178,25 @@
   "comp": "ChampionsLeague",
   "start_ts": 1796760000,
   "fin_ts": 1796759700
+ },
+ {
+  "event_id": 1307208,
+  "match": "Betis Séville-Como 1907",
+  "home": "Betis Séville",
+  "away": "Como 1907",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796838300,
+  "fin_ts": 1796838000
+ },
+ {
+  "event_id": 1307207,
+  "match": "Slo.Bratislava-Shakht.Donetsk",
+  "home": "Slo.Bratislava",
+  "away": "Shakht.Donetsk",
+  "sport_key": "soccer_uefa_champs_league",
+  "comp": "ChampionsLeague",
+  "start_ts": 1796838300,
+  "fin_ts": 1796838000
  }
 ]
