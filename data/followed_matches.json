@@ -268,5 +268,25 @@
   "comp": "ChampionsLeague",
   "start_ts": 1796846400,
   "fin_ts": 1796846100
+ },
+ {
+  "event_id": 1307566,
+  "match": "Marseille-Celta Vigo",
+  "home": "Marseille",
+  "away": "Celta Vigo",
+  "sport_key": "soccer_uefa_europa_league",
+  "comp": "Europa League",
+  "start_ts": 1796924700,
+  "fin_ts": 1796924400
+ },
+ {
+  "event_id": 1307571,
+  "match": "Rennes-Dinamo Zagreb",
+  "home": "Rennes",
+  "away": "Dinamo Zagreb",
+  "sport_key": "soccer_uefa_europa_league",
+  "comp": "Europa League",
+  "start_ts": 1796924700,
+  "fin_ts": 1796924400
  }
 ]
