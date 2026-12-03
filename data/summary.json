@@ -1,8 +1,8 @@
 {
- "offer_created_at": "2026-12-03T19:44:44Z",
- "fetched_at": "2026-12-03T19:51:06Z",
- "events_count": 78,
- "followed_count": 29,
+ "offer_created_at": "2026-12-03T20:14:49Z",
+ "fetched_at": "2026-12-03T20:21:06Z",
+ "events_count": 79,
+ "followed_count": 31,
  "next_followed_kickoffs": [
   {
    "match": "Toulouse-Paris SG",
@@ -79,7 +79,7 @@
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-03T19:51:09Z",
+ "updated_at": "2026-12-03T20:21:09Z",
  "picks_count": 0,
  "value_rows": 6,
  "last_snapshot_at": "2026-11-29T19:35:30Z",

@@ -288,5 +288,25 @@
   "comp": "Europa League",
   "start_ts": 1796924700,
   "fin_ts": 1796924400
+ },
+ {
+  "event_id": 1307626,
+  "match": "Brighton Hove-Monaco",
+  "home": "Brighton Hove",
+  "away": "Monaco",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1796932800,
+  "fin_ts": 1796932500
+ },
+ {
+  "event_id": 1307619,
+  "match": "Lyon-Saint-Gilloise",
+  "home": "Lyon",
+  "away": "Saint-Gilloise",
+  "sport_key": "soccer_uefa_europa_league",
+  "comp": "Europa League",
+  "start_ts": 1796932800,
+  "fin_ts": 1796932500
  }
 ]
