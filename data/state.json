@@ -8,27 +8,12 @@
   "plan_error": "API-Football : plan: Free plans do not have access to this season, try from 2022 to 2024. \u2014 source indisponible : l'agent compositeur se rabat sur l'avis Pronosoft et une recherche web"
  },
  "usage": {
-  "remaining": 394,
-  "used": 106,
+  "remaining": 498,
+  "used": 2,
   "last": 2
  },
  "last_error": null,
  "done": {
-  "soccer_uefa_europa_conference_league|1795723200|pre": "2026-11-26T18:40:04Z",
-  "soccer_uefa_europa_league|1795723200|pre": "2026-11-26T18:40:04Z",
-  "soccer_uefa_europa_conference_league|1795723200|close": "2026-11-26T19:50:04Z",
-  "soccer_uefa_europa_league|1795723200|close": "2026-11-26T19:50:04Z",
-  "soccer_france_ligue_one|1795808700|pre": "2026-11-27T18:25:03Z",
-  "soccer_france_ligue_one|1795808700|close": "2026-11-27T19:35:03Z",
-  "soccer_france_ligue_one|1795882500|pre": "2026-11-28T14:55:05Z",
-  "soccer_france_ligue_one|1795882500|close": "2026-11-28T16:05:04Z",
-  "soccer_france_ligue_one|1795895100|pre": "2026-11-28T18:25:03Z",
-  "soccer_france_ligue_one|1795895100|close": "2026-11-28T19:35:03Z",
-  "soccer_france_ligue_one|1795960800|pre": "2026-11-29T12:40:04Z",
-  "soccer_france_ligue_one|1795960800|close": "2026-11-29T13:50:17Z",
-  "soccer_france_ligue_one|1795968900|pre": "2026-11-29T14:55:02Z",
-  "soccer_france_ligue_one|1795968900|close": "2026-11-29T16:05:02Z",
-  "soccer_france_ligue_one|1795981500|pre": "2026-11-29T18:25:01Z",
-  "soccer_france_ligue_one|1795981500|close": "2026-11-29T19:35:30Z"
+  "soccer_france_ligue_one|1796413500|pre": "2026-12-04T18:25:06Z"
  }
 }
