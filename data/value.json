@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T19:25:05Z",
+ "updated_at": "2026-12-04T19:35:05Z",
  "min_value_pct": 3.0,
  "rows": [
   {
@@ -8,18 +8,18 @@
    "comp": "L1 McDonald's",
    "start": "2026-12-04T19:45:00Z",
    "fin_ts": 1796413200,
-   "market": "1/N/2",
-   "pick": "N",
-   "cote_fdj": 5.4,
-   "p_juste": 0.191,
-   "cote_juste": 5.24,
-   "value_pct": 3.13,
-   "mise_pct_bankroll": 0.18,
-   "market_id": 36826778,
+   "market": "Double chance",
+   "pick": "N/2",
+   "cote_fdj": 1.09,
+   "p_juste": 0.8859,
+   "cote_juste": 1.13,
+   "value_pct": -3.44,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36993668,
    "pos": 2,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826778,2&adj_t=1toqzbnl&pr=0",
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36993668,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327222,
@@ -38,7 +38,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -57,45 +57,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37017382,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327214,
-   "match": "Toulouse-Paris SG",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-04T19:45:00Z",
-   "fin_ts": 1796413200,
-   "market": "Double chance",
-   "pick": "N/2",
-   "cote_fdj": 1.11,
-   "p_juste": 0.8542,
-   "cote_juste": 1.17,
-   "value_pct": -5.19,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 36993668,
-   "pos": 2,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36993668,2&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327214,
-   "match": "Toulouse-Paris SG",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-04T19:45:00Z",
-   "fin_ts": 1796413200,
-   "market": "1/N/2",
-   "pick": "1",
-   "cote_fdj": 6.5,
-   "p_juste": 0.1458,
-   "cote_juste": 6.86,
-   "value_pct": -5.21,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 36826778,
-   "pos": 1,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826778,1&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327217,
@@ -114,7 +76,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022925,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327216,
@@ -133,7 +95,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37023087,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327215,
@@ -152,7 +114,45 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022897,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
+  },
+  {
+   "event_id": 1327214,
+   "match": "Toulouse-Paris SG",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-04T19:45:00Z",
+   "fin_ts": 1796413200,
+   "market": "1/N/2",
+   "pick": "2",
+   "cote_fdj": 1.3,
+   "p_juste": 0.7186,
+   "cote_juste": 1.39,
+   "value_pct": -6.58,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36826778,
+   "pos": 3,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826778,3&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "close"
+  },
+  {
+   "event_id": 1327214,
+   "match": "Toulouse-Paris SG",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-04T19:45:00Z",
+   "fin_ts": 1796413200,
+   "market": "Double chance",
+   "pick": "1/2",
+   "cote_fdj": 1.12,
+   "p_juste": 0.8327,
+   "cote_juste": 1.2,
+   "value_pct": -6.73,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36993668,
+   "pos": 3,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36993668,3&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "close"
   },
   {
    "event_id": 1327216,
@@ -171,7 +171,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826845,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327215,
@@ -190,7 +190,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826823,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327221,
@@ -209,7 +209,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37063788,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327222,
@@ -228,7 +228,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37072033,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -247,7 +247,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826849,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327219,
@@ -258,15 +258,34 @@
    "market": "Double chance",
    "pick": "1/N",
    "cote_fdj": 1.23,
-   "p_juste": 0.7472,
+   "p_juste": 0.7467,
    "cote_juste": 1.34,
-   "value_pct": -8.09,
+   "value_pct": -8.16,
    "mise_pct_bankroll": 0.0,
    "market_id": 37022765,
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022765,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
+  },
+  {
+   "event_id": 1327219,
+   "match": "Strasbourg-Lorient",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-05T19:45:00Z",
+   "fin_ts": 1796499600,
+   "market": "1/N/2",
+   "pick": "N",
+   "cote_fdj": 3.3,
+   "p_juste": 0.278,
+   "cote_juste": 3.6,
+   "value_pct": -8.26,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36826875,
+   "pos": 2,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826875,2&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -285,7 +304,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826849,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327216,
@@ -304,7 +323,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37023087,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327217,
@@ -323,7 +342,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022925,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -342,45 +361,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37017382,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327214,
-   "match": "Toulouse-Paris SG",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-04T19:45:00Z",
-   "fin_ts": 1796413200,
-   "market": "Double chance",
-   "pick": "1/2",
-   "cote_fdj": 1.13,
-   "p_juste": 0.809,
-   "cote_juste": 1.24,
-   "value_pct": -8.58,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 36993668,
-   "pos": 3,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36993668,3&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327219,
-   "match": "Strasbourg-Lorient",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-05T19:45:00Z",
-   "fin_ts": 1796499600,
-   "market": "Double chance",
-   "pick": "1/2",
-   "cote_fdj": 1.26,
-   "p_juste": 0.725,
-   "cote_juste": 1.38,
-   "value_pct": -8.65,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 37022765,
-   "pos": 3,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022765,3&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327221,
@@ -399,7 +380,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37063788,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -418,7 +399,26 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37052842,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
+  },
+  {
+   "event_id": 1327219,
+   "match": "Strasbourg-Lorient",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-05T19:45:00Z",
+   "fin_ts": 1796499600,
+   "market": "Double chance",
+   "pick": "1/2",
+   "cote_fdj": 1.26,
+   "p_juste": 0.722,
+   "cote_juste": 1.39,
+   "value_pct": -9.03,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 37022765,
+   "pos": 3,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022765,3&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -437,26 +437,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826878,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327219,
-   "match": "Strasbourg-Lorient",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-05T19:45:00Z",
-   "fin_ts": 1796499600,
-   "market": "1/N/2",
-   "pick": "N",
-   "cote_fdj": 3.3,
-   "p_juste": 0.275,
-   "cote_juste": 3.64,
-   "value_pct": -9.24,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 36826875,
-   "pos": 2,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826875,2&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -475,7 +456,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37052842,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327216,
@@ -494,7 +475,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826845,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327222,
@@ -513,7 +494,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327215,
@@ -532,7 +513,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022897,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327221,
@@ -551,7 +532,26 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826879,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
+  },
+  {
+   "event_id": 1327214,
+   "match": "Toulouse-Paris SG",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-04T19:45:00Z",
+   "fin_ts": 1796413200,
+   "market": "1/N/2",
+   "pick": "N",
+   "cote_fdj": 5.35,
+   "p_juste": 0.1673,
+   "cote_juste": 5.98,
+   "value_pct": -10.51,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36826778,
+   "pos": 2,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826778,2&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -570,7 +570,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37017537,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327222,
@@ -589,7 +589,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37072033,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327221,
@@ -608,26 +608,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826879,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327219,
-   "match": "Strasbourg-Lorient",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-05T19:45:00Z",
-   "fin_ts": 1796499600,
-   "market": "1/N/2",
-   "pick": "1",
-   "cote_fdj": 1.88,
-   "p_juste": 0.4722,
-   "cote_juste": 2.12,
-   "value_pct": -11.22,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 36826875,
-   "pos": 1,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826875,1&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327222,
@@ -646,7 +627,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327217,
@@ -665,7 +646,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826847,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -684,26 +665,26 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826878,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
-   "event_id": 1327214,
-   "match": "Toulouse-Paris SG",
+   "event_id": 1327219,
+   "match": "Strasbourg-Lorient",
    "comp": "L1 McDonald's",
-   "start": "2026-12-04T19:45:00Z",
-   "fin_ts": 1796413200,
+   "start": "2026-12-05T19:45:00Z",
+   "fin_ts": 1796499600,
    "market": "1/N/2",
-   "pick": "2",
-   "cote_fdj": 1.33,
-   "p_juste": 0.6632,
-   "cote_juste": 1.51,
-   "value_pct": -11.79,
+   "pick": "1",
+   "cote_fdj": 1.88,
+   "p_juste": 0.4687,
+   "cote_juste": 2.13,
+   "value_pct": -11.89,
    "mise_pct_bankroll": 0.0,
-   "market_id": 36826778,
-   "pos": 3,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826778,3&adj_t=1toqzbnl&pr=0",
+   "market_id": 36826875,
+   "pos": 1,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826875,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327222,
@@ -722,7 +703,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37072033,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327217,
@@ -741,7 +722,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826847,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -760,7 +741,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37052842,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -779,7 +760,26 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826878,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
+  },
+  {
+   "event_id": 1327219,
+   "match": "Strasbourg-Lorient",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-05T19:45:00Z",
+   "fin_ts": 1796499600,
+   "market": "Double chance",
+   "pick": "N/2",
+   "cote_fdj": 1.64,
+   "p_juste": 0.5313,
+   "cote_juste": 1.88,
+   "value_pct": -12.87,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 37022765,
+   "pos": 2,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022765,2&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "close"
   },
   {
    "event_id": 1327216,
@@ -798,7 +798,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826845,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327215,
@@ -817,26 +817,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826823,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327219,
-   "match": "Strasbourg-Lorient",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-05T19:45:00Z",
-   "fin_ts": 1796499600,
-   "market": "Double chance",
-   "pick": "N/2",
-   "cote_fdj": 1.64,
-   "p_juste": 0.5278,
-   "cote_juste": 1.89,
-   "value_pct": -13.44,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 37022765,
-   "pos": 2,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022765,2&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -855,7 +836,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37017537,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -874,7 +855,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37053001,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327221,
@@ -893,7 +874,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37063788,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327215,
@@ -912,7 +893,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826823,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327219,
@@ -931,7 +912,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37023092,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327219,
@@ -942,15 +923,15 @@
    "market": "1/N/2",
    "pick": "2",
    "cote_fdj": 3.35,
-   "p_juste": 0.2528,
-   "cote_juste": 3.96,
-   "value_pct": -15.33,
+   "p_juste": 0.2533,
+   "cote_juste": 3.95,
+   "value_pct": -15.14,
    "mise_pct_bankroll": 0.0,
    "market_id": 36826875,
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826875,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327217,
@@ -969,7 +950,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826847,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -988,7 +969,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826849,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327219,
@@ -1007,7 +988,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37023092,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327220,
@@ -1026,7 +1007,7 @@
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37053001,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327221,
@@ -1045,7 +1026,7 @@
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826879,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327215,
@@ -1064,26 +1045,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022897,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
-  },
-  {
-   "event_id": 1327214,
-   "match": "Toulouse-Paris SG",
-   "comp": "L1 McDonald's",
-   "start": "2026-12-04T19:45:00Z",
-   "fin_ts": 1796413200,
-   "market": "Double chance",
-   "pick": "1/N",
-   "cote_fdj": 2.3,
-   "p_juste": 0.3368,
-   "cote_juste": 2.97,
-   "value_pct": -22.54,
-   "mise_pct_bankroll": 0.0,
-   "market_id": 36993668,
-   "pos": 1,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36993668,1&adj_t=1toqzbnl&pr=0",
-   "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327218,
@@ -1102,7 +1064,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37017382,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   },
   {
    "event_id": 1327216,
@@ -1121,7 +1083,26 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37023087,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
+  },
+  {
+   "event_id": 1327214,
+   "match": "Toulouse-Paris SG",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-04T19:45:00Z",
+   "fin_ts": 1796413200,
+   "market": "1/N/2",
+   "pick": "1",
+   "cote_fdj": 6.5,
+   "p_juste": 0.1141,
+   "cote_juste": 8.76,
+   "value_pct": -25.81,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36826778,
+   "pos": 1,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826778,1&adj_t=1toqzbnl&pr=0",
+   "reference": "pinnacle",
+   "snapshot": "close"
   },
   {
    "event_id": 1327217,
@@ -1140,28 +1121,27 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37022925,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
-  }
- ],
- "picks": [
+   "snapshot": "close"
+  },
   {
    "event_id": 1327214,
    "match": "Toulouse-Paris SG",
    "comp": "L1 McDonald's",
    "start": "2026-12-04T19:45:00Z",
    "fin_ts": 1796413200,
-   "market": "1/N/2",
-   "pick": "N",
-   "cote_fdj": 5.4,
-   "p_juste": 0.191,
-   "cote_juste": 5.24,
-   "value_pct": 3.13,
-   "mise_pct_bankroll": 0.18,
-   "market_id": 36826778,
-   "pos": 2,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826778,2&adj_t=1toqzbnl&pr=0",
+   "market": "Double chance",
+   "pick": "1/N",
+   "cote_fdj": 2.45,
+   "p_juste": 0.2814,
+   "cote_juste": 3.55,
+   "value_pct": -31.06,
+   "mise_pct_bankroll": 0.0,
+   "market_id": 36993668,
+   "pos": 1,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36993668,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "pre"
+   "snapshot": "close"
   }
- ]
+ ],
+ "picks": []
 }
