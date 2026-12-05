@@ -1,15 +1,5 @@
 [
  {
-  "event_id": 1327218,
-  "match": "Lille-Auxerre",
-  "home": "Lille",
-  "away": "Auxerre",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1796487300,
-  "fin_ts": 1796487000
- },
- {
   "event_id": 1327216,
   "match": "Lens-Le Havre",
   "home": "Lens",
