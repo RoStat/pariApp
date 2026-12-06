@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T18:15:02Z",
+ "updated_at": "2026-12-06T18:25:01Z",
  "min_value_pct": 3.0,
  "rows": [
   {
@@ -11,15 +11,15 @@
    "market": "1/N/2",
    "pick": "2",
    "cote_fdj": 3.6,
-   "p_juste": 0.2647,
-   "cote_juste": 3.78,
-   "value_pct": -4.71,
+   "p_juste": 0.2661,
+   "cote_juste": 3.76,
+   "value_pct": -4.19,
    "mise_pct_bankroll": 0.0,
    "market_id": 36826881,
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1327222,
@@ -28,17 +28,17 @@
    "start": "2026-12-06T19:45:00Z",
    "fin_ts": 1796586000,
    "market": "1/N/2",
-   "pick": "N",
-   "cote_fdj": 3.5,
-   "p_juste": 0.2647,
-   "cote_juste": 3.78,
-   "value_pct": -7.35,
+   "pick": "1",
+   "cote_fdj": 1.95,
+   "p_juste": 0.4706,
+   "cote_juste": 2.13,
+   "value_pct": -8.24,
    "mise_pct_bankroll": 0.0,
    "market_id": 36826881,
-   "pos": 2,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,2&adj_t=1toqzbnl&pr=0",
+   "pos": 1,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1327222,
@@ -49,15 +49,15 @@
    "market": "Double chance",
    "pick": "1/N",
    "cote_fdj": 1.25,
-   "p_juste": 0.7353,
+   "p_juste": 0.7339,
    "cote_juste": 1.36,
-   "value_pct": -8.09,
+   "value_pct": -8.27,
    "mise_pct_bankroll": 0.0,
    "market_id": 37072033,
    "pos": 1,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37072033,1&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1327222,
@@ -67,16 +67,16 @@
    "fin_ts": 1796586000,
    "market": "Double chance",
    "pick": "1/2",
-   "cote_fdj": 1.23,
-   "p_juste": 0.7353,
+   "cote_fdj": 1.24,
+   "p_juste": 0.7367,
    "cote_juste": 1.36,
-   "value_pct": -9.56,
+   "value_pct": -8.65,
    "mise_pct_bankroll": 0.0,
    "market_id": 37072033,
    "pos": 3,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37072033,3&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1327222,
@@ -85,17 +85,17 @@
    "start": "2026-12-06T19:45:00Z",
    "fin_ts": 1796586000,
    "market": "1/N/2",
-   "pick": "1",
-   "cote_fdj": 1.92,
-   "p_juste": 0.4706,
-   "cote_juste": 2.12,
-   "value_pct": -9.65,
+   "pick": "N",
+   "cote_fdj": 3.4,
+   "p_juste": 0.2633,
+   "cote_juste": 3.8,
+   "value_pct": -10.49,
    "mise_pct_bankroll": 0.0,
    "market_id": 36826881,
-   "pos": 1,
-   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,1&adj_t=1toqzbnl&pr=0",
+   "pos": 2,
+   "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=36826881,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   },
   {
    "event_id": 1327222,
@@ -114,7 +114,7 @@
    "pos": 2,
    "lien": "https://33xb.adj.st/betslip?bet_type=1&market_id=37072033,2&adj_t=1toqzbnl&pr=0",
    "reference": "pinnacle",
-   "snapshot": "close"
+   "snapshot": "pre"
   }
  ],
  "picks": []
