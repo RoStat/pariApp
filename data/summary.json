@@ -1,8 +1,8 @@
 {
- "offer_created_at": "2026-12-05T22:08:20Z",
- "fetched_at": "2026-12-05T22:15:34Z",
- "events_count": 42,
- "followed_count": 25,
+ "offer_created_at": "2026-12-06T11:23:45Z",
+ "fetched_at": "2026-12-06T11:28:08Z",
+ "events_count": 73,
+ "followed_count": 57,
  "next_followed_kickoffs": [
   {
    "match": "Troyes-Lyon",
@@ -79,7 +79,7 @@
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-05T22:15:35Z",
+ "updated_at": "2026-12-06T11:28:11Z",
  "picks_count": 0,
  "value_rows": 46,
  "last_snapshot_at": "2026-12-05T19:35:02Z",
@@ -91,5 +91,5 @@
  "dispo_status": "error",
  "dispo_matches": 0,
  "dispo_requests_today": 1,
- "dispo_error": "API-Football : plan: Free plans do not have access to this season, try from 2022 to 2024. — source indisponible : l'agent compositeur se rabat sur l'avis Pronosoft et une recherche web"
+ "dispo_error": "API-Football : plan: Free plans do not have access to this season, try from 2022 to 2024."
 }
