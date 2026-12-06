@@ -1,15 +1,5 @@
 [
  {
-  "event_id": 1327222,
-  "match": "Marseille-Nice",
-  "home": "Marseille",
-  "away": "Nice",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1796586300,
-  "fin_ts": 1796586000
- },
- {
   "event_id": 1306911,
   "match": "Viking FK-Feyenoord",
   "home": "Viking FK",
