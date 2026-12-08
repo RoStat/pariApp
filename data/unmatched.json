@@ -1,4 +1,17 @@
 {
- "updated_at": "2026-12-06T19:45:01Z",
- "rows": []
+ "updated_at": "2026-12-08T16:25:08Z",
+ "rows": [
+  {
+   "match": "AS Rome-Sporting",
+   "start": "2026-12-08T20:00:00Z",
+   "best_api": "AS Roma - Sporting Lisbon",
+   "score": 0.696
+  },
+  {
+   "match": "Lask Linz-Fenerbahce",
+   "start": "2026-12-09T20:00:00Z",
+   "best_api": "LASK - Fenerbahce",
+   "score": 0.615
+  }
+ ]
 }
