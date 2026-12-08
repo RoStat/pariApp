@@ -1,51 +1,9 @@
 {
- "offer_created_at": "2026-12-08T19:45:46Z",
- "fetched_at": "2026-12-08T19:50:01Z",
- "events_count": 109,
- "followed_count": 61,
+ "offer_created_at": "2026-12-08T19:53:17Z",
+ "fetched_at": "2026-12-08T20:00:01Z",
+ "events_count": 102,
+ "followed_count": 54,
  "next_followed_kickoffs": [
-  {
-   "match": "AEK Athènes-Galatasaray",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T20:00:00Z",
-   "fin": "2026-12-08T19:55:00Z"
-  },
-  {
-   "match": "AS Rome-Sporting",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T20:00:00Z",
-   "fin": "2026-12-08T19:55:00Z"
-  },
-  {
-   "match": "Aston Villa-Paris SG",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T20:00:00Z",
-   "fin": "2026-12-08T19:55:00Z"
-  },
-  {
-   "match": "Bayern Munich-Slavia Prague",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T20:00:00Z",
-   "fin": "2026-12-08T19:55:00Z"
-  },
-  {
-   "match": "FC Barcelone-Man. City",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T20:00:00Z",
-   "fin": "2026-12-08T19:55:00Z"
-  },
-  {
-   "match": "Man. United-RB Leipzig",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T20:00:00Z",
-   "fin": "2026-12-08T19:55:00Z"
-  },
-  {
-   "match": "Naples-Club Bruges",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T20:00:00Z",
-   "fin": "2026-12-08T19:55:00Z"
-  },
   {
    "match": "Betis Séville-Como 1907",
    "comp": "ChampionsLeague",
@@ -75,11 +33,53 @@
    "comp": "ChampionsLeague",
    "start": "2026-12-09T20:00:00Z",
    "fin": "2026-12-09T19:55:00Z"
+  },
+  {
+   "match": "Lens-Bodø/Glimt",
+   "comp": "ChampionsLeague",
+   "start": "2026-12-09T20:00:00Z",
+   "fin": "2026-12-09T19:55:00Z"
+  },
+  {
+   "match": "Liverpool-FC Porto",
+   "comp": "ChampionsLeague",
+   "start": "2026-12-09T20:00:00Z",
+   "fin": "2026-12-09T19:55:00Z"
+  },
+  {
+   "match": "PSV Eindhoven-Atl. Madrid",
+   "comp": "ChampionsLeague",
+   "start": "2026-12-09T20:00:00Z",
+   "fin": "2026-12-09T19:55:00Z"
+  },
+  {
+   "match": "Stuttgart-Lille",
+   "comp": "ChampionsLeague",
+   "start": "2026-12-09T20:00:00Z",
+   "fin": "2026-12-09T19:55:00Z"
+  },
+  {
+   "match": "Kairat Almaty-Uni.Craiova",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T15:30:00Z",
+   "fin": "2026-12-10T15:25:00Z"
+  },
+  {
+   "match": "AZ Alkmaar-Sturm Graz",
+   "comp": "Europa League",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Anderlecht-Hoffenheim",
+   "comp": "Europa League",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
   }
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-08T19:50:06Z",
+ "updated_at": "2026-12-08T20:00:05Z",
  "picks_count": 0,
  "value_rows": 84,
  "last_snapshot_at": "2026-12-08T19:50:05Z",
