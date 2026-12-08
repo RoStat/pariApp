@@ -1,21 +1,9 @@
 {
- "offer_created_at": "2026-12-08T17:31:50Z",
- "fetched_at": "2026-12-08T17:35:23Z",
- "events_count": 111,
- "followed_count": 63,
+ "offer_created_at": "2026-12-08T17:42:01Z",
+ "fetched_at": "2026-12-08T17:45:23Z",
+ "events_count": 109,
+ "followed_count": 61,
  "next_followed_kickoffs": [
-  {
-   "match": "Viking FK-Feyenoord",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T17:45:00Z",
-   "fin": "2026-12-08T17:40:00Z"
-  },
-  {
-   "match": "Villarreal-Sabah FK",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-08T17:45:00Z",
-   "fin": "2026-12-08T17:40:00Z"
-  },
   {
    "match": "AEK Athènes-Galatasaray",
    "comp": "ChampionsLeague",
@@ -75,11 +63,23 @@
    "comp": "ChampionsLeague",
    "start": "2026-12-09T20:00:00Z",
    "fin": "2026-12-09T19:55:00Z"
+  },
+  {
+   "match": "Dortmund-Inter Milan",
+   "comp": "ChampionsLeague",
+   "start": "2026-12-09T20:00:00Z",
+   "fin": "2026-12-09T19:55:00Z"
+  },
+  {
+   "match": "Lask Linz-Fenerbahce",
+   "comp": "ChampionsLeague",
+   "start": "2026-12-09T20:00:00Z",
+   "fin": "2026-12-09T19:55:00Z"
   }
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-08T17:35:28Z",
+ "updated_at": "2026-12-08T17:45:28Z",
  "picks_count": 0,
  "value_rows": 96,
  "last_snapshot_at": "2026-12-08T17:35:28Z",

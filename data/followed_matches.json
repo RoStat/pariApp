@@ -1,25 +1,5 @@
 [
  {
-  "event_id": 1306911,
-  "match": "Viking FK-Feyenoord",
-  "home": "Viking FK",
-  "away": "Feyenoord",
-  "sport_key": "soccer_uefa_champs_league",
-  "comp": "ChampionsLeague",
-  "start_ts": 1796751900,
-  "fin_ts": 1796751600
- },
- {
-  "event_id": 1306910,
-  "match": "Villarreal-Sabah FK",
-  "home": "Villarreal",
-  "away": "Sabah FK",
-  "sport_key": "soccer_uefa_champs_league",
-  "comp": "ChampionsLeague",
-  "start_ts": 1796751900,
-  "fin_ts": 1796751600
- },
- {
   "event_id": 1306927,
   "match": "AEK Athènes-Galatasaray",
   "home": "AEK Athènes",
