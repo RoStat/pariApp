@@ -1,13 +1,4 @@
 {
- "1322941": {
-  "match": "Lyon-Monaco",
-  "home": "Lyon",
-  "away": "Monaco",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1795981500,
-  "fin_ts": 1795981200
- },
  "1327214": {
   "match": "Toulouse-Paris SG",
   "home": "Toulouse",
