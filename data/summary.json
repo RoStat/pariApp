@@ -1,51 +1,9 @@
 {
- "offer_created_at": "2026-12-09T19:44:51Z",
- "fetched_at": "2026-12-09T19:50:45Z",
- "events_count": 100,
- "followed_count": 52,
+ "offer_created_at": "2026-12-09T19:54:56Z",
+ "fetched_at": "2026-12-09T20:00:46Z",
+ "events_count": 93,
+ "followed_count": 45,
  "next_followed_kickoffs": [
-  {
-   "match": "Arsenal-Real Madrid",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-09T20:00:00Z",
-   "fin": "2026-12-09T19:55:00Z"
-  },
-  {
-   "match": "Dortmund-Inter Milan",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-09T20:00:00Z",
-   "fin": "2026-12-09T19:55:00Z"
-  },
-  {
-   "match": "Lask Linz-Fenerbahce",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-09T20:00:00Z",
-   "fin": "2026-12-09T19:55:00Z"
-  },
-  {
-   "match": "Lens-Bodø/Glimt",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-09T20:00:00Z",
-   "fin": "2026-12-09T19:55:00Z"
-  },
-  {
-   "match": "Liverpool-FC Porto",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-09T20:00:00Z",
-   "fin": "2026-12-09T19:55:00Z"
-  },
-  {
-   "match": "PSV Eindhoven-Atl. Madrid",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-09T20:00:00Z",
-   "fin": "2026-12-09T19:55:00Z"
-  },
-  {
-   "match": "Stuttgart-Lille",
-   "comp": "ChampionsLeague",
-   "start": "2026-12-09T20:00:00Z",
-   "fin": "2026-12-09T19:55:00Z"
-  },
   {
    "match": "Kairat Almaty-Uni.Craiova",
    "comp": "Europa Conf.",
@@ -75,11 +33,53 @@
    "comp": "Europa Conf.",
    "start": "2026-12-10T17:45:00Z",
    "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Fribourg-Panathinaïkos",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Getafe-Inter Escaldes",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Hap.Beer Sheva-Juventus Turin",
+   "comp": "Europa League",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Iberia 1999-Etoile Rouge",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Jagiellonia-Crystal Palace",
+   "comp": "Europa League",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Kups-CSKA Sofia",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Lincoln FC-Midtjylland",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
   }
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-09T19:50:51Z",
+ "updated_at": "2026-12-09T20:00:51Z",
  "picks_count": 0,
  "value_rows": 36,
  "last_snapshot_at": "2026-12-09T19:50:51Z",
