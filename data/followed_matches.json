@@ -1,15 +1,5 @@
 [
  {
-  "event_id": 1307493,
-  "match": "Kairat Almaty-Uni.Craiova",
-  "home": "Kairat Almaty",
-  "away": "Uni.Craiova",
-  "sport_key": "soccer_uefa_europa_conference_league",
-  "comp": "Europa Conf.",
-  "start_ts": 1796916600,
-  "fin_ts": 1796916300
- },
- {
   "event_id": 1307576,
   "match": "AZ Alkmaar-Sturm Graz",
   "home": "AZ Alkmaar",

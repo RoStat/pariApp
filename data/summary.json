@@ -1,15 +1,9 @@
 {
- "offer_created_at": "2026-12-10T15:14:39Z",
- "fetched_at": "2026-12-10T15:20:01Z",
- "events_count": 93,
- "followed_count": 45,
+ "offer_created_at": "2026-12-10T15:24:39Z",
+ "fetched_at": "2026-12-10T15:30:02Z",
+ "events_count": 92,
+ "followed_count": 44,
  "next_followed_kickoffs": [
-  {
-   "match": "Kairat Almaty-Uni.Craiova",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T15:30:00Z",
-   "fin": "2026-12-10T15:25:00Z"
-  },
   {
    "match": "AZ Alkmaar-Sturm Graz",
    "comp": "Europa League",
@@ -75,11 +69,17 @@
    "comp": "Europa Conf.",
    "start": "2026-12-10T17:45:00Z",
    "fin": "2026-12-10T17:40:00Z"
+  },
+  {
+   "match": "Marseille-Celta Vigo",
+   "comp": "Europa League",
+   "start": "2026-12-10T17:45:00Z",
+   "fin": "2026-12-10T17:40:00Z"
   }
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-10T15:20:06Z",
+ "updated_at": "2026-12-10T15:30:06Z",
  "picks_count": 0,
  "value_rows": 112,
  "last_snapshot_at": "2026-12-10T15:20:06Z",
