@@ -1,85 +1,67 @@
 {
- "offer_created_at": "2026-12-10T19:44:06Z",
- "fetched_at": "2026-12-10T19:50:02Z",
- "events_count": 74,
- "followed_count": 26,
+ "offer_created_at": "2026-12-10T19:54:36Z",
+ "fetched_at": "2026-12-10T20:00:02Z",
+ "events_count": 57,
+ "followed_count": 9,
  "next_followed_kickoffs": [
   {
-   "match": "Aarhus GF-Twente",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Auxerre-Toulouse",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-11T19:45:00Z",
+   "fin": "2026-12-11T19:40:00Z"
   },
   {
-   "match": "Benfica-OFI Crète",
-   "comp": "Europa League",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Paris SG-Paris FC",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-12T16:15:00Z",
+   "fin": "2026-12-12T16:10:00Z"
   },
   {
-   "match": "Bournemouth-Viktoria Plzen",
-   "comp": "Europa League",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Angers-Strasbourg",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-12T19:45:00Z",
+   "fin": "2026-12-12T19:40:00Z"
   },
   {
-   "match": "Brighton Hove-Monaco",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Brest-Troyes",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-12T19:45:00Z",
+   "fin": "2026-12-12T19:40:00Z"
   },
   {
-   "match": "FC Thun-La Gantoise",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Le Havre-Le Mans",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-12T19:45:00Z",
+   "fin": "2026-12-12T19:40:00Z"
   },
   {
-   "match": "Hajduk Split-Nordsjaelland",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Nice-Lens",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-12T19:45:00Z",
+   "fin": "2026-12-12T19:40:00Z"
   },
   {
-   "match": "Hearts-BoracBanjaLuka",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Lorient-Lille",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-13T14:00:00Z",
+   "fin": "2026-12-13T13:55:00Z"
   },
   {
-   "match": "KS Egnatia-Kauno Zalgiris",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Rennes-Monaco",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-13T16:15:00Z",
+   "fin": "2026-12-13T16:10:00Z"
   },
   {
-   "match": "Lech Poznan-Ferencvaros",
-   "comp": "Europa League",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
-  },
-  {
-   "match": "Leverkusen-Besiktas",
-   "comp": "Europa League",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
-  },
-  {
-   "match": "Levski Sofia-Lillestrøm",
-   "comp": "Europa League",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
-  },
-  {
-   "match": "Lyon-Saint-Gilloise",
-   "comp": "Europa League",
-   "start": "2026-12-10T20:00:00Z",
-   "fin": "2026-12-10T19:55:00Z"
+   "match": "Lyon-Marseille",
+   "comp": "L1 McDonald's",
+   "start": "2026-12-13T19:45:00Z",
+   "fin": "2026-12-13T19:40:00Z"
   }
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-10T19:50:05Z",
+ "updated_at": "2026-12-10T20:00:04Z",
  "picks_count": 0,
  "value_rows": 110,
  "last_snapshot_at": "2026-12-10T19:50:05Z",
