@@ -1,85 +1,85 @@
 {
- "offer_created_at": "2026-12-10T17:30:45Z",
- "fetched_at": "2026-12-10T17:35:02Z",
- "events_count": 92,
- "followed_count": 44,
+ "offer_created_at": "2026-12-10T17:38:25Z",
+ "fetched_at": "2026-12-10T17:45:01Z",
+ "events_count": 74,
+ "followed_count": 26,
  "next_followed_kickoffs": [
   {
-   "match": "AZ Alkmaar-Sturm Graz",
-   "comp": "Europa League",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
-  },
-  {
-   "match": "Anderlecht-Hoffenheim",
-   "comp": "Europa League",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
-  },
-  {
-   "match": "Ararat Armenia-NEC Nimègue",
-   "comp": "Europa League",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
-  },
-  {
-   "match": "FC Copenhague-FC Lugano",
+   "match": "Aarhus GF-Twente",
    "comp": "Europa Conf.",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
   },
   {
-   "match": "Fribourg-Panathinaïkos",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
-  },
-  {
-   "match": "Getafe-Inter Escaldes",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
-  },
-  {
-   "match": "Hap.Beer Sheva-Juventus Turin",
+   "match": "Benfica-OFI Crète",
    "comp": "Europa League",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
   },
   {
-   "match": "Iberia 1999-Etoile Rouge",
-   "comp": "Europa Conf.",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
-  },
-  {
-   "match": "Jagiellonia-Crystal Palace",
+   "match": "Bournemouth-Viktoria Plzen",
    "comp": "Europa League",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
   },
   {
-   "match": "Kups-CSKA Sofia",
+   "match": "Brighton Hove-Monaco",
    "comp": "Europa Conf.",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
   },
   {
-   "match": "Lincoln FC-Midtjylland",
+   "match": "FC Thun-La Gantoise",
    "comp": "Europa Conf.",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
   },
   {
-   "match": "Marseille-Celta Vigo",
+   "match": "Hajduk Split-Nordsjaelland",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
+  },
+  {
+   "match": "Hearts-BoracBanjaLuka",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
+  },
+  {
+   "match": "KS Egnatia-Kauno Zalgiris",
+   "comp": "Europa Conf.",
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
+  },
+  {
+   "match": "Lech Poznan-Ferencvaros",
    "comp": "Europa League",
-   "start": "2026-12-10T17:45:00Z",
-   "fin": "2026-12-10T17:40:00Z"
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
+  },
+  {
+   "match": "Leverkusen-Besiktas",
+   "comp": "Europa League",
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
+  },
+  {
+   "match": "Levski Sofia-Lillestrøm",
+   "comp": "Europa League",
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
+  },
+  {
+   "match": "Lyon-Saint-Gilloise",
+   "comp": "Europa League",
+   "start": "2026-12-10T20:00:00Z",
+   "fin": "2026-12-10T19:55:00Z"
   }
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-10T17:35:06Z",
+ "updated_at": "2026-12-10T17:45:05Z",
  "picks_count": 0,
  "value_rows": 212,
  "last_snapshot_at": "2026-12-10T17:35:06Z",
