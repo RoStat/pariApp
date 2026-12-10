@@ -1,4 +1,11 @@
 {
- "updated_at": "2026-12-10T16:15:06Z",
- "rows": []
+ "updated_at": "2026-12-10T16:25:06Z",
+ "rows": [
+  {
+   "match": "NK Celje-Olympiakos",
+   "start": "2026-12-10T17:45:00Z",
+   "best_api": "NK Celje - Olympiakos Piraeus",
+   "score": 0.714
+  }
+ ]
 }
