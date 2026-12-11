@@ -1,15 +1,5 @@
 [
  {
-  "event_id": 1327422,
-  "match": "Auxerre-Toulouse",
-  "home": "Auxerre",
-  "away": "Toulouse",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1797018300,
-  "fin_ts": 1797018000
- },
- {
   "event_id": 1327417,
   "match": "Paris SG-Paris FC",
   "home": "Paris SG",
