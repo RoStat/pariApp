@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T16:28:05Z",
+ "generated_at": "2026-12-12T16:28:19Z",
  "offer_created_at": "2026-12-12T16:08:44Z",
  "author": "claude",
  "params": {
@@ -9,12 +9,13 @@
   "gmax": 2000
  },
  "notes": [
-  "Samedi soir : 10 matchs restants (17h30 à 20h00). « Mélange du soir » de midi conservé (encore jouable jusqu'à 17h25) ; il occupe 7 matchs, donc un seul nouveau ticket possible avec 1 match commun maximum.",
+  "Samedi soir : 10 matchs restants (17h30 à 20h00). « Mélange du soir » de midi conservé (encore jouable jusqu'à 17h25) ; il occupe 7 matchs, donc un seul nouveau ticket, court, possible avec 1 match commun maximum.",
   "Depuis midi, la victoire de Brest est passée à −9,5 % face à Pinnacle (sous le seuil de −8 %) : jambe du ticket conservé à connaître.",
   "Règle de risque appliquée : ni nul, ni doublé, aucune jambe au-dessus de 2,50. Gains sous la fourchette 200–2000 € : assumé.",
   "Aucun pari joueur : disponibilités non vérifiables (dispo en erreur)."
  ],
  "exclusions": [
+  "Le Havre–Le Mans : tout le match est à plus de 9 % sous Pinnacle (hors nul, interdit)",
   "Victoires sèches Strasbourg, Brest, Le Havre, Le Mans : valeur sous −8 % face à Pinnacle",
   "Tous les paris buteur/décisif : compositions non vérifiées"
  ],
@@ -190,9 +191,9 @@
   },
   {
    "id": "2026-12-12-2",
-   "name": "Quatre de 19h",
-   "style": "mélange",
-   "story": "Les trois matchs libres de la soirée plus Nice en jambe payée.",
+   "name": "Trio de 19h",
+   "style": "discipliné",
+   "story": "Deux matchs libres de la soirée plus Nice en jambe payée.",
    "legs": [
     {
      "event_id": 1327425,
@@ -237,27 +238,6 @@
      "why": "Côme à 1,49 à domicile, avis 2-1"
     },
     {
-     "event_id": 1327424,
-     "match": "Le Havre-Le Mans",
-     "comp": "L1 McDonald's",
-     "start": "2026-12-12T19:45:00Z",
-     "start_ts": 1797104700,
-     "fin_ts": 1797104400,
-     "mk": "OU25",
-     "market": "Plus/Moins 2,5",
-     "pick": "Moins 2.5",
-     "type": "total",
-     "label": "−2,5 buts dans le match",
-     "market_id": 37223162,
-     "pos": 2,
-     "cote": 1.72,
-     "player": null,
-     "team": null,
-     "line": null,
-     "value_pct": -11.58,
-     "why": "Le Havre–Le Mans fermé (moins de 2,5 à 1,72), avis 1-1"
-    },
-    {
      "event_id": 1327416,
      "match": "Nice-Lens",
      "comp": "L1 McDonald's",
@@ -279,15 +259,15 @@
      "why": "Nice à 2,25 à domicile, écart Pinnacle −7,0 %, avis 2-1 ; jambe la plus risquée"
     }
    ],
-   "cote": 8.94,
+   "cote": 5.2,
    "mise": 3.0,
-   "gain": 27.29,
-   "boost": 0.02,
-   "trj": 0.496,
+   "gain": 15.59,
+   "boost": 0.0,
+   "trj": 0.586,
    "deadline": "2026-12-12T18:55:00Z",
    "deadline_ts": 1797101700,
-   "link": "https://33xb.adj.st/betslip?bet_type=1&market_id=37222303,1&market_id=36338338,1&market_id=37223162,2&market_id=36856330,1&adj_t=1toqzbnl&pr=0",
-   "key": "36338338:1|36856330:1|37222303:1|37223162:2",
+   "link": "https://33xb.adj.st/betslip?bet_type=1&market_id=37222303,1&market_id=36338338,1&market_id=36856330,1&adj_t=1toqzbnl&pr=0",
+   "key": "36338338:1|36856330:1|37222303:1",
    "checks": {
     "one_per_match": true,
     "no_hedge": true,
@@ -300,8 +280,8 @@
   "errors": [],
   "warnings": [
    "[Mélange du soir] : cote 10.5 hors fourchette 67–667",
-   "[Quatre de 19h] : cote 8.9 hors fourchette 67–667"
+   "[Trio de 19h] : cote 5.2 hors fourchette 67–667"
   ],
-  "checked_at": "2026-12-12T16:28:05Z"
+  "checked_at": "2026-12-12T16:28:19Z"
  }
 }
