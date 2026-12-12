@@ -8,8 +8,8 @@
   "plan_error": "API-Football : plan: Free plans do not have access to this season, try from 2022 to 2024. \u2014 source indisponible : l'agent compositeur se rabat sur l'avis Pronosoft et une recherche web"
  },
  "usage": {
-  "remaining": 432,
-  "used": 68,
+  "remaining": 430,
+  "used": 70,
   "last": 2
  },
  "last_error": null,
@@ -29,6 +29,7 @@
   "soccer_france_ligue_one|1797018300|pre": "2026-12-11T18:25:05Z",
   "soccer_france_ligue_one|1797092100|pre": "2026-12-12T14:55:04Z",
   "soccer_france_ligue_one|1797092100|close": "2026-12-12T16:05:04Z",
-  "soccer_france_ligue_one|1797104700|pre": "2026-12-12T18:25:03Z"
+  "soccer_france_ligue_one|1797104700|pre": "2026-12-12T18:25:03Z",
+  "soccer_france_ligue_one|1797104700|close": "2026-12-12T19:35:03Z"
  }
 }
