@@ -646,5 +646,167 @@
   "comp": "L1 McDonald's",
   "start_ts": 1797191100,
   "fin_ts": 1797190800
+ },
+ "1326371": {
+  "match": "Ajax-Getafe",
+  "home": "Ajax",
+  "away": "Getafe",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1314705": {
+  "match": "Atalanta-Mjällby",
+  "home": "Atalanta",
+  "away": "Mjällby",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326375": {
+  "match": "BoracBanjaLuka-Riga FC",
+  "home": "BoracBanjaLuka",
+  "away": "Riga FC",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326383": {
+  "match": "Braga-KS Egnatia",
+  "home": "Braga",
+  "away": "KS Egnatia",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326382": {
+  "match": "CSKA Sofia-FC Thun",
+  "home": "CSKA Sofia",
+  "away": "FC Thun",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326376": {
+  "match": "Etoile Rouge-Trabzonspor",
+  "home": "Etoile Rouge",
+  "away": "Trabzonspor",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326373": {
+  "match": "FC Lugano-St Trond",
+  "home": "FC Lugano",
+  "away": "St Trond",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326377": {
+  "match": "FK Jablonec-Iberia 1999",
+  "home": "FK Jablonec",
+  "away": "Iberia 1999",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326379": {
+  "match": "Inter Escaldes-Aarhus GF",
+  "home": "Inter Escaldes",
+  "away": "Aarhus GF",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326378": {
+  "match": "Kauno Zalgiris-Fribourg",
+  "home": "Kauno Zalgiris",
+  "away": "Fribourg",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326380": {
+  "match": "La Gantoise-SK Brann",
+  "home": "La Gantoise",
+  "away": "SK Brann",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326965": {
+  "match": "Midtjylland-Hajduk Split",
+  "home": "Midtjylland",
+  "away": "Hajduk Split",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326372": {
+  "match": "Monaco-Lincoln FC",
+  "home": "Monaco",
+  "away": "Lincoln FC",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1329204": {
+  "match": "Nordsjaelland-Kups",
+  "home": "Nordsjaelland",
+  "away": "Kups",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1329211": {
+  "match": "Pafos FC-Hearts",
+  "home": "Pafos FC",
+  "away": "Hearts",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326381": {
+  "match": "Panathinaïkos-Brighton Hove",
+  "home": "Panathinaïkos",
+  "away": "Brighton Hove",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326374": {
+  "match": "Twente-Kairat Almaty",
+  "home": "Twente",
+  "away": "Kairat Almaty",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
+ },
+ "1326384": {
+  "match": "Uni.Craiova-FC Copenhague",
+  "home": "Uni.Craiova",
+  "away": "FC Copenhague",
+  "sport_key": "soccer_uefa_europa_conference_league",
+  "comp": "Europa Conf.",
+  "start_ts": 1797537600,
+  "fin_ts": 1797537300
  }
 }
