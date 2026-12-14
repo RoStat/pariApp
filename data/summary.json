@@ -77,9 +77,9 @@
    "fin": "2026-12-17T19:55:00Z"
   }
  ],
- "fetch_error": null,
- "last_error": null,
- "updated_at": "2026-12-14T01:45:40Z",
+ "fetch_error": "2026-12-14T02:16:28Z fetch_offre : FDJ indisponible après 4 essais : ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+ "last_error": "2026-12-14T02:16:28Z fetch_offre : FDJ indisponible après 4 essais : ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+ "updated_at": "2026-12-14T02:16:28Z",
  "picks_count": 0,
  "value_rows": 6,
  "last_snapshot_at": "2026-12-13T19:35:01Z",
