@@ -48,12 +48,31 @@ Règle de risque de Jtab (25/11/2026) : **pas de match nul, pas de doublé joueu
   ≥ 4 sélections à cote ≥ 1,20 déclenchent le Combi Boosté.
 - Un nom et une phrase (`story`) par ticket ; `why` d'une ligne par jambe (fait vérifiable : forme, absents, valeur), pas de roman.
 
+## 3 bis. Deux tickets « gros gain » à chaque passage (demande de Jtab, 15/12/2026)
+En plus des tickets ci-dessus, ajouter **à chaque passage** deux tickets, placés en fin de liste :
+- `"style": "jackpot"` : gain entre **2 000 et 5 000 €** ;
+- `"style": "superjackpot"` : gain entre **10 000 et 20 000 €**.
+
+Chacun porte son propre champ `"mise"` (entre 1 et 3 €, pas de 0,5 ; 1,5 € minimum pour garder le Combi Boosté) : ajuster la mise
+pour tomber dans la fourchette. Paramètres dans `config.json > tickets > jackpots` ; le vérificateur met en **erreur** un gain ou une
+mise hors fourchette.
+- Règle de risque propre à ces deux tickets : jambes jusqu'à **6,00**, **nuls admis**, doublés toujours interdits, paris joueur
+  toujours soumis au §2. Les autres tickets gardent la règle stricte (≤ 2,50, ni nul ni doublé).
+- **Le moins de jambes possible** (viser 5 à 8) : chaque jambe ajoute ~16 % de marge FDJ ; 12 jambes courtes rendent ~12 % de la mise,
+  6 jambes longues ~35 %. Prendre d'abord les sélections à meilleure `value_pct` du jour (souvent les nuls et les outsiders),
+  jamais sous −8 % quand le relevé Pinnacle du jour existe.
+- Une sélection par match ; aucune sélection incompatible avec un autre ticket (le vérificateur le refuse) ; ces deux tickets peuvent
+  partager des matchs entre eux et avec les autres (pas de limite de matchs communs), mais varier les sélections entre les deux.
+- Périmètre trop mince pour atteindre une fourchette sous ces règles : ne pas forcer, ne livrer que ce qui est atteignable et le dire
+  en première ligne des `notes` et du compte rendu.
+- Compte rendu : donner pour chacun cote, mise, gain, TRJ et la probabilité approximative de gain (TRJ / cote).
+
 ## 4. Écrire et vérifier
 `data/tickets.json` minimal (le script complète identifiants, cotes, liens, gains, TRJ, deadline) :
 ```json
 {"generated_at": "<ISO UTC>", "params": {"nb": 5, "mise": 3, "gmin": 200, "gmax": 2000},
  "notes": ["…"], "exclusions": [{"match": "…", "player": "…", "reason": "…"}],
- "tickets": [{"name": "…", "style": "melange|safe|risque|discipline", "story": "…", "legs": [
+ "tickets": [{"name": "…", "style": "melange|safe|discipline|jackpot|superjackpot", "story": "…", "legs": [
     {"event_id": 1318918, "mk": "1N2", "pick": "2", "why": "…"},
     {"event_id": 1318919, "mk": "OU25", "pick": "Plus"},
     {"event_id": 1318920, "mk": "team_total", "team": "Lille", "line": "1,5", "pick": "Plus"},

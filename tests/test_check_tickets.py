@@ -14,6 +14,7 @@ VALUE = {"rows": [{"market_id": 101, "pos": 3, "value_pct": 4.2}]}
 # Les tests de résolution utilisent des cotes hautes : plafond et types interdits neutralisés ici, testés à part (TestPlafondRisque).
 RISK = {"cote_max_jambe": ct.T["cote_max_jambe"], "marches_interdits": list(ct.T.get("marches_interdits", []))}
 ct.T["cote_max_jambe"], ct.T["marches_interdits"] = 99, []
+JACKPOTS = json.loads(json.dumps(ct.T.get("jackpots", {})))
 
 
 def run(tickets, dispo=DISPO, now=NOW):
@@ -89,6 +90,50 @@ class TestRegles(unittest.TestCase):
         self.assertFalse(ct.same_player("Casper Tengstedt", "J. Tengstedt"))
         self.assertTrue(ct.same_player("Ortega, Jacobo", "Jacobo Ortega"))
         self.assertFalse(ct.same_player("Emanuel Emegha", "Casper Tengstedt"))
+
+
+class TestJackpots(unittest.TestCase):
+    """Tickets gros gain (config.json > tickets > jackpots) : règle de risque propre, mise par ticket, gain dans la fourchette."""
+    def setUp(self):
+        self.saved = (ct.T["cote_max_jambe"], ct.T["marches_interdits"], ct.T.get("jackpots"))
+        ct.T["cote_max_jambe"], ct.T["marches_interdits"] = 2.5, ["nul", "double"]
+        ct.T["jackpots"] = {"jackpot": {"gain_min": 10, "gain_max": 40, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 6.0, "marches_interdits": ["double"]}}
+        self.legs = [{"event_id": 1, "mk": "1N2", "pick": "N"}, {"event_id": 2, "mk": "1N2", "pick": "1"}]
+
+    def tearDown(self):
+        ct.T["cote_max_jambe"], ct.T["marches_interdits"], ct.T["jackpots"] = self.saved
+
+    def test_config_reelle(self):
+        j = JACKPOTS
+        self.assertEqual((j["jackpot"]["gain_min"], j["jackpot"]["gain_max"]), (2000, 5000))
+        self.assertEqual((j["superjackpot"]["gain_min"], j["superjackpot"]["gain_max"]), (10000, 20000))
+        for k in ("jackpot", "superjackpot"):
+            self.assertEqual((j[k]["mise_min"], j[k]["mise_max"]), (1, 3)); self.assertIn("double", j[k]["marches_interdits"])
+
+    def test_nul_admis_et_mise_propre(self):
+        c, out = run([{"name": "J", "style": "jackpot", "mise": 2, "legs": self.legs}])
+        t = out["tickets"][0]
+        self.assertEqual([e for e in c.errors if "interdit" in e or "maximale" in e], [], c.errors)
+        self.assertEqual(t["mise"], 2.0); self.assertAlmostEqual(t["gain"], round(2 * t["cote"], 2), places=1)
+
+    def test_meme_ticket_refuse_hors_style(self):
+        c, _ = run([{"name": "S", "legs": self.legs}])
+        self.assertTrue(any("interdit" in e for e in c.errors), c.errors)
+
+    def test_gain_hors_fourchette_et_mise_hors_bornes(self):
+        ct.T["jackpots"]["jackpot"].update(gain_min=2000, gain_max=5000)
+        c, _ = run([{"name": "J", "style": "jackpot", "mise": 2, "legs": self.legs}])
+        self.assertTrue(any("gain" in e and "hors" in e for e in c.errors), c.errors)
+        c, _ = run([{"name": "J", "style": "jackpot", "mise": 5, "legs": self.legs}])
+        self.assertTrue(any("mise" in e and "hors" in e for e in c.errors), c.errors)
+
+    def test_double_toujours_refuse(self):
+        c, _ = run([{"name": "J", "style": "jackpot", "mise": 2, "legs": [{"event_id": 1, "mk": "double", "pick": "Amaaouch"}, {"event_id": 2, "mk": "1N2", "pick": "1"}]}])
+        self.assertTrue(any("interdit" in e and "double" in e for e in c.errors), c.errors)
+
+    def test_mise_standard_des_autres_tickets_intacte(self):
+        c, out = run([{"name": "J", "style": "jackpot", "mise": 1, "legs": self.legs}, {"name": "S", "legs": [{"event_id": 2, "mk": "OU25", "pick": "Plus"}, {"event_id": 1, "mk": "DC", "pick": "1/N"}]}])
+        self.assertEqual([t["mise"] for t in out["tickets"]], [1.0, 3.0])
 
 
 class TestPlafondRisque(unittest.TestCase):

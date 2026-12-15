@@ -188,15 +188,21 @@ class Checker:
                 self.errors.append(f"[{name}] : moins de 2 sélections"); continue
             if len(legs) > T["max_legs"]:
                 self.errors.append(f"[{name}] : {len(legs)} sélections > {T['max_legs']}")
+            style = t.get("style") or "melange"
+            J = T.get("jackpots", {}).get(style)   # tickets « gros gain » : règles propres (config.json > tickets > jackpots)
+            R = {**T, **(J or {})}
+            tmise = float(t.get("mise", mise))
+            if J and not (J["mise_min"] <= tmise <= J["mise_max"]):
+                self.errors.append(f"[{name}] : mise {tmise:g} € hors {J['mise_min']:g}–{J['mise_max']:g} € (ticket {style})")
             evs = [l["event_id"] for l in legs]
             if len(set(evs)) != len(evs):
                 self.errors.append(f"[{name}] : deux sélections sur un même match")
             for l in legs:
                 if l["fin_ts"] < self.now + T["marge_scan_min"] * 60:
                     self.errors.append(f"[{name}] : {l['match']} ferme à {iso(l['fin_ts'])}, moins de {T['marge_scan_min']} min de marge")
-                if l["cote"] > T["cote_max_jambe"]:
-                    self.errors.append(f"[{name}] : {l['label']} à {l['cote']} > {T['cote_max_jambe']} (cote maximale d'une jambe)")
-                if l["type"] in T.get("marches_interdits", []):
+                if l["cote"] > R["cote_max_jambe"]:
+                    self.errors.append(f"[{name}] : {l['label']} à {l['cote']} > {R['cote_max_jambe']} (cote maximale d'une jambe)")
+                if l["type"] in R.get("marches_interdits", []):
                     self.errors.append(f"[{name}] : {l['label']} — type « {l['type']} » interdit (config.json > tickets > marches_interdits)")
                 for u in all_legs:
                     if opposed(u["leg"], l):
@@ -207,10 +213,10 @@ class Checker:
                 dispo_status = "warn" if s == "warn" or dispo_status == "warn" else ("unknown" if s == "unknown" and l["player"] else dispo_status)
             legs.sort(key=lambda l: l["start_ts"])
             cote = prod(l["cote"] for l in legs)
-            style = t.get("style") or "melange"
             lo, hi = ((3, 8) if style == "discipline" else (params["gmin"] / mise, params["gmax"] / mise))
-            if not (lo * 0.9 <= cote <= hi * 1.1):
+            if not J and not (lo * 0.9 <= cote <= hi * 1.1):
                 self.warnings.append(f"[{name}] : cote {cote:.1f} hors fourchette {lo:.0f}–{hi:.0f}")
+            mise_std, mise = mise, tmise
             b = 0.0
             if boost.get("enabled") and len(legs) >= 4 and all(l["cote"] >= boost.get("min_cote", 1.2) for l in legs):
                 b = (boost.get("grid_pct", {}).get(str(len(legs)), 0) or 0) / 100
@@ -219,6 +225,8 @@ class Checker:
             trj = prod(T["trj"].get(TRJ_KEY[l["mk"]], 0.8) for l in legs) * (1 + b * (1 - 1 / cote))
             link = "https://33xb.adj.st/betslip?bet_type=1&" + "&".join(f"market_id={l['market_id']},{l['pos']}" for l in legs) + f"&adj_t={ADJ_T}&pr=0"
             deadline = min(l["fin_ts"] for l in legs)
+            if J and not (J["gain_min"] <= gain <= J["gain_max"]):
+                self.errors.append(f"[{name}] : gain {gain:.0f} € hors {J['gain_min']}–{J['gain_max']} € (ticket {style}, mise {mise:g} €)")
             for l in legs:
                 all_legs.append({"leg": l, "ticket": name}); ev_count[l["event_id"]] = ev_count.get(l["event_id"], 0) + 1
                 if l["player"]:
@@ -227,12 +235,15 @@ class Checker:
                                 "cote": round(cote, 2), "mise": mise, "gain": round(gain, 2), "boost": b, "trj": round(trj, 3), "deadline": iso(deadline), "deadline_ts": deadline,
                                 "link": link, "key": "|".join(sorted(f"{l['market_id']}:{l['pos']}" for l in legs)),
                                 "checks": {"one_per_match": len(set(evs)) == len(evs), "no_hedge": True, "dispo": dispo_status}})
+            mise = mise_std
         for p, names in players.items():
             if len(names) > T["max_tickets_par_joueur"]:
                 self.warnings.append(f"{p} dans {len(names)} tickets ({', '.join(sorted(names))})")
         for a_i in range(len(out_tickets)):
             for b_i in range(a_i + 1, len(out_tickets)):
                 common = {l["event_id"] for l in out_tickets[a_i]["legs"]} & {l["event_id"] for l in out_tickets[b_i]["legs"]}
+                if any(x["style"] in T.get("jackpots", {}) for x in (out_tickets[a_i], out_tickets[b_i])):
+                    continue   # un ticket gros gain peut recouper les autres (il lui faut beaucoup de matchs)
                 if len(common) > T["max_matchs_communs"]:
                     self.warnings.append(f"{out_tickets[a_i]['name']} et {out_tickets[b_i]['name']} partagent {len(common)} matchs")
         for t in out_tickets:
@@ -253,7 +264,7 @@ def main() -> int:
     c = Checker(a.now or now_ts())
     out = c.run(doc)
     for t in out["tickets"]:
-        print(f"\n== {t['name']} — {len(t['legs'])} sél. — cote {t['cote']} — gain {t['gain']} € pour {t['mise']:.0f} € — TRJ {t['trj']:.0%} — avant {t['deadline']} — dispo {t['checks']['dispo']}")
+        print(f"\n== {t['name']} — {len(t['legs'])} sél. — cote {t['cote']} — gain {t['gain']} € pour {t['mise']:g} € — TRJ {t['trj']:.0%} — avant {t['deadline']} — dispo {t['checks']['dispo']}")
         for l in t["legs"]:
             print(f"   {l['start'][5:16].replace('T', ' ')}  {l['match']:<28} {l['label']:<44} {l['cote']}{'  value %+.1f' % l['value_pct'] if l['value_pct'] is not None else ''}")
         print("   " + t["link"])
