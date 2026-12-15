@@ -33,6 +33,9 @@ Noter chaque joueur écarté dans `exclusions` (match, joueur, raison, source).
 ## 3. Choisir les sélections
 Règle de risque de Jtab (25/11/2026) : **pas de match nul, pas de doublé joueur, aucune jambe au-dessus de 2,50**
 (`config.json > tickets > cote_max_jambe` et `marches_interdits`). Le vérificateur refuse le ticket (code 1) sinon.
+- **Victoire d'une équipe : toujours jouer « mène de 2 buts ou gagne » (`mk: "mene2"`) à la place de « gagne » (`1N2`)** quand le marché
+  existe pour le match (demande de Jtab, 15/12/2026) : payé si l'équipe gagne OU mène de 2 buts à un moment, pour une cote à peine
+  plus basse (≈ 2 à 4 %). Le `1N2` sec ne sert que si `mene2` est absent du match. Vaut pour tous les tickets, gros gains compris.
 - Jambes de base : favoris 1,15–1,80, double chance 1,15–1,65, buts équipe +1,5, +/−2,5 ≤ 1,75, les 2 marquent ≤ 1,80.
 - Jambes plus payées (1–2 par ticket, toujours ≤ 2,50) : favori court ou équipe en forme 1,80–2,50, buts équipe +2,5 d'un gros favori.
   Jamais de nul, jamais de doublé, jamais d'outsider au-delà de 2,50, même pour atteindre la fourchette de gains.
@@ -78,7 +81,7 @@ mise hors fourchette.
     {"event_id": 1318920, "mk": "team_total", "team": "Lille", "line": "1,5", "pick": "Plus"},
     {"event_id": 1318921, "mk": "buteur", "pick": "Panichelli"}]}]}
 ```
-`mk` ∈ `1N2` (pick `1|N|2`), `DC` (`1/N|N/2|1/2`), `OU25` (`Plus|Moins`), `BTTS` (`Oui|Non`), `team_total` (+ `team`, `line` `1,5|2,5`, pick `Plus|Moins`),
+`mk` ∈ `1N2` (pick `1|N|2`), `mene2` (pick `1|2` ou nom de l'équipe), `DC` (`1/N|N/2|1/2`), `OU25` (`Plus|Moins`), `BTTS` (`Oui|Non`), `team_total` (+ `team`, `line` `1,5|2,5`, pick `Plus|Moins`),
 `buteur`, `double`, `decisif` (pick = nom tel que dans l'offre ou sous-chaîne unique), `double_match` (`Oui`).
 ```bash
 python3 scripts/check_tickets.py data/tickets.json

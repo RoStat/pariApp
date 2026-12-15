@@ -118,6 +118,8 @@ def build_offre_json(db: Path) -> dict:
                 markets["DC"] = {"market_id": m["market_id"], "outcomes": btns(m["market_id"])}
             elif lib == "Plus/Moins" and tr and hcp.startswith("2,5"):
                 markets["OU25"] = {"market_id": m["market_id"], "outcomes": btns(m["market_id"])}
+            elif lib == "Equipe mène de 2 buts ou gagne":   # payé si l'équipe gagne OU mène de 2 buts à un moment du match
+                markets["mene2"] = {"market_id": m["market_id"], "outcomes": btns(m["market_id"])}
             elif lib == "Les 2 équipes marquent":
                 markets["BTTS"] = {"market_id": m["market_id"], "outcomes": btns(m["market_id"])}
             elif lib.startswith("Plus/Moins ") and tr and lib not in ("Plus/Moins MT", "Plus/Moins 2ème MT") and hcp[:3] in LINES:

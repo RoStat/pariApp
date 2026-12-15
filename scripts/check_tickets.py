@@ -2,7 +2,7 @@
 """Vérifie et complète data/tickets.json (tickets composés par l'agent Claude, docs/COMPOSER.md) contre l'offre réelle.
 
 Entrée minimale par jambe : {"event_id": 1318918, "mk": "1N2", "pick": "2"}   (mk = clé du marché dans offre.json :
-1N2 | DC | OU25 | BTTS | team_total (+ "team", "line") | buteur | double | decisif | double_match ; pick = libellé du bouton,
+1N2 | mene2 | DC | OU25 | BTTS | team_total (+ "team", "line") | buteur | double | decisif | double_match ; pick = libellé du bouton,
 pour les joueurs une sous-chaîne suffit si elle est unique). Tout le reste (market_id, pos, cote, libellés, type, lien,
 cote totale, gain, bonus Combi Boosté, TRJ, deadline) est recalculé ici : Claude n'a pas à recopier des identifiants.
 
@@ -24,9 +24,10 @@ from common import CONFIG, DATA, now_ts, iso, load_json, ADJ_T
 
 T = CONFIG["tickets"]
 MARKET_LIB = {"1N2": "1/N/2", "DC": "Double chance", "OU25": "Plus/Moins 2,5", "BTTS": "Les 2 équipes marquent", "team_total": "Plus/Moins équipe",
-              "buteur": "Buteur", "double": "Buteur 2 fois ou plus", "decisif": "Joueur décisif", "double_match": "Un doublé sera-t-il marqué ?"}
+              "buteur": "Buteur", "double": "Buteur 2 fois ou plus", "decisif": "Joueur décisif", "double_match": "Un doublé sera-t-il marqué ?",
+              "mene2": "Equipe mène de 2 buts ou gagne"}
 PLAYER_MK = {"buteur", "double", "decisif"}
-TRJ_KEY = {"1N2": "1N2", "DC": "DC", "OU25": "OU25", "BTTS": "BTTS", "team_total": "team_total", "buteur": "buteur", "double": "double", "decisif": "decisif", "double_match": "double_match"}
+TRJ_KEY = {"1N2": "1N2", "DC": "DC", "OU25": "OU25", "BTTS": "BTTS", "team_total": "team_total", "buteur": "buteur", "double": "double", "decisif": "decisif", "double_match": "double_match", "mene2": "1N2"}
 
 
 def pname(s: str) -> str:
@@ -54,9 +55,11 @@ def same_player(a: str, b: str) -> bool:
     return bool(la) and la == lb and (not ia or not ib or ia == ib)
 
 
-def win_set(mk: str, pick: str):
+def win_set(mk: str, pick: str, pos: int | None = None):
     if mk == "1N2":
         return {pick}
+    if mk == "mene2":   # traité comme une victoire de l'équipe : interdit de jouer l'autre camp ou le nul ailleurs
+        return {"1" if pos == 1 else "2"}
     if mk == "DC":
         return set(pick.split("/"))
     return None
@@ -67,7 +70,7 @@ def opposed(a: dict, b: dict) -> bool:
         return False
     if a["market_id"] == b["market_id"]:
         return a["pos"] != b["pos"]
-    wa, wb = win_set(a["mk"], a["pick"]), win_set(b["mk"], b["pick"])
+    wa, wb = win_set(a["mk"], a["pick"], a["pos"]), win_set(b["mk"], b["pick"], b["pos"])
     return bool(wa and wb and not (wa & wb))
 
 
@@ -77,6 +80,8 @@ def leg_type(mk: str, pick: str, cote: float, outcomes: list) -> str:
             return "nul"
         best = min(o["cote"] for o in outcomes if o["lib"] in ("1", "2"))
         return "fav" if cote == best else "outsider"
+    if mk == "mene2":
+        return "mene2"
     return {"DC": "dc", "OU25": "total", "BTTS": "btts", "team_total": "buts_eq", "buteur": "buteur", "double": "double", "decisif": "decisif", "double_match": "double_match"}[mk]
 
 
@@ -92,6 +97,8 @@ def label_for(e: dict, mk: str, pick: str, team: str | None, line: str | None) -
         return "Les 2 équipes marquent" if pick == "Oui" else "Une équipe ne marque pas"
     if mk == "team_total":
         return f"{team} {'+' if pick.lower().startswith('plus') else '−'}{line} buts"
+    if mk == "mene2":
+        return f"{pick} gagne ou mène de 2 buts"
     if mk == "double_match":
         return "Un doublé dans le match" if pick == "Oui" else "Pas de doublé dans le match"
     return f"{pick} " + {"buteur": "buteur", "double": "doublé", "decisif": "décisif (but ou passe)"}[mk]
@@ -136,6 +143,8 @@ class Checker:
         pick = str(spec.get("pick", ""))
         outs = market["outcomes"]
         exact = [o for o in outs if o["lib"] == pick]
+        if mk == "mene2" and not exact:   # pick "1" / "2" (domicile / extérieur) ou nom d'équipe (sous-chaîne)
+            exact = [o for o in outs if (pick in ("1", "2") and o["pos"] == (1 if pick == "1" else 3)) or (pick not in ("1", "2") and pick.lower() in o["lib"].lower())]
         if mk in PLAYER_MK and not exact:
             exact = [o for o in outs if same_player(o["lib"], pick) or pname(pick) in pname(o["lib"])]
         if mk in ("OU25", "team_total") and not exact:
