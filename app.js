@@ -18,7 +18,7 @@ const MAX_LEGS = 12;
 // 1N2/DC/OU25/BTTS : mesurés sur l'offre du 05/11/2026 ; buteur/doublé/décisif : estimations prudentes (marchés joueurs plus chargés).
 const TRJ = { "1N2": 0.843, DC: 0.901, OU25: 0.832, BTTS: 0.824, team_total: 0.83, buteur: 0.75, double: 0.70, decisif: 0.75, double_match: 0.80 };
 const TRJ_KEY = { fav: "1N2", outsider: "1N2", nul: "1N2", dc: "DC", total: "OU25", btts: "BTTS", buts_eq: "team_total", buteur: "buteur", double: "double", decisif: "decisif", double_match: "double_match" };
-const TYPES = { fav: "1N2", outsider: "Outsider", nul: "Nul", dc: "Dbl chance", buts_eq: "Buts équipe", total: "+/- 2,5", buteur: "Buteur", double: "Doublé", decisif: "Décisif", double_match: "Doublé match", btts: "2 marquent" };
+const TYPES = { fav: "1N2", outsider: "Outsider", nul: "Nul", dc: "Dbl chance", buts_eq: "Buts équipe", total: "+/- 2,5", buteur: "Buteur", double: "Doublé", decisif: "Décisif", double_match: "Doublé match", btts: "2 marquent", mene2: "Gagne ou +2" };
 // Libellé de marché tel qu'attendu par journal/tickets.csv et clv.py
 const MARKET_LIB = { fav: "1/N/2", outsider: "1/N/2", nul: "1/N/2", dc: "Double chance", total: "Plus/Moins 2,5", btts: "Les 2 équipes marquent", buts_eq: "Plus/Moins équipe", buteur: "Buteur", double: "Buteur 2 fois ou plus", decisif: "Joueur décisif", double_match: "Un doublé sera-t-il marqué ?" };
 
