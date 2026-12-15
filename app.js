@@ -242,7 +242,7 @@ function claudeTicket(t) {
   return { id: t.id, name: t.name || "Ticket", story: t.story || "", style: t.style, legs, cote, boost: t.boost || 0, gain: t.gain ?? 0, trj: t.trj ?? 0, mise: t.mise ?? S.prefs.mise,
     deadline: t.deadline_ts ?? (t.deadline ? Date.parse(t.deadline) / 1000 : Math.min(...legs.map(l => S.byId[l.ev]?.fin_ts ?? legStart(l)))), link: t.link || linkFor(legs), key: keyFor(legs), checks: t.checks || {} };
 }
-const claudePlayable = () => S.claudeTickets.filter(t => t.deadline > nowS() + MARGE_SCAN_MIN * 60);
+const claudePlayable = () => S.claudeTickets.filter(t => t.deadline > nowS());   // jouable jusqu'à la fermeture réelle FDJ
 function regenTicket(i) {
   const pool = buildPool(); const cfg = STYLES[S.prefs.style] || STYLES.melange; const usedEv = {}, usedPl = {}, taken = new Set(), usedLegs = [];
   S.tickets.forEach((t, j) => { if (j === i) return; taken.add(t.name); t.legs.forEach(l => { usedEv[l.ev] = (usedEv[l.ev] || 0) + 1; if (l.player) usedPl[l.player] = (usedPl[l.player] || 0) + 1; usedLegs.push(l); }); });
@@ -451,13 +451,13 @@ function renderClaude(m) {
   m.appendChild(el(`<div class="card"><h2>Tickets du jour (Claude)</h2><p class="mut" style="margin:0">Composés à ${cl.generated_at ? esc(dm(cl.generated_at)) : "?"} sur l'offre FDJ de ${cl.offer_created_at ? esc(dm(cl.offer_created_at)) : "?"}${cl.params ? ` · ${cl.params.nb} tickets demandés, ${fmt(cl.params.mise)} € la mise, gain visé ${fmt(cl.params.gmin)} – ${fmt(cl.params.gmax)} €` : ""}.</p></div>`));
   if (!S.claudeTickets.length) m.appendChild(el(`<div class="card bad">Aucun ticket dans le fichier du jour.</div>`));
   S.claudeTickets.forEach(t => {
-    const done = isValidated(t.key); const off = t.deadline <= limit; const late = !off && t.deadline - now < 30 * 60;
+    const done = isValidated(t.key); const off = t.deadline <= now; const late = !off && t.deadline <= limit;   // jamais grisé, lien toujours cliquable
     const dispo = t.checks.dispo === "warn" ? `<p class="small warn" style="margin:4px 0 0">Disponibilité d'un joueur à vérifier.</p>` : t.checks.dispo === "unknown" ? `<p class="mut small" style="margin:4px 0 0">Disponibilité des joueurs non vérifiée.</p>` : "";
-    const c = el(`<div class="card ticket ${done ? 'done' : ''} ${off ? 'off' : ''}"><div class="row between"><h2 style="margin:0">${esc(t.name)}</h2><label class="small row" style="gap:6px"><input type="checkbox" ${done ? 'checked' : ''} ${off && !done ? 'disabled' : ''} style="width:22px;height:22px;margin:0"> validé</label></div>
+    const c = el(`<div class="card ticket ${done ? 'done' : ''}"><div class="row between"><h2 style="margin:0">${esc(t.name)}</h2><label class="small row" style="gap:6px"><input type="checkbox" ${done ? 'checked' : ''} style="width:22px;height:22px;margin:0"> validé</label></div>
       ${t.story ? `<p class="story">${esc(t.story)}</p>` : ""}
-      <div class="kpi"><span>Cote <b>${fmt(t.cote)}</b>${t.boost ? ` <span class="ok">+${fmt(t.boost * 100, 0)} %</span>` : ""}</span><span>Gain <b>${fmt(t.gain)} €</b> pour ${fmt(t.mise)} €</span><span title="Retour théorique au joueur de ce ticket, calculé côté serveur">TRJ <b class="${t.trj < 0.5 ? 'bad' : t.trj < 0.7 ? 'warn' : ''}">${pct(t.trj)}</b></span><span class="${off || late ? 'bad' : ''}">${off ? "validation fermée" : `avant <b>${hm(t.deadline)}</b>`}</span></div>
+      <div class="kpi"><span>Cote <b>${fmt(t.cote)}</b>${t.boost ? ` <span class="ok">+${fmt(t.boost * 100, 0)} %</span>` : ""}</span><span>Gain <b>${fmt(t.gain)} €</b> pour ${fmt(t.mise)} €</span><span title="Retour théorique au joueur de ce ticket, calculé côté serveur">TRJ <b class="${t.trj < 0.5 ? 'bad' : t.trj < 0.7 ? 'warn' : ''}">${pct(t.trj)}</b></span><span class="${off || late ? 'bad' : ''}">${off ? `fermé depuis <b>${hm(t.deadline)}</b>` : `avant <b>${hm(t.deadline)}</b>`}</span></div>
       ${dispo}<div class="legs"></div>
-      ${off ? "" : `<a class="open" href="${esc(t.link)}" target="_blank" rel="noopener">Ouvrir dans Parions Sport</a>`}
+      <a class="open" href="${esc(t.link)}" target="_blank" rel="noopener">Ouvrir dans Parions Sport</a>
       <div class="row" style="margin-top:8px"><button class="sm" data-a="copy">Copier le lien</button></div></div>`);
     t.legs.forEach(l => c.querySelector(".legs").appendChild(el(`<div class="leg"><span class="t">${TYPES[l.type] || esc(l.type)}</span><span class="m">${esc(legMatch(l))}${l.isValue ? ` <span class="badge">value +${fmt(l.value, 1)} %</span>` : ""}<br><span class="mut small">${esc(l.label)} · ${hm(legStart(l))}</span>${l.why ? `<br><span class="why">${esc(l.why)}</span>` : ""}</span><span class="c">${fmt(l.cote)}</span></div>`)));
     c.querySelector("input").onchange = e => { setValidated(t, e.target.checked); c.classList.toggle("done", e.target.checked); if (e.target.checked && cap && spentThisWeek() > cap) toast("Plafond hebdomadaire dépassé"); };
