@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-15T19:54:18Z",
- "status": "ok",
- "error": null,
- "requests_today": 0,
+ "updated_at": "2026-12-15T20:24:17Z",
+ "status": "error",
+ "error": "API-Football : plan: Free plans do not have access to this season, try from 2022 to 2024.",
+ "requests_today": 1,
  "budget": 80,
  "matches": {},
  "unmatched": []
