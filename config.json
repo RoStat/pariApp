@@ -68,10 +68,10 @@
     "_doc": "Paramètres par défaut des tickets composés par l'agent Claude (docs/COMPOSER.md) et vérifiés par scripts/check_tickets.py. marge_scan_min = temps pour aller scanner en point de vente.",
     "nb": 5, "mise": 3.0, "gain_min": 200, "gain_max": 2000, "max_legs": 12, "marge_scan_min": 45,
     "max_matchs_communs": 1, "max_tickets_par_joueur": 2, "cote_max_jambe": 2.5, "marches_interdits": ["nul", "double"],
-    "_doc_jackpots": "Tickets gros gain ajoutés à chaque passage (demande de Jtab, 15/12/2026) : un par style, mise 1 à 3 €, gain hors fourchette = erreur. Règle de risque propre : jambes jusqu'à 6,00 et nuls admis (moins de jambes = moins de marge FDJ cumulée), doublés toujours interdits.",
+    "_doc_jackpots": "Tickets gros gain ajoutés à chaque passage (demande de Jtab, 15/12/2026) : un par style, mise 1 à 3 €, gain hors fourchette = erreur. Règle de risque propre : jambes jusqu'à 16,00 (moins de jambes = moins de marge FDJ cumulée), nuls et doublés interdits comme ailleurs (décision de Jtab).",
     "jackpots": {
-      "jackpot": {"gain_min": 2000, "gain_max": 5000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 6.0, "marches_interdits": ["double"]},
-      "superjackpot": {"gain_min": 10000, "gain_max": 20000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 6.0, "marches_interdits": ["double"]}
+      "jackpot": {"gain_min": 2000, "gain_max": 5000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]},
+      "superjackpot": {"gain_min": 10000, "gain_max": 20000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]}
     },
     "trj": {"1N2": 0.843, "DC": 0.901, "OU25": 0.832, "BTTS": 0.824, "team_total": 0.83, "buteur": 0.75, "double": 0.70, "decisif": 0.75, "double_match": 0.80}
   }

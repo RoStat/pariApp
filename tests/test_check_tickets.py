@@ -109,6 +109,7 @@ class TestJackpots(unittest.TestCase):
         self.assertEqual((j["superjackpot"]["gain_min"], j["superjackpot"]["gain_max"]), (10000, 20000))
         for k in ("jackpot", "superjackpot"):
             self.assertEqual((j[k]["mise_min"], j[k]["mise_max"]), (1, 3)); self.assertIn("double", j[k]["marches_interdits"])
+            self.assertIn("nul", j[k]["marches_interdits"]); self.assertEqual(j[k]["cote_max_jambe"], 16.0)
 
     def test_nul_admis_et_mise_propre(self):
         c, out = run([{"name": "J", "style": "jackpot", "mise": 2, "legs": self.legs}])

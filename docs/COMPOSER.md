@@ -56,10 +56,10 @@ En plus des tickets ci-dessus, ajouter **à chaque passage** deux tickets, plac�
 Chacun porte son propre champ `"mise"` (entre 1 et 3 €, pas de 0,5 ; 1,5 € minimum pour garder le Combi Boosté) : ajuster la mise
 pour tomber dans la fourchette. Paramètres dans `config.json > tickets > jackpots` ; le vérificateur met en **erreur** un gain ou une
 mise hors fourchette.
-- Règle de risque propre à ces deux tickets : jambes jusqu'à **6,00**, **nuls admis**, doublés toujours interdits, paris joueur
+- Règle de risque propre à ces deux tickets (décision de Jtab) : jambes jusqu'à **16,00**, **pas de nul, pas de doublé**, paris joueur
   toujours soumis au §2. Les autres tickets gardent la règle stricte (≤ 2,50, ni nul ni doublé).
 - **Le moins de jambes possible** (viser 5 à 8) : chaque jambe ajoute ~16 % de marge FDJ ; 12 jambes courtes rendent ~12 % de la mise,
-  6 jambes longues ~35 %. Prendre d'abord les sélections à meilleure `value_pct` du jour (souvent les nuls et les outsiders),
+  6 jambes longues ~35 %. Prendre d'abord les sélections à meilleure `value_pct` du jour (outsiders, buts équipe +2,5, « une équipe ne marque pas »),
   jamais sous −8 % quand le relevé Pinnacle du jour existe.
 - Une sélection par match ; aucune sélection incompatible avec un autre ticket (le vérificateur le refuse) ; ces deux tickets peuvent
   partager des matchs entre eux et avec les autres (pas de limite de matchs communs), mais varier les sélections entre les deux.
