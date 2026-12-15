@@ -1,6 +1,6 @@
 {
- "offer_created_at": "2026-12-14T22:15:37Z",
- "fetched_at": "2026-12-14T22:20:27Z",
+ "offer_created_at": "2026-12-15T16:18:29Z",
+ "fetched_at": "2026-12-15T16:23:53Z",
  "events_count": 57,
  "followed_count": 18,
  "next_followed_kickoffs": [
@@ -79,7 +79,7 @@
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-15T04:36:06Z",
+ "updated_at": "2026-12-15T16:23:56Z",
  "picks_count": 0,
  "value_rows": 6,
  "last_snapshot_at": "2026-12-13T19:35:01Z",
@@ -88,10 +88,10 @@
  "odds_error": null,
  "credits_remaining": 418,
  "credits_used": 82,
- "dispo_status": "error",
+ "dispo_status": "ok",
  "dispo_matches": 0,
- "dispo_requests_today": 1,
- "dispo_error": "API-Football : plan: Free plans do not have access to this season, try from 2022 to 2024. — source indisponible : l'agent compositeur se rabat sur l'avis Pronosoft et une recherche web",
+ "dispo_requests_today": 0,
+ "dispo_error": null,
  "scores_last_run": "2026-12-15T04:36:06Z",
  "scores_pending": 0
 }
