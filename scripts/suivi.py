@@ -326,6 +326,9 @@ def synthese(props: list, res: dict, now: float) -> dict:
     seuil = S.get("seuil_conclusion", 100)
     return {"updated_at": iso(now), "source_resultats": "ESPN (tableau des scores public), temps réglementaire",
             "seuil_conclusion": seuil, "stats": stats, "lecons": lecons(stats, seuil),
+            "reglages": {"derniere_journee_bonus_buts": CONFIG["tickets"].get("saisonnalite", {}).get("derniere_journee_bonus_buts", 0),
+                         "couverture_active": bool(CONFIG["tickets"].get("couverture", {}).get("actif")),
+                         "coherence_max_buts": CONFIG["tickets"].get("coherence_max_buts", 5)},
             "tickets": sorted((t for t in tickets if ts_of(t["at"]) >= limite), key=lambda t: t["at"], reverse=True)}
 
 

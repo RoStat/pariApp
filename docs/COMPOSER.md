@@ -75,6 +75,11 @@ mise hors fourchette.
   en première ligne des `notes` et du compte rendu.
 - Compte rendu : donner pour chacun cote, mise, gain, TRJ et la probabilité approximative de gain (TRJ / cote).
 
+## 3 quater. Saisonnalité (réglage désactivé par défaut)
+`config.json > tickets > saisonnalite > derniere_journee_bonus_buts` vaut 0 : ne rien faire. S'il est supérieur à 0 (décision de Jtab), et
+seulement pour les matchs de la DERNIÈRE journée d'un championnat : pas de « moins de 2,5 buts » ni de « une équipe ne marque pas »,
+préférer les marchés à buts. Source et limites : `data/saisonnalite.md` (aucun autre effet de période n'est assez solide).
+
 ## 3 ter. Mode parieur pro : le ticket de couverture (demande de Jtab, 16/12/2026)
 Si `config.json > tickets > couverture > actif` est vrai, ajouter à chaque passage UN ticket `"style": "couverture"`, placé juste avant
 les tickets gros gain du passage, avec `"couvre": ["<nom du gros gain 1>", "<nom du gros gain 2>"]` (les gros gains composés à CE passage,

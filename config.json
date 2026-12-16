@@ -84,6 +84,8 @@
     "nb": 5, "mise": 3.0, "gain_min": 200, "gain_max": 2000, "max_legs": 12, "marge_scan_min": 45,
     "max_matchs_communs": 1, "coherence_max_buts": 5, "max_tickets_par_joueur": 2, "cote_max_jambe": 2.5, "marches_interdits": ["nul", "double"],
     "_doc_jackpots": "Tickets gros gain ajoutés à chaque passage (demande de Jtab, 15/12/2026) : un par style, mise 1 à 3 €, gain hors fourchette = erreur. Règle de risque propre : jambes jusqu'à 16,00 (moins de jambes = moins de marge FDJ cumulée), nuls et doublés interdits comme ailleurs (décision de Jtab).",
+    "_doc_saisonnalite": "Réglage issu de data/saisonnalite.md (16/12/2026). Seul effet solide : +0,5 but par match à la DERNIÈRE journée d'un championnat (20 saisons). derniere_journee_bonus_buts = 0 : désactivé (défaut). Entre 0,1 et 0,5 : à la dernière journée seulement, l'agent écarte les paris « moins de 2,5 buts » et « une équipe ne marque pas » et préfère les marchés à buts. Ne bat pas les cotes : le marché l'intègre déjà. Jtab décide.",
+    "saisonnalite": {"derniere_journee_bonus_buts": 0},
     "_doc_couverture": "Mode parieur pro (demande de Jtab, 16/12/2026) : à chaque passage, un ticket court style couverture dont le gain net rembourse les mises des tickets gros gain du passage (champ couvre). Jambes très courtes, cote totale autour de 2, mise calculée. actif=false pour le couper.",
     "couverture": {"actif": true, "cote_min": 1.7, "cote_max": 2.6, "cote_max_jambe": 1.6, "marches_interdits": ["nul", "double"], "mise_min": 1, "mise_max": 12},
     "jackpots": {
