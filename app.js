@@ -240,7 +240,7 @@ function claudeTicket(t) {
     player: l.player || null, market: l.market || MARKET_LIB[l.type] || l.mk || "", pick: l.pick, value: l.value_pct ?? null, isValue: l.value_pct != null && l.value_pct >= VALUE_BADGE_MIN, why: l.why || "" }))
     .sort((a, b) => legStart(a) - legStart(b));
   const cote = t.cote ?? legs.reduce((p, l) => p * l.cote, 1);
-  return { id: t.id, name: t.name || "Ticket", story: t.story || "", style: t.style, legs, cote, boost: t.boost || 0, gain: t.gain ?? 0, trj: t.trj ?? 0, mise: t.mise ?? S.prefs.mise,
+  return { id: t.id, name: t.name || "Ticket", story: t.story || "", style: t.style, legs, cote, boost: t.boost || 0, gain: t.gain ?? 0, trj: t.trj ?? 0, rembourse: t.rembourse || 0, mise: t.mise ?? S.prefs.mise,
     deadline: t.deadline_ts ?? (t.deadline ? Date.parse(t.deadline) / 1000 : Math.min(...legs.map(l => S.byId[l.ev]?.fin_ts ?? legStart(l)))), link: t.link || linkFor(legs), key: keyFor(legs), checks: t.checks || {} };
 }
 const claudePlayable = () => S.claudeTickets.filter(t => t.deadline > nowS());   // jouable jusqu'à la fermeture réelle FDJ
@@ -457,7 +457,7 @@ function renderClaude(m) {
     const done = isValidated(t.key); const off = t.deadline <= now; const late = !off && t.deadline <= limit;   // jamais grisé, lien toujours cliquable
     const dispo = t.checks.dispo === "warn" ? `<p class="small warn" style="margin:4px 0 0">Disponibilité d'un joueur à vérifier.</p>` : t.checks.dispo === "unknown" ? `<p class="mut small" style="margin:4px 0 0">Disponibilité des joueurs non vérifiée.</p>` : "";
     const c = el(`<div class="card ticket ${done ? 'done' : ''}"><div class="row between"><h2 style="margin:0">${esc(t.name)}</h2><label class="small row" style="gap:6px"><input type="checkbox" ${done ? 'checked' : ''} style="width:22px;height:22px;margin:0"> validé</label></div>
-      ${t.story ? `<p class="story">${esc(t.story)}</p>` : ""}
+      ${t.story ? `<p class="story">${esc(t.story)}</p>` : ""}${t.rembourse ? `<p class="small ok" style="margin:2px 0">Couverture : s'il passe, rembourse ${fmt(t.rembourse)} € de mises osées.</p>` : ""}
       <div class="kpi"><span>Cote <b>${fmt(t.cote)}</b>${t.boost ? ` <span class="ok">+${fmt(t.boost * 100, 0)} %</span>` : ""}</span><span>Gain <b>${fmt(t.gain)} €</b> pour ${fmt(t.mise)} €</span><span title="Retour théorique au joueur de ce ticket, calculé côté serveur">TRJ <b class="${t.trj < 0.5 ? 'bad' : t.trj < 0.7 ? 'warn' : ''}">${pct(t.trj)}</b></span><span class="${off || late ? 'bad' : ''}">${off ? `fermé depuis <b>${hm(t.deadline)}</b>` : `avant <b>${hm(t.deadline)}</b>`}</span></div>
       ${dispo}<div class="legs"></div>
       <a class="open" href="${esc(t.link)}" target="_blank" rel="noopener">Ouvrir dans Parions Sport</a>
@@ -487,7 +487,7 @@ const estJoue = (cle) => joues.has(cle) || isValidated(cle);
 function setJoue(cle, on) { if (on) joues.add(cle); else { joues.delete(cle); validated = validated.filter(v => v.key !== cle); saveValidated(); } ls.set("pariapp.joues", [...joues]); }
 const SV = { tab: "hist", page: 0, open: null, qui: "tous", dim: "global", data: null, err: null };
 const RES = { G: ["gagné", "ok"], P: ["perdu", "bad"], A: ["annulé", "mut"], "?": ["en attente", "warn"], I: ["introuvable", "mut"] };
-const STYLE_LIB = { melange: "Mélange", safe: "Safe", discipline: "Discipliné", risque: "Risqué", jackpot: "Gros gain 2–5 k€", superjackpot: "Gros gain 10–20 k€" };
+const STYLE_LIB = { melange: "Mélange", safe: "Safe", discipline: "Discipliné", risque: "Risqué", couverture: "Couverture", jackpot: "Gros gain 2–5 k€", superjackpot: "Gros gain 10–20 k€" };
 const TRANCHES = [[1.5, "moins de 1,50"], [2, "1,50 à 1,99"], [3, "2,00 à 2,99"], [6, "3,00 à 5,99"], [1e9, "6,00 et plus"]];
 const pageRows = (reserve, h) => Math.max(3, Math.floor((window.innerHeight - reserve) / h));
 function agg(rows, key) {
@@ -561,8 +561,15 @@ function renderSuivi(m) {
       `</div><p class="mut small" style="margin:6px 0 0">Rendement = gain moyen par euro si chaque sélection était jouée seule. Moins de ${seuil} sélections : à confirmer, pas de conclusion.</p>`;
     return;
   }
+  if (SV.tab === "lecons") {
+    const L = d.lecons || []; const per = pageRows(400, 64); const from = pager(L.length, per);
+    body.innerHTML = `<p class="mut small" style="margin:0 0 4px">Extrait du carnet (data/apprentissage.md). Aucune conclusion sous ${seuil} sélections réglées par segment ; rien ne change sans ta validation.</p>` +
+      (L.length ? L.slice(from, from + per).map(x => `<div class="lecon">${esc(x)}</div>`).join("") : `<p class="small">Pas encore de résultat réglé.</p>`) +
+      `<p class="mut small" style="margin:6px 0 0">Résultats : ${esc(d.source_resultats || "")}. Mis à jour le ${esc(dm(d.updated_at))}. <a href="https://github.com/${REPO.owner}/${REPO.name}/blob/${REPO.branch}/data/apprentissage.md" target="_blank" rel="noopener">Carnet complet et suggestions</a></p>`;
+    return;
+  }
   pager(0, 1);
-  body.innerHTML = SV.tab === "lecons" ? `<p class="small">Le carnet d'apprentissage n'est pas encore écrit : il demande assez de résultats pour ne pas conclure sur du bruit.</p><p class="mut small">Règle fixée : aucune conclusion sous ${seuil} sélections réglées par segment. Aujourd'hui : ${d.stats.selections.n} sélections réglées au total, ${d.stats.selections.introuvables || 0} introuvables.</p><p class="mut small">Résultats : ${esc(d.source_resultats || "")}. Mis à jour le ${esc(dm(d.updated_at))}.</p>`
+  body.innerHTML = SV.tab === "lecons" ? `<p class="small"></p><p class="mut small">Résultats : ${esc(d.source_resultats || "")}. Mis à jour le ${esc(dm(d.updated_at))}.</p>`
     : `<p class="small">Aucun réglage pour l'instant.</p><p class="mut small">Les curseurs (saisonnalité, part des paris « opportunité ») n'apparaîtront ici que si une étude les justifie, désactivés par défaut.</p><p class="mut small">« Joué par moi » est enregistré sur ce téléphone uniquement : le dépôt des données est public.</p>`;
 }
 function nav(m, prev, next, check, label) {
