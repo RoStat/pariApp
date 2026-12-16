@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CONFIG, DATA, now_ts, iso, load_json, ADJ_T
 
 T = CONFIG["tickets"]
+REJETS_PEND = DATA / ".rejets_en_attente.json"
 MARKET_LIB = {"1N2": "1/N/2", "DC": "Double chance", "OU25": "Plus/Moins 2,5", "BTTS": "Les 2 équipes marquent", "team_total": "Plus/Moins équipe",
               "buteur": "Buteur", "double": "Buteur 2 fois ou plus", "decisif": "Joueur décisif", "double_match": "Un doublé sera-t-il marqué ?",
               "mene2": "Equipe mène de 2 buts ou gagne"}
@@ -74,6 +75,33 @@ def opposed(a: dict, b: dict) -> bool:
     return bool(wa and wb and not (wa & wb))
 
 
+def score_ok(leg: dict, h: int, a: int) -> bool:
+    """La sélection est-elle gagnante avec le score h-a (temps réglementaire) ? Sert au contrôle de cohérence : approximation
+    volontairement stricte pour « mène de 2 buts ou gagne » (= l'équipe gagne) et large pour les joueurs (= au moins n buts)."""
+    mk, pick, pos = leg["mk"], leg["pick"], leg["pos"]
+    if mk == "1N2":
+        return {"1": h > a, "N": h == a, "2": h < a}[pick]
+    if mk == "DC":
+        return {"1/N": h >= a, "N/2": h <= a, "1/2": h != a}[pick]
+    if mk == "mene2":
+        return h > a if pos == 1 else a > h
+    if mk == "OU25":
+        return (h + a > 2.5) == pick.lower().startswith("plus")
+    if mk == "BTTS":
+        return (h > 0 and a > 0) == (pick == "Oui")
+    if mk == "team_total":
+        g = h if leg.get("side") == "home" else a
+        return (g > float(str(leg["line"]).replace(",", "."))) == pick.lower().startswith("plus")
+    if mk == "double_match":
+        return (max(h, a) >= 2) == (pick == "Oui")
+    return h + a >= (2 if mk == "double" else 1)   # buteur, décisif, doublé : il faut au moins ce nombre de buts dans le match
+
+
+def scores_possibles(legs: list, max_buts: int) -> list:
+    """Scores (h, a) de max_buts buts au plus qui font gagner toutes les sélections d'un même match."""
+    return [(h, a) for h in range(max_buts + 1) for a in range(max_buts + 1 - h) if all(score_ok(l, h, a) for l in legs)]
+
+
 def leg_type(mk: str, pick: str, cote: float, outcomes: list) -> str:
     if mk == "1N2":
         if pick == "N":
@@ -111,7 +139,7 @@ class Checker:
         self.by_id = {e["event_id"]: e for e in self.offre["events"]}
         self.value = {f"{r['market_id']}:{r['pos']}": r for r in (value if value is not None else load_json(DATA / "value.json", {})).get("rows", [])}
         self.dispo = (dispo if dispo is not None else load_json(DATA / "dispo.json", {})).get("matches", {})
-        self.errors, self.warnings = [], []
+        self.errors, self.warnings, self.rejets = [], [], []
 
     def find_event(self, spec: dict, where: str) -> dict | None:
         if spec.get("event_id") is not None:
@@ -136,8 +164,9 @@ class Checker:
             if len(tt) != 1:
                 self.errors.append(f"{where} : Plus/Moins équipe « {spec.get('team')} {spec.get('line')} » introuvable ou ambigu dans {e['match']}"); return None
             market, team, line = {"market_id": tt[0]["market_id"], "outcomes": tt[0]["outcomes"]}, tt[0]["team"], tt[0]["line"]
+            side = "home" if team == e["home"] else "away" if team == e["away"] else ("home" if team.lower() in e["home"].lower() or e["home"].lower() in team.lower() else "away")
         elif mk in MARKET_LIB and mk in mks:
-            market, team, line = mks[mk], None, None
+            market, team, line, side = mks[mk], None, None, None
         else:
             self.errors.append(f"{where} : marché « {mk} » absent pour {e['match']} (disponibles : {', '.join(k for k in mks if k != 'team_totals')})"); return None
         pick = str(spec.get("pick", ""))
@@ -156,7 +185,7 @@ class Checker:
         return {"event_id": e["event_id"], "match": e["match"], "comp": e["comp"], "start": e["start"], "start_ts": e["start_ts"], "fin_ts": e["fin_ts"],
                 "mk": mk, "market": MARKET_LIB[mk] if mk != "team_total" else f"Plus/Moins {team}", "pick": o["lib"], "type": leg_type(mk, o["lib"], o["cote"], outs),
                 "label": label_for(e, mk, o["lib"], team, line), "market_id": market["market_id"], "pos": o["pos"], "cote": o["cote"],
-                "player": o["lib"] if mk in PLAYER_MK else None, "team": team, "line": line, "value_pct": v["value_pct"] if v else None, "why": spec.get("why")}
+                "player": o["lib"] if mk in PLAYER_MK else None, "team": team, "line": line, "side": side, "home": e["home"], "away": e["away"], "comp_id": e.get("comp_id"), "value_pct": v["value_pct"] if v else None, "why": spec.get("why")}
 
     def check_dispo(self, leg: dict, where: str) -> str:
         d = self.dispo.get(str(leg["event_id"]))
@@ -216,6 +245,8 @@ class Checker:
                 for u in all_legs:
                     if opposed(u["leg"], l):
                         self.errors.append(f"[{name}] : « {l['label']} » couvre « {u['leg']['label']} » du ticket {u['ticket']} ({l['match']})")
+                        self.rejets.append({"match": l["match"], "event_id": l["event_id"], "raison": "sélections opposées",
+                                            "selections": [{"ticket": name, "label": l["label"], "cote": l["cote"]}, {"ticket": u["ticket"], "label": u["leg"]["label"], "cote": u["leg"]["cote"]}]})
             dispo_status = "ok"
             for l in legs:
                 s = self.check_dispo(l, f"[{name}]")
@@ -245,6 +276,19 @@ class Checker:
                                 "link": link, "key": "|".join(sorted(f"{l['market_id']}:{l['pos']}" for l in legs)),
                                 "checks": {"one_per_match": len(set(evs)) == len(evs), "no_hedge": True, "dispo": dispo_status}})
             mise = mise_std
+        # Cohérence par scores possibles (tous tickets confondus) : il doit exister, pour chaque match, un score réaliste
+        # (max_buts buts au plus) qui fait gagner toutes les sélections proposées sur ce match. Sinon : contradiction.
+        max_buts = T.get("coherence_max_buts", 5)
+        by_ev = {}
+        for u in all_legs:
+            by_ev.setdefault(u["leg"]["event_id"], []).append(u)
+        for ev_id, us in by_ev.items():
+            uniq = list({(u["leg"]["market_id"], u["leg"]["pos"]): u for u in us}.values())
+            if len(uniq) > 1 and not scores_possibles([u["leg"] for u in uniq], max_buts):
+                detail = " + ".join(f"« {u['leg']['label']} » ({u['ticket']})" for u in uniq)
+                self.errors.append(f"contradiction sur {uniq[0]['leg']['match']} : aucun score de {max_buts} buts au plus ne fait gagner {detail}")
+                self.rejets.append({"match": uniq[0]["leg"]["match"], "event_id": ev_id, "raison": f"aucun score de {max_buts} buts au plus compatible",
+                                    "selections": [{"ticket": u["ticket"], "label": u["leg"]["label"], "cote": u["leg"]["cote"]} for u in uniq]})
         for p, names in players.items():
             if len(names) > T["max_tickets_par_joueur"]:
                 self.warnings.append(f"{p} dans {len(names)} tickets ({', '.join(sorted(names))})")
@@ -258,7 +302,7 @@ class Checker:
         for t in out_tickets:
             t["checks"]["no_hedge"] = not any(f"[{t['name']}]" in e and "couvre" in e for e in self.errors)
         return {"generated_at": doc.get("generated_at") or iso(self.now), "offer_created_at": self.offre.get("offer_created_at"), "author": doc.get("author", "claude"),
-                "params": params, "notes": doc.get("notes", []), "exclusions": doc.get("exclusions", []), "tickets": out_tickets,
+                "params": params, "notes": doc.get("notes", []), "exclusions": doc.get("exclusions", []), "rejets": doc.get("rejets", []), "tickets": out_tickets,
                 "check": {"ok": not self.errors, "errors": self.errors, "warnings": self.warnings, "checked_at": iso(self.now)}}
 
 
@@ -272,6 +316,13 @@ def main() -> int:
     doc = json.loads(p.read_text(encoding="utf-8"))
     c = Checker(a.now or now_ts())
     out = c.run(doc)
+    # Propositions écartées pour contradiction : mémorisées d'un essai à l'autre (fichier local ignoré par git), puis versées
+    # dans le champ `rejets` du fichier vérifié, d'où le relais les recopie au journal (scripts/suivi.py).
+    pend = load_json(REJETS_PEND, [])
+    if c.rejets:
+        vus = {json.dumps(r, sort_keys=True, ensure_ascii=False) for r in pend}
+        pend += [dict(r, at=iso(c.now)) for r in c.rejets if json.dumps(r, sort_keys=True, ensure_ascii=False) not in vus]
+        REJETS_PEND.write_text(json.dumps(pend, ensure_ascii=False, indent=1), encoding="utf-8")
     for t in out["tickets"]:
         print(f"\n== {t['name']} — {len(t['legs'])} sél. — cote {t['cote']} — gain {t['gain']} € pour {t['mise']:g} € — TRJ {t['trj']:.0%} — avant {t['deadline']} — dispo {t['checks']['dispo']}")
         for l in t["legs"]:
@@ -284,6 +335,9 @@ def main() -> int:
     if c.errors and not a.write_anyway:
         print(f"\n{len(c.errors)} erreur(s) : fichier non réécrit")
         return 1
+    if not c.errors and pend:
+        out["rejets"] = out.get("rejets", []) + pend
+        REJETS_PEND.unlink(missing_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{p} : {len(out['tickets'])} ticket(s), {len(c.warnings)} avertissement(s), {len(c.errors)} erreur(s)")
     return 1 if c.errors else 0

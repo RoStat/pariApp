@@ -2,3 +2,4 @@ offre/
 __pycache__/
 *.pyc
 .env
+data/.rejets_en_attente.json

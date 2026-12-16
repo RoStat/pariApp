@@ -43,6 +43,11 @@ Règle de risque de Jtab (25/11/2026) : **pas de match nul, pas de doublé joueu
   sous la fourchette et le dire dans `notes` (l'avertissement du vérificateur est alors normal).
 - Privilégier les sélections à `value_pct` ≥ 0 (surtout `picks`) ; éviter `value_pct` < −8 (FDJ nettement surcotée). Un marché sans
   référence (joueurs, buts équipe) se juge sur la cote, l'avis et le contexte, pas sur une intuition de score.
+- **Aucune contradiction, tous tickets confondus** (gros gains compris) : pour chaque match, il doit exister un score réaliste
+  (`coherence_max_buts` = 5 buts au plus, temps réglementaire) qui fait gagner TOUTES les sélections proposées sur ce match.
+  Interdit : victoire de A ici et nul ou victoire de B ailleurs ; « moins de 2,5 buts » ici et « A +1,5 » plus « B +1,5 » ailleurs ;
+  « A +2,5 » et « B +2,5 » (6 buts). Autorisé : « A +1,5 » et « B +1,5 » (2-2). Le vérificateur le contrôle (erreur « contradiction »),
+  mémorise seul la proposition écartée et la verse au journal : corriger la sélection et relancer, rien d'autre à faire.
 - Cohérence interne : une sélection par match et par ticket ; entre tickets, jamais deux choix incompatibles sur un même match
   (1 contre 2, Plus contre Moins…), ≤ 1 match commun entre deux tickets, un joueur dans ≤ 2 tickets.
 - Mix par défaut pour `nb = 5` : 1 « discipliné » (2–3 sélections, cote 3–8, marchés 1N2/double chance/+−2,5/les 2 marquent),
@@ -96,6 +101,10 @@ git add data/tickets.json && git commit -m "tickets $(date -u +%Y-%m-%dT%H:%MZ)"
   && (git pull --rebase origin main || (git checkout --theirs data/tickets.json; git add data/tickets.json; GIT_EDITOR=true git rebase --continue)) \
   && git push origin HEAD:main
 ```
-Seul `data/tickets.json` est modifié par l'agent. Compte rendu en 10 lignes : périmètre, tickets (nom, cote, gain, deadline), joueurs
+Seul `data/tickets.json` est modifié par l'agent. Le suivi est fait par le relais (`scripts/suivi.py`, à chaque passage) : il ajoute
+les tickets au journal `data/journal/AAAA-MM-JJ.json` (jamais réécrit), lit les scores finaux (ESPN, gratuit) dans `data/resultats.json`
+et produit `data/suivi.json` pour l'écran « Suivi » de l'appli. Ne jamais modifier ces fichiers à la main. Avant de composer, lire
+`data/suivi.json > stats` pour le compte rendu (bilan cumulé) ; n'en tirer aucune règle : aucune conclusion sous 100 sélections
+réglées par segment, et la logique de proposition ne change que sur décision de Jtab. Compte rendu en 10 lignes : périmètre, tickets (nom, cote, gain, deadline), joueurs
 écartés et pourquoi, avertissements restants, état des données (âge de l'offre, dispo `status`). Terminer par la ligne honnête :
 l'outil organise et évite les erreurs grossières, il ne crée pas d'avantage (espérance négative).

@@ -52,6 +52,15 @@
     "kelly_fraction": 0.25,
     "max_stake_pct_bankroll": 2.0
   },
+  "suivi": {
+    "_doc": "Suivi des propositions (scripts/suivi.py) : journal data/journal/, résultats data/resultats.json lus sur le tableau des scores public d'ESPN (gratuit, sans clé), synthèse data/suivi.json pour l'appli. fin_match_min = délai après le coup d'envoi avant de chercher le score ; refetch_hours = délai mini entre deux lectures d'une même journée ; abandon_jours = au-delà, sélection marquée introuvable ; seuil_conclusion = sélections réglées minimum par segment avant toute conclusion.",
+    "fin_match_min": 115, "refetch_hours": 3, "abandon_jours": 4, "keep_days": 60, "seuil_conclusion": 100,
+    "pays": {"L1 McDonald's": "France", "Ligue 2 BKT": "France", "Coupe de France": "France", "Premier League": "Angleterre", "EFL Cup": "Angleterre",
+             "LaLiga": "Espagne", "Copa del Rey": "Espagne", "Serie A": "Italie", "Coupe d'Italie": "Italie", "Bundesliga 1": "Allemagne",
+             "Cpe Portugal": "Portugal", "Coupe Pays-Bas": "Pays-Bas", "ChampionsLeague": "Europe", "Europa League": "Europe", "Europa Conf.": "Europe",
+             "LDC (F)": "Europe", "Ligue des Nations": "Europe", "LDN": "Europe", "Cpe intercont.": "International", "MLS": "États-Unis", "J-League": "Japon",
+             "D1 Ar.Saoudite": "Arabie saoudite", "D1 Afr. du Sud": "Afrique du Sud"}
+  },
   "offre_json": {
     "markets": ["1/N/2", "Double chance", "Plus/Moins", "Les 2 équipes marquent", "Buteur", "Buteur 2 fois ou plus", "Joueur décisif", "Un doublé sera-t-il marqué ?"],
     "team_total_lines": ["1,5", "2,5"],
@@ -73,7 +82,7 @@
   "tickets": {
     "_doc": "Paramètres par défaut des tickets composés par l'agent Claude (docs/COMPOSER.md) et vérifiés par scripts/check_tickets.py. marge_scan_min = temps pour aller scanner en point de vente.",
     "nb": 5, "mise": 3.0, "gain_min": 200, "gain_max": 2000, "max_legs": 12, "marge_scan_min": 45,
-    "max_matchs_communs": 1, "max_tickets_par_joueur": 2, "cote_max_jambe": 2.5, "marches_interdits": ["nul", "double"],
+    "max_matchs_communs": 1, "coherence_max_buts": 5, "max_tickets_par_joueur": 2, "cote_max_jambe": 2.5, "marches_interdits": ["nul", "double"],
     "_doc_jackpots": "Tickets gros gain ajoutés à chaque passage (demande de Jtab, 15/12/2026) : un par style, mise 1 à 3 €, gain hors fourchette = erreur. Règle de risque propre : jambes jusqu'à 16,00 (moins de jambes = moins de marge FDJ cumulée), nuls et doublés interdits comme ailleurs (décision de Jtab).",
     "jackpots": {
       "jackpot": {"gain_min": 2000, "gain_max": 5000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]},

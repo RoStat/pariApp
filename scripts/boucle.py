@@ -18,7 +18,7 @@ from common import CONFIG, ROOT, DATA, JOURNAL, now_ts, iso, load_json
 
 B = CONFIG["boucle"]
 STEPS = [("offre", ["scripts/fetch_offre.py"]), ("pinnacle", ["scripts/odds_ref.py"]), ("dispo", ["scripts/dispo.py"]),
-         ("clv", ["scripts/clv.py"]), ("alias", ["scripts/alias_issue.py"])]
+         ("clv", ["scripts/clv.py"]), ("suivi", ["scripts/suivi.py"]), ("alias", ["scripts/alias_issue.py"])]
 
 
 def log(msg: str) -> None:
