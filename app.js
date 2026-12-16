@@ -570,7 +570,10 @@ function renderSuivi(m) {
   }
   pager(0, 1);
   body.innerHTML = SV.tab === "lecons" ? `<p class="small"></p><p class="mut small">Résultats : ${esc(d.source_resultats || "")}. Mis à jour le ${esc(dm(d.updated_at))}.</p>`
-    : `<p class="small">Aucun réglage pour l'instant.</p><p class="mut small">Les curseurs (saisonnalité, part des paris « opportunité ») n'apparaîtront ici que si une étude les justifie, désactivés par défaut.</p><p class="mut small">« Joué par moi » est enregistré sur ce téléphone uniquement : le dépôt des données est public.</p>`;
+    : `<div class="strow"><span class="m">Buts en plus à la dernière journée</span><span></span><span>${(d.reglages || {}).derniere_journee_bonus_buts ? "+" + fmt(d.reglages.derniere_journee_bonus_buts, 1) : "désactivé"}</span></div>
+      <div class="strow"><span class="m">Ticket de couverture (mode pro)</span><span></span><span>${(d.reglages || {}).couverture_active ? "actif" : "coupé"}</span></div>
+      <div class="strow"><span class="m">Buts maximum pour la cohérence</span><span></span><span>${(d.reglages || {}).coherence_max_buts ?? 5}</span></div>
+      <p class="mut small" style="margin:8px 0 0">Ces réglages vivent dans le dépôt (config.json) : l'appli les affiche, elle ne peut pas les modifier. Pour en changer un, demande-le à Claude. Saisonnalité : seul l'effet « dernière journée » est solide (<a href="https://github.com/${REPO.owner}/${REPO.name}/blob/${REPO.branch}/data/saisonnalite.md" target="_blank" rel="noopener">étude</a>), et il ne bat pas les cotes.</p><p class="mut small">« Joué par moi » est enregistré sur ce téléphone uniquement : le dépôt des données est public.</p>`;
 }
 function nav(m, prev, next, check, label) {
   const n = el(`<div class="nav"><button id="prev">← Retour</button>${next != null ? `<button class="pri" id="next">${label || "Suivant →"}</button>` : ""}</div>`);
