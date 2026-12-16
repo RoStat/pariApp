@@ -137,6 +137,32 @@ class TestJackpots(unittest.TestCase):
         self.assertEqual([t["mise"] for t in out["tickets"]], [1.0, 3.0])
 
 
+class TestCouverture(unittest.TestCase):
+    """Mode parieur pro : le ticket de couverture doit rembourser, par son gain net, les mises des tickets qu'il nomme."""
+    def setUp(self):
+        self.saved = (ct.T["cote_max_jambe"], ct.T.get("couverture"), ct.T.get("jackpots"))
+        ct.T["couverture"] = {"actif": True, "cote_min": 1.5, "cote_max": 9, "cote_max_jambe": 99, "marches_interdits": [], "mise_min": 1, "mise_max": 12}
+        ct.T["jackpots"] = {"jackpot": {"gain_min": 1, "gain_max": 10 ** 6, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 99, "marches_interdits": []}}
+        self.ose = {"name": "Osé", "style": "jackpot", "mise": 3, "legs": [{"event_id": 1, "mk": "1N2", "pick": "N"}, {"event_id": 3, "mk": "1N2", "pick": "1"}]}
+        self.couv = lambda mise: {"name": "Couv", "style": "couverture", "mise": mise, "couvre": ["Osé"], "legs": [{"event_id": 2, "mk": "1N2", "pick": "1"}, {"event_id": 3, "mk": "1N2", "pick": "1"}]}
+
+    def tearDown(self):
+        ct.T["cote_max_jambe"], ct.T["couverture"], ct.T["jackpots"] = self.saved
+
+    def test_rembourse(self):
+        c, out = run([self.ose, self.couv(3)])   # cote 2,3 x 2,6 = 5,98 : gain net ~15 € >= 3 €
+        self.assertEqual(c.errors, []); self.assertEqual(out["tickets"][1]["rembourse"], 3.0)
+
+    def test_mise_insuffisante_ou_cible_absente(self):
+        ose2 = {"name": "Osé 2", "style": "jackpot", "mise": 3, "legs": [{"event_id": 1, "mk": "1N2", "pick": "N"}, {"event_id": 2, "mk": "1N2", "pick": "1"}]}
+        c, _ = run([self.ose, ose2, dict(self.couv(1), couvre=["Osé", "Osé 2"])])   # gain net ~4,98 € < 6 € de mises
+        self.assertTrue(any("rembourser" in e for e in c.errors), c.errors)
+        c, _ = run([self.ose, dict(self.couv(3), couvre=["Inconnu"])])
+        self.assertTrue(any("couvre" in e for e in c.errors), c.errors)
+        c, _ = run([self.ose, self.couv(20)])
+        self.assertTrue(any("mise" in e and "hors" in e for e in c.errors), c.errors)
+
+
 class TestPlafondRisque(unittest.TestCase):
     """Règles de risque de config.json > tickets : pas de match nul, pas de doublé joueur, cote d'une jambe plafonnée."""
     def setUp(self):

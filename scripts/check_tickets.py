@@ -228,10 +228,12 @@ class Checker:
                 self.errors.append(f"[{name}] : {len(legs)} sélections > {T['max_legs']}")
             style = t.get("style") or "melange"
             J = T.get("jackpots", {}).get(style)   # tickets « gros gain » : règles propres (config.json > tickets > jackpots)
+            if style == "couverture":              # mode parieur pro : ticket court dont le gain net rembourse les mises des tickets osés
+                J = T.get("couverture") or {}
             R = {**T, **(J or {})}
             tmise = float(t.get("mise", mise))
-            if J and not (J["mise_min"] <= tmise <= J["mise_max"]):
-                self.errors.append(f"[{name}] : mise {tmise:g} € hors {J['mise_min']:g}–{J['mise_max']:g} € (ticket {style})")
+            if J and not (J.get("mise_min", 1) <= tmise <= J["mise_max"]):
+                self.errors.append(f"[{name}] : mise {tmise:g} € hors {J.get('mise_min', 1):g}–{J['mise_max']:g} € (ticket {style})")
             evs = [l["event_id"] for l in legs]
             if len(set(evs)) != len(evs):
                 self.errors.append(f"[{name}] : deux sélections sur un même match")
@@ -265,7 +267,9 @@ class Checker:
             trj = prod(T["trj"].get(TRJ_KEY[l["mk"]], 0.8) for l in legs) * (1 + b * (1 - 1 / cote))
             link = "https://33xb.adj.st/betslip?bet_type=1&" + "&".join(f"market_id={l['market_id']},{l['pos']}" for l in legs) + f"&adj_t={ADJ_T}&pr=0"
             deadline = min(l["fin_ts"] for l in legs)
-            if J and not (J["gain_min"] <= gain <= J["gain_max"]):
+            if J and "cote_min" in J and not (J["cote_min"] <= cote <= J["cote_max"]):
+                self.errors.append(f"[{name}] : cote {cote:.2f} hors {J['cote_min']}–{J['cote_max']} (ticket {style})")
+            if J and "gain_min" in J and not (J["gain_min"] <= gain <= J["gain_max"]):
                 self.errors.append(f"[{name}] : gain {gain:.0f} € hors {J['gain_min']}–{J['gain_max']} € (ticket {style}, mise {mise:g} €)")
             for l in legs:
                 all_legs.append({"leg": l, "ticket": name}); ev_count[l["event_id"]] = ev_count.get(l["event_id"], 0) + 1
@@ -273,7 +277,7 @@ class Checker:
                     players.setdefault(l["player"], set()).add(name)
             out_tickets.append({"id": t.get("id") or f"{iso(self.now)[:10]}-{i}", "name": name, "style": style, "story": t.get("story", ""), "legs": legs,
                                 "cote": round(cote, 2), "mise": mise, "gain": round(gain, 2), "boost": b, "trj": round(trj, 3), "deadline": iso(deadline), "deadline_ts": deadline,
-                                "link": link, "key": "|".join(sorted(f"{l['market_id']}:{l['pos']}" for l in legs)),
+                                "couvre": t.get("couvre"), "link": link, "key": "|".join(sorted(f"{l['market_id']}:{l['pos']}" for l in legs)),
                                 "checks": {"one_per_match": len(set(evs)) == len(evs), "no_hedge": True, "dispo": dispo_status}})
             mise = mise_std
         # Cohérence par scores possibles (tous tickets confondus) : il doit exister, pour chaque match, un score réaliste
@@ -295,10 +299,20 @@ class Checker:
         for a_i in range(len(out_tickets)):
             for b_i in range(a_i + 1, len(out_tickets)):
                 common = {l["event_id"] for l in out_tickets[a_i]["legs"]} & {l["event_id"] for l in out_tickets[b_i]["legs"]}
-                if any(x["style"] in T.get("jackpots", {}) for x in (out_tickets[a_i], out_tickets[b_i])):
+                if any(x["style"] in T.get("jackpots", {}) or x["style"] == "couverture" for x in (out_tickets[a_i], out_tickets[b_i])):
                     continue   # un ticket gros gain peut recouper les autres (il lui faut beaucoup de matchs)
                 if len(common) > T["max_matchs_communs"]:
                     self.warnings.append(f"{out_tickets[a_i]['name']} et {out_tickets[b_i]['name']} partagent {len(common)} matchs")
+        for t in out_tickets:   # couverture : le gain net doit rembourser les mises des tickets nommés dans `couvre`
+            if t["style"] != "couverture":
+                continue
+            cibles = [x for x in out_tickets if x["name"] in (t.get("couvre") or [])]
+            if not cibles or len(cibles) != len(t.get("couvre") or []):
+                self.errors.append(f"[{t['name']}] : `couvre` doit nommer des tickets existants du fichier"); continue
+            a_rembourser, net = sum(x["mise"] for x in cibles), t["gain"] - t["mise"]
+            t["rembourse"] = round(a_rembourser, 2)
+            if net + 0.005 < a_rembourser:
+                self.errors.append(f"[{t['name']}] : gain net {net:.2f} € < {a_rembourser:.2f} € de mises à rembourser ({', '.join(x['name'] for x in cibles)}) : augmenter la mise ou la cote")
         for t in out_tickets:
             t["checks"]["no_hedge"] = not any(f"[{t['name']}]" in e and "couvre" in e for e in self.errors)
         return {"generated_at": doc.get("generated_at") or iso(self.now), "offer_created_at": self.offre.get("offer_created_at"), "author": doc.get("author", "claude"),

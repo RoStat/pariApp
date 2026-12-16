@@ -75,12 +75,25 @@ mise hors fourchette.
   en première ligne des `notes` et du compte rendu.
 - Compte rendu : donner pour chacun cote, mise, gain, TRJ et la probabilité approximative de gain (TRJ / cote).
 
+## 3 ter. Mode parieur pro : le ticket de couverture (demande de Jtab, 16/12/2026)
+Si `config.json > tickets > couverture > actif` est vrai, ajouter à chaque passage UN ticket `"style": "couverture"`, placé juste avant
+les tickets gros gain du passage, avec `"couvre": ["<nom du gros gain 1>", "<nom du gros gain 2>"]` (les gros gains composés à CE passage,
+pas ceux conservés d'un passage précédent, déjà couverts).
+- But : si ce ticket passe, son **gain net rembourse les mises des tickets osés** qu'il nomme. Le vérificateur le contrôle (erreur sinon)
+  et écrit le montant remboursé (`rembourse`).
+- Composition : 2 sélections (3 au plus), les plus sûres du passage, chacune ≤ 1,60, ni nul ni doublé, de préférence « gagne ou mène de
+  2 buts », double chance ou buts d'un gros favori ; cote totale entre 1,70 et 2,60. Aucune sélection en contradiction avec les autres tickets.
+- Mise : `mises à rembourser / (cote − 1)`, arrondie au demi-euro supérieur, 12 € au plus. Exemple : 6 € de gros gains, cote 2,00 → 6 €.
+- Fermeture : le ticket doit rester jouable aussi longtemps que les tickets qu'il couvre sont à valider (même première échéance ou plus tard).
+- Dans `story` et dans le compte rendu, dire la vérité : la couverture ne crée pas d'avantage, elle augmente la somme engagée ; elle passe
+  environ une fois sur deux, et quand elle perd la soirée coûte la couverture PLUS les tickets osés.
+
 ## 4. Écrire et vérifier
 `data/tickets.json` minimal (le script complète identifiants, cotes, liens, gains, TRJ, deadline) :
 ```json
 {"generated_at": "<ISO UTC>", "params": {"nb": 5, "mise": 3, "gmin": 200, "gmax": 2000},
  "notes": ["…"], "exclusions": [{"match": "…", "player": "…", "reason": "…"}],
- "tickets": [{"name": "…", "style": "melange|safe|discipline|jackpot|superjackpot", "story": "…", "legs": [
+ "tickets": [{"name": "…", "style": "melange|safe|discipline|couverture|jackpot|superjackpot", "story": "…", "legs": [
     {"event_id": 1318918, "mk": "1N2", "pick": "2", "why": "…"},
     {"event_id": 1318919, "mk": "OU25", "pick": "Plus"},
     {"event_id": 1318920, "mk": "team_total", "team": "Lille", "line": "1,5", "pick": "Plus"},

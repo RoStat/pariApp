@@ -84,6 +84,8 @@
     "nb": 5, "mise": 3.0, "gain_min": 200, "gain_max": 2000, "max_legs": 12, "marge_scan_min": 45,
     "max_matchs_communs": 1, "coherence_max_buts": 5, "max_tickets_par_joueur": 2, "cote_max_jambe": 2.5, "marches_interdits": ["nul", "double"],
     "_doc_jackpots": "Tickets gros gain ajoutés à chaque passage (demande de Jtab, 15/12/2026) : un par style, mise 1 à 3 €, gain hors fourchette = erreur. Règle de risque propre : jambes jusqu'à 16,00 (moins de jambes = moins de marge FDJ cumulée), nuls et doublés interdits comme ailleurs (décision de Jtab).",
+    "_doc_couverture": "Mode parieur pro (demande de Jtab, 16/12/2026) : à chaque passage, un ticket court style couverture dont le gain net rembourse les mises des tickets gros gain du passage (champ couvre). Jambes très courtes, cote totale autour de 2, mise calculée. actif=false pour le couper.",
+    "couverture": {"actif": true, "cote_min": 1.7, "cote_max": 2.6, "cote_max_jambe": 1.6, "marches_interdits": ["nul", "double"], "mise_min": 1, "mise_max": 12},
     "jackpots": {
       "jackpot": {"gain_min": 2000, "gain_max": 5000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]},
       "superjackpot": {"gain_min": 10000, "gain_max": 20000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]}

@@ -323,9 +323,74 @@ def synthese(props: list, res: dict, now: float) -> dict:
         "opportunites": agreger([l for l in lignes if l["opp"]], lambda l: l["type"]),
     }
     limite = now - S.get("keep_days", 60) * 86400
+    seuil = S.get("seuil_conclusion", 100)
     return {"updated_at": iso(now), "source_resultats": "ESPN (tableau des scores public), temps réglementaire",
-            "seuil_conclusion": S.get("seuil_conclusion", 100), "stats": stats,
+            "seuil_conclusion": seuil, "stats": stats, "lecons": lecons(stats, seuil),
             "tickets": sorted((t for t in tickets if ts_of(t["at"]) >= limite), key=lambda t: t["at"], reverse=True)}
+
+
+# ---------------------------------------------------------------- 4. carnet d'apprentissage
+CARNET = DATA / "apprentissage.md"
+MANUEL = "<!-- manuel : tout ce qui suit est écrit à la main (suggestions, décisions de Jtab) et n'est jamais réécrit par le relais -->"
+DIMS = [("par_marche", "Type de marché"), ("par_cote", "Niveau de cote"), ("par_pays", "Pays"), ("par_competition", "Compétition")]
+TYPES_LIB = {"fav": "victoire du favori", "outsider": "victoire de l'outsider", "nul": "match nul", "dc": "double chance", "buts_eq": "buts d'une équipe",
+             "total": "plus/moins 2,5 buts", "btts": "les 2 équipes marquent", "mene2": "gagne ou mène de 2 buts", "buteur": "buteur", "double": "doublé",
+             "decisif": "joueur décisif", "double_match": "doublé dans le match"}
+
+
+def lecons(stats: dict, seuil: int) -> list:
+    """Constats factuels, du plus solide au plus fragile. Rien n'est conclu sous `seuil` sélections réglées dans le segment."""
+    L, T = stats["selections"], stats["tickets"]
+    out = []
+    if T["n"]:
+        out.append(f"Tickets : {T['gagnes']} gagnés sur {T['n']} réglés ; {T['mises']:.0f} € misés pour {T['retours']:.0f} € revenus "
+                   f"(bilan {T['retours'] - T['mises']:+.0f} €) si tout avait été joué.")
+    if L["n"]:
+        p = L["gagnes"] / L["n"]
+        etat = "mesuré" if L["n"] >= seuil else "à confirmer"
+        out.append(f"Sélections : {L['gagnes']} gagnées sur {L['n']} ({p:.0%}) [{etat}]. À ce taux, un ticket de 3 sélections passe environ "
+                   f"{p ** 3:.0%} du temps, de 6 sélections {p ** 6:.1%}, de 9 sélections {p ** 9:.2%}.")
+    for cle, lib in DIMS:
+        for x in stats.get(cle, []):
+            if x["n"] >= seuil:
+                nom = TYPES_LIB.get(x["segment"], x["segment"]) if cle == "par_marche" else x["segment"]
+                # écart-type approché du rendement d'une sélection : celui d'un pari gagné avec la fréquence observée à la cote moyenne
+                out.append(f"{lib} « {nom} » : {x['gagnes']}/{x['n']} gagnées ({x['taux']:.0%}), rendement {x['rendement']:+.0%} par euro [mesuré, {x['n']} sélections].")
+    petits = sum(1 for cle, _ in DIMS for x in stats.get(cle, []) if x["n"] < seuil)
+    if petits:
+        out.append(f"{petits} segments ont moins de {seuil} sélections réglées : leurs chiffres sont « à confirmer », aucune conclusion n'en est tirée.")
+    return out
+
+
+def ecrire_carnet(out: dict) -> None:
+    st, seuil = out["stats"], out["seuil_conclusion"]
+    manuel = ""
+    if CARNET.exists():
+        txt = CARNET.read_text(encoding="utf-8")
+        manuel = txt.split(MANUEL, 1)[1] if MANUEL in txt else ""
+    lig = ["# Carnet d'apprentissage", "",
+           f"Mis à jour le {out['updated_at']} par `scripts/suivi.py`. Source : toutes les propositions du journal (`data/journal/`), jouées ou non ; "
+           f"résultats {out['source_resultats']}.", "",
+           f"**Règle** : aucune conclusion tant qu'un segment a moins de {seuil} sélections réglées (« à confirmer »). Ce carnet ne modifie jamais "
+           "la logique de proposition : il suggère, Jtab valide.", "",
+           "Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = équilibre). La marge FDJ attendue est d'environ −16 % : "
+           "un rendement proche de −16 % est donc « normal », pas une erreur de l'outil.", "", "## Constats", ""]
+    lig += [f"- {x}" for x in out["lecons"]] or ["- Aucune sélection réglée pour l'instant."]
+    for cle, lib in DIMS:
+        rows = st.get(cle, [])
+        if not rows:
+            continue
+        lig += ["", f"## {lib}", "", "| Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |", "|---|---|---|---|---|---|"]
+        for x in rows:
+            nom = TYPES_LIB.get(x["segment"], x["segment"]) if cle == "par_marche" else x["segment"]
+            lig.append(f"| {nom} | {x['n']} | {x['gagnes']} | {x['taux']:.0%} | {x['rendement']:+.0%} | {'mesuré' if x['n'] >= seuil else 'à confirmer'} |")
+    lig += ["", "## Tickets par style", "", "| Style | Réglés | Gagnés | Misé | Revenu |", "|---|---|---|---|---|"]
+    lig += [f"| {x['segment']} | {x['n']} | {x['gagnes']} | {x['mises']:.0f} € | {x['retours']:.0f} € |" for x in st.get("par_style_ticket", [])]
+    if st.get("opportunites"):
+        lig += ["", "## Paris « opportunité »", "", "| Type | Réglées | Gagnées | Rendement |", "|---|---|---|---|"]
+        lig += [f"| {TYPES_LIB.get(x['segment'], x['segment'])} | {x['n']} | {x['gagnes']} | {x['rendement']:+.0%} |" for x in st["opportunites"]]
+    lig += ["", MANUEL]
+    CARNET.write_text("\n".join(lig) + (manuel if manuel.strip() else "\n\n## Suggestions en attente de validation\n\n_Aucune pour l'instant._\n"), encoding="utf-8")
 
 
 def fetch_espn(date: str) -> list:
@@ -360,6 +425,7 @@ def main() -> int:
     ancien = load_json(SUIVI, {})
     if ajoutes or appels or {k: v for k, v in ancien.items() if k != "updated_at"} != {k: v for k, v in out.items() if k != "updated_at"}:
         SUIVI.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        ecrire_carnet(out)
     st = out["stats"]
     update_summary(suivi_tickets_regles=st["tickets"]["n"], suivi_tickets_gagnes=st["tickets"]["gagnes"], suivi_selections_reglees=st["selections"]["n"],
                    suivi_en_attente=st["selections"]["en_attente"])
