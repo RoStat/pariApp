@@ -16,7 +16,7 @@ for i in 1 2 3 4; do
   git checkout --quiet "origin/$BR" -- . ':(exclude)data' ':(exclude)journal'
   if git cat-file -e "origin/$BR:data/tickets.json" 2>/dev/null; then git checkout --quiet "origin/$BR" -- data/tickets.json; fi
   # Fichiers cumulatifs du suivi : un run dont la copie de travail date d'avant leur création ne doit pas les supprimer.
-  for f in data/journal data/resultats.json data/suivi.json; do
+  for f in data/journal data/resultats.json data/suivi.json data/apprentissage.md data/saisonnalite.md; do
     if [ ! -e "$f" ] && git cat-file -e "origin/$BR:$f" 2>/dev/null; then git checkout --quiet "origin/$BR" -- "$f"; fi
   done
   git add data journal
