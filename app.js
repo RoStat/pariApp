@@ -23,6 +23,7 @@ const TYPES = { fav: "1N2", outsider: "Outsider", nul: "Nul", dc: "Dbl chance", 
 const MARKET_LIB = { fav: "1/N/2", outsider: "1/N/2", nul: "1/N/2", dc: "Double chance", total: "Plus/Moins 2,5", btts: "Les 2 équipes marquent", buts_eq: "Plus/Moins équipe", buteur: "Buteur", double: "Buteur 2 fois ou plus", decisif: "Joueur décisif", double_match: "Un doublé sera-t-il marqué ?" };
 
 const STEPS = ["Accueil", "Périmètre", "Compétitions", "Réglages", "Matchs", "Tickets"];
+const STEP_SUIVI = 7;             // tableau de bord « Suivi » (journal, résultats, stats), hors stepbar
 const STEP_CLAUDE = 6;            // écran « Tickets du jour (Claude) », hors stepbar
 const VALUE_BADGE_MIN = 3;        // value_pct d'une jambe Claude à partir duquel on affiche le badge value
 // claude = contenu brut de data/tickets.json (null si absent) ; claudeTickets = ses tickets convertis au format local (finishTicket)
@@ -344,10 +345,11 @@ function render(step, msg) {
       if (S.claudeTickets.length) $("#goClaude").onclick = () => render(STEP_CLAUDE);
     }
     m.appendChild(el(`<div class="card"><button class="${play.length ? "" : "pri"}" id="go" ${S.offre ? "" : "disabled"} style="width:100%">${play.length ? "Composer moi-même" : "Préparer ma soirée →"}</button>
-      <div class="row" style="margin-top:8px"><button class="sm" id="reload">Recharger les données</button><button class="sm" id="exp0">Exporter le journal (${validated.length})</button></div>
+      <div class="row" style="margin-top:8px"><button class="sm" id="goSuivi">Suivi</button><button class="sm" id="reload">Recharger les données</button><button class="sm" id="exp0">Exporter le journal (${validated.length})</button></div>
       <p class="mut small" style="margin-top:8px">Outil d'organisation : il ne crée pas d'avantage, que les tickets soient composés par Claude ou ici. Le TRJ point de vente est plafonné à 76,5 %, un combiné multiplie les marges ; chaque ticket affiche son TRJ effectif.</p></div>`));
     if (S.offre) $("#go").onclick = () => render(1);
     $("#reload").onclick = () => { S.loadError = null; load(); };
+    $("#goSuivi").onclick = () => render(STEP_SUIVI);
     $("#exp0").onclick = exportJournal;
   }
   if (step === 1) {
@@ -440,6 +442,7 @@ function render(step, msg) {
     nav(m, 4, null);
   }
   if (step === STEP_CLAUDE) renderClaude(m);
+  if (step === STEP_SUIVI) renderSuivi(m);
   window.scrollTo(0, 0);
 }
 // Écran « Tickets du jour » : même présentation que l'étape 5, sans régénération ni retrait de jambe (tickets vérifiés côté serveur).
@@ -475,6 +478,92 @@ function renderClaude(m) {
   $("#exp").onclick = exportJournal;
   const n = el(`<div class="nav"><button id="prev">← Accueil</button><button id="next">Composer moi-même</button></div>`);
   n.querySelector("#prev").onclick = () => render(0); n.querySelector("#next").onclick = () => render(1); m.appendChild(n);
+}
+
+// ---------- Suivi : journal des propositions, résultats, stats (data/suivi.json produit par scripts/suivi.py) ----------
+// « Joué par moi » reste sur ce téléphone (localStorage) : le dépôt est public, rien de personnel n'y est écrit.
+let joues = new Set(ls.get("pariapp.joues", []));
+const estJoue = (cle) => joues.has(cle) || isValidated(cle);
+function setJoue(cle, on) { if (on) joues.add(cle); else { joues.delete(cle); validated = validated.filter(v => v.key !== cle); saveValidated(); } ls.set("pariapp.joues", [...joues]); }
+const SV = { tab: "hist", page: 0, open: null, qui: "tous", dim: "global", data: null, err: null };
+const RES = { G: ["gagné", "ok"], P: ["perdu", "bad"], A: ["annulé", "mut"], "?": ["en attente", "warn"], I: ["introuvable", "mut"] };
+const STYLE_LIB = { melange: "Mélange", safe: "Safe", discipline: "Discipliné", risque: "Risqué", jackpot: "Gros gain 2–5 k€", superjackpot: "Gros gain 10–20 k€" };
+const TRANCHES = [[1.5, "moins de 1,50"], [2, "1,50 à 1,99"], [3, "2,00 à 2,99"], [6, "3,00 à 5,99"], [1e9, "6,00 et plus"]];
+const pageRows = (reserve, h) => Math.max(3, Math.floor((window.innerHeight - reserve) / h));
+function agg(rows, key) {
+  const seg = {};
+  rows.forEach(l => { const k = key(l); const d = seg[k] ||= { segment: k, n: 0, gagnes: 0, ret: 0 }; d.n++; if (l.res === "G") { d.gagnes++; d.ret += l.cote; } else if (l.res === "A") d.ret += 1; });
+  return Object.values(seg).map(d => ({ ...d, taux: d.gagnes / d.n, rendement: d.ret / d.n - 1 })).sort((a, b) => b.n - a.n);
+}
+// Stats « mes tickets joués » : recalculées ici à partir des tickets de data/suivi.json cochés sur ce téléphone.
+function statsJoues(tickets) {
+  const mine = tickets.filter(t => estJoue(t.cle)); const regles = mine.filter(t => "GPA".includes(t.statut));
+  const lignes = mine.flatMap(t => t.legs.filter(l => "GPA".includes(l.res)).map(l => ({ ...l, style: t.style })));
+  const styles = {}; regles.forEach(t => { const d = styles[t.style || "?"] ||= { segment: t.style || "?", n: 0, gagnes: 0, mises: 0, retours: 0 }; d.n++; d.gagnes += t.statut === "G"; d.mises += t.mise; d.retours += t.retour || 0; });
+  return { selections: { n: lignes.length, gagnes: lignes.filter(l => l.res === "G").length, en_attente: mine.flatMap(t => t.legs).filter(l => l.res === "?").length },
+    tickets: { n: regles.length, gagnes: regles.filter(t => t.statut === "G").length, mises: regles.reduce((s, t) => s + t.mise, 0), retours: regles.reduce((s, t) => s + (t.retour || 0), 0), en_attente: mine.filter(t => t.statut === "?").length },
+    par_style_ticket: Object.values(styles), par_pays: agg(lignes, l => l.pays), par_competition: agg(lignes, l => l.comp), par_marche: agg(lignes, l => l.type),
+    par_cote: agg(lignes, l => TRANCHES.find(x => l.cote < x[0])[1]), opportunites: agg(lignes.filter(l => l.opp), l => l.type) };
+}
+function renderSuivi(m) {
+  const box = el(`<div class="suivi"><div class="tabs">${[["hist", "Historique"], ["stats", "Stats"], ["lecons", "Leçons"], ["conf", "Config."]].map(([k, l]) => `<span class="tab ${SV.tab === k ? 'on' : ''}" data-k="${k}">${l}</span>`).join("")}</div><div class="sbody" id="sbody"></div>
+    <div class="sfoot"><button class="sm" id="sback">← Accueil</button><span class="mut small" id="sinfo"></span><span class="row" style="gap:4px"><button class="sm" id="sprev">‹</button><button class="sm" id="snext">›</button></span></div></div>`);
+  m.appendChild(box);
+  box.querySelectorAll(".tab").forEach(t => t.onclick = () => { SV.tab = t.dataset.k; SV.page = 0; SV.open = null; render(STEP_SUIVI); });
+  $("#sback").onclick = () => SV.open ? (SV.open = null, render(STEP_SUIVI)) : render(0);
+  const body = $("#sbody"); const pager = (n, per) => { const pages = Math.max(1, Math.ceil(n / per)); SV.page = Math.min(SV.page, pages - 1);
+    $("#sinfo").textContent = pages > 1 ? `page ${SV.page + 1} / ${pages}` : ""; $("#sprev").disabled = SV.page <= 0; $("#snext").disabled = SV.page >= pages - 1;
+    $("#sprev").onclick = () => { SV.page--; render(STEP_SUIVI); }; $("#snext").onclick = () => { SV.page++; render(STEP_SUIVI); }; return SV.page * per; };
+  if (!SV.data && !SV.err) { body.innerHTML = `<p class="mut">Chargement du suivi…</p>`; pager(0, 1);
+    fetchJson("suivi.json", true).then(j => { if (j) SV.data = j; else SV.err = "Aucun suivi disponible pour l'instant."; if (S.step === STEP_SUIVI) render(STEP_SUIVI); }); return; }
+  if (SV.err) { body.innerHTML = `<p class="mut">${esc(SV.err)}</p>`; pager(0, 1); return; }
+  const d = SV.data; const seuil = d.seuil_conclusion || 100;
+  if (SV.tab === "hist") {
+    if (SV.open) {
+      const t = d.tickets.find(x => x.cle === SV.open); const [lib, cls] = RES[t.statut];
+      const perL = pageRows(300, 40); const fromL = pager(t.legs.length, perL);
+      body.innerHTML = `<p class="small" style="margin:0 0 4px"><b>${esc(t.name)}</b> · ${esc(dm(t.at))} · cote ${fmt(t.cote)} · ${fmt(t.mise)} € → ${fmt(t.gain)} € · <b class="${cls}">${lib}</b></p>` +
+        t.legs.slice(fromL, fromL + perL).map(l => `<div class="sleg"><span class="dot ${RES[l.res][1]}" title="${RES[l.res][0]}">${l.res === "?" ? "…" : l.res}</span><span class="m">${esc(l.label)}<br><span class="mut">${esc(l.match)}${l.score ? " · " + l.score : ""} · ${esc(l.comp)}</span></span><span class="c">${fmt(l.cote)}</span></div>`).join("");
+      $("#sback").textContent = "← Liste"; return;
+    }
+    const per = pageRows(250, 47); const from = pager(d.tickets.length, per);
+    body.innerHTML = d.tickets.length ? "" : `<p class="mut">Aucune proposition enregistrée.</p>`;
+    d.tickets.slice(from, from + per).forEach(t => {
+      const [lib, cls] = RES[t.statut]; const g = t.legs.filter(l => l.res === "G").length; const r = t.legs.filter(l => "GPA".includes(l.res)).length;
+      const row = el(`<div class="srow"><input type="checkbox" title="joué par moi" ${estJoue(t.cle) ? "checked" : ""}><span class="m"><b>${esc(t.name)}</b><br><span class="mut">${esc(dm(t.at))} · cote ${fmt(t.cote)} · ${g}/${r || t.legs.length} sél.</span></span><span class="c ${cls}">${t.statut === "G" ? "+" + fmt(t.retour - t.mise) + " €" : t.statut === "P" ? "−" + fmt(t.mise) + " €" : lib}</span></div>`);
+      row.querySelector("input").onclick = (e) => { e.stopPropagation(); setJoue(t.cle, e.target.checked); };
+      row.onclick = () => { SV.open = t.cle; render(STEP_SUIVI); };
+      body.appendChild(row);
+    });
+    return;
+  }
+  if (SV.tab === "stats") {
+    const st = SV.qui === "joues" ? statsJoues(d.tickets) : d.stats;
+    const DIMS = [["global", "Global"], ["par_pays", "Pays"], ["par_competition", "Compét."], ["par_marche", "Marché"], ["par_cote", "Cote"], ["opportunites", "Opport."]];
+    body.innerHTML = `<div class="chips">${[["tous", "Toutes les propositions"], ["joues", "Mes tickets joués"]].map(([k, l]) => `<span class="chip sm ${SV.qui === k ? 'on' : ''}" data-q="${k}">${l}</span>`).join("")}</div>
+      <div class="chips">${DIMS.map(([k, l]) => `<span class="chip sm ${SV.dim === k ? 'on' : ''}" data-d="${k}">${l}</span>`).join("")}</div><div id="stab"></div>`;
+    body.querySelectorAll("[data-q]").forEach(c => c.onclick = () => { SV.qui = c.dataset.q; SV.page = 0; render(STEP_SUIVI); });
+    body.querySelectorAll("[data-d]").forEach(c => c.onclick = () => { SV.dim = c.dataset.d; SV.page = 0; render(STEP_SUIVI); });
+    const tab = $("#stab"); const sg = (x) => (x >= 0 ? "+" : "−") + fmt(Math.abs(x) * 100, 0) + " %";
+    if (SV.dim === "global") {
+      const T = st.tickets, L = st.selections; const bilan = T.retours - T.mises;
+      tab.innerHTML = `<div class="kgrid"><div><span class="mut">Tickets réglés</span><b>${T.n}</b><span class="mut">${T.gagnes} gagnés${T.n ? " · " + pct(T.gagnes / T.n) : ""}</span></div>
+        <div><span class="mut">Misé → revenu</span><b>${fmt(T.mises, 0)} → ${fmt(T.retours, 0)} €</b><span class="${bilan >= 0 ? 'ok' : 'bad'}">bilan ${bilan >= 0 ? "+" : "−"}${fmt(Math.abs(bilan), 0)} €${T.mises ? " · " + sg(bilan / T.mises) : ""}</span></div>
+        <div><span class="mut">Sélections réglées</span><b>${L.n}</b><span class="mut">${L.gagnes} gagnées${L.n ? " · " + pct(L.gagnes / L.n) : ""}</span></div>
+        <div><span class="mut">En attente</span><b>${L.en_attente}</b><span class="mut">sélections · ${T.en_attente} tickets</span></div></div>
+        <div class="stable">${(st.par_style_ticket || []).slice(0, pageRows(520, 26)).map(x => `<div class="strow"><span class="m">${esc(STYLE_LIB[x.segment] || x.segment)}</span><span>${x.gagnes}/${x.n}</span><span class="${x.retours - x.mises >= 0 ? 'ok' : 'bad'}">${x.mises ? sg((x.retours - x.mises) / x.mises) : ""}</span></div>`).join("")}</div>
+        <p class="mut small" style="margin:6px 0 0">${SV.qui === "joues" ? "Tickets cochés « joué » sur ce téléphone, 60 derniers jours." : "Toutes les propositions depuis le début, jouées ou non."}</p>`;
+      pager(0, 1); return;
+    }
+    const rows = st[SV.dim] || []; const per = pageRows(390, 26); const from = pager(rows.length, per);
+    tab.innerHTML = `<div class="stable"><div class="strow head"><span class="m">${esc(DIMS.find(x => x[0] === SV.dim)[1])}</span><span>gagnées</span><span>rendement</span></div>` +
+      (rows.length ? rows.slice(from, from + per).map(x => `<div class="strow"><span class="m">${esc(SV.dim === "par_marche" || SV.dim === "opportunites" ? (TYPES[x.segment] || x.segment) : x.segment)}${x.n < seuil ? ` <span class="mut">à confirmer</span>` : ""}</span><span>${x.gagnes}/${x.n} · ${pct(x.taux)}</span><span class="${x.rendement >= 0 ? 'ok' : 'bad'}">${sg(x.rendement)}</span></div>`).join("") : `<p class="mut small">Aucune sélection réglée dans cette vue.</p>`) +
+      `</div><p class="mut small" style="margin:6px 0 0">Rendement = gain moyen par euro si chaque sélection était jouée seule. Moins de ${seuil} sélections : à confirmer, pas de conclusion.</p>`;
+    return;
+  }
+  pager(0, 1);
+  body.innerHTML = SV.tab === "lecons" ? `<p class="small">Le carnet d'apprentissage n'est pas encore écrit : il demande assez de résultats pour ne pas conclure sur du bruit.</p><p class="mut small">Règle fixée : aucune conclusion sous ${seuil} sélections réglées par segment. Aujourd'hui : ${d.stats.selections.n} sélections réglées au total, ${d.stats.selections.introuvables || 0} introuvables.</p><p class="mut small">Résultats : ${esc(d.source_resultats || "")}. Mis à jour le ${esc(dm(d.updated_at))}.</p>`
+    : `<p class="small">Aucun réglage pour l'instant.</p><p class="mut small">Les curseurs (saisonnalité, part des paris « opportunité ») n'apparaîtront ici que si une étude les justifie, désactivés par défaut.</p><p class="mut small">« Joué par moi » est enregistré sur ce téléphone uniquement : le dépôt des données est public.</p>`;
 }
 function nav(m, prev, next, check, label) {
   const n = el(`<div class="nav"><button id="prev">← Retour</button>${next != null ? `<button class="pri" id="next">${label || "Suivant →"}</button>` : ""}</div>`);
