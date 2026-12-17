@@ -90,7 +90,9 @@
     "couverture": {"actif": true, "cote_min": 1.7, "cote_max": 2.6, "cote_max_jambe": 1.6, "marches_interdits": ["nul", "double"], "mise_min": 1, "mise_max": 12},
     "jackpots": {
       "jackpot": {"gain_min": 2000, "gain_max": 5000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]},
-      "superjackpot": {"gain_min": 10000, "gain_max": 20000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]}
+      "superjackpot": {"gain_min": 10000, "gain_max": 20000, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]},
+      "jackpot_leger": {"gain_min": 200, "gain_max": 500, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]},
+      "superjackpot_leger": {"gain_min": 1600, "gain_max": 3400, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 16.0, "marches_interdits": ["nul", "double"]}
     },
     "trj": {"1N2": 0.843, "DC": 0.901, "OU25": 0.832, "BTTS": 0.824, "team_total": 0.83, "buteur": 0.75, "double": 0.70, "decisif": 0.75, "double_match": 0.80}
   }
