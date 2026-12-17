@@ -293,6 +293,24 @@ function hedges() {
   S.tickets.forEach((t, i) => t.legs.forEach(a => S.tickets.slice(i + 1).forEach(u => u.legs.forEach(b => { if (opposed(a, b)) out.push({ match: S.byId[a.ev].match, a: a.label, ta: t.name, b: b.label, tb: u.name }); }))));
   return out;
 }
+// ---------- envoi d'un ticket par WhatsApp ----------
+// Le nom et le numéro du contact restent sur ce téléphone (localStorage) : l'appli et le dépôt sont publics, on n'y écrit aucun numéro.
+// WhatsApp ouvre la conversation avec le message prêt ; il reste à appuyer sur « envoyer » (aucune appli web ne peut envoyer à ta place).
+const contact = () => ls.get("pariapp.contact", { nom: "Ahmed", tel: "" });
+function reglerContact() {
+  const c = contact();
+  const nom = prompt("Prénom du contact", c.nom || "Ahmed"); if (nom === null) return null;
+  const tel = prompt(`Numéro WhatsApp de ${nom || "ton contact"}, au format international (ex. 33612345678 pour le 06 12 34 56 78)`, c.tel || ""); if (tel === null) return null;
+  let n = tel.replace(/\D/g, ""); if (n.startsWith("00")) n = n.slice(2); else if (n.startsWith("0")) n = "33" + n.slice(1);
+  if (n.length < 9) { toast("Numéro incomplet"); return null; }
+  const v = { nom: nom.trim() || "Ahmed", tel: n }; ls.set("pariapp.contact", v); return v;
+}
+function envoyer(t) {
+  let c = contact(); if (!c.tel) { c = reglerContact(); if (!c) return; }
+  const txt = `${t.name}\nCote ${fmt(t.cote)} → ${fmt(t.gain)} € pour ${fmt(t.mise)} € · à valider avant ${hm(t.deadline)}\n`
+    + t.legs.map(l => `• ${legMatch(l)} : ${l.label} (${fmt(l.cote)})`).join("\n") + `\n${t.link}`;
+  window.open(`https://wa.me/${c.tel}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+}
 function recap(list = S.tickets, hd = hedges()) {
   return list.map(t => `${t.name} · ${t.legs.length} sél. · cote ${fmt(t.cote)} → ${fmt(t.gain)} € pour ${fmt(t.mise)} € · TRJ ${pct(t.trj)} · avant ${hm(t.deadline)}\n`
     + (t.story ? `${t.story}\n` : "")
@@ -421,7 +439,7 @@ function render(step, msg) {
         <div class="kpi"><span>Cote <b>${fmt(t.cote)}</b>${t.boost ? ` <span class="ok">+${fmt(t.boost * 100, 0)} %</span>` : ""}</span><span>Gain <b>${fmt(t.gain)} €</b></span><span title="Retour théorique au joueur de ce ticket (produit des TRJ des marchés, bonus Combi inclus)">TRJ <b class="${t.trj < 0.5 ? 'bad' : t.trj < 0.7 ? 'warn' : ''}">${pct(t.trj)}</b></span><span class="${late ? 'bad' : ''}">avant <b>${hm(t.deadline)}</b></span></div>
         <div class="legs"></div>
         <a class="open" href="${t.link}" target="_blank" rel="noopener">Ouvrir dans Parions Sport</a>
-        <div class="row" style="margin-top:8px"><button class="sm" data-a="regen">Régénérer</button><button class="sm" data-a="copy">Copier le lien</button></div></div>`);
+        <div class="row" style="margin-top:8px"><button class="sm" data-a="regen">Régénérer</button><button class="sm" data-a="copy">Copier le lien</button><button class="sm" data-a="wa">Envoyer à ${esc(contact().nom)}</button></div></div>`);
       t.legs.forEach((l, j) => {
         const e = S.byId[l.ev];
         const d = el(`<div class="leg"><span class="t">${TYPES[l.type]}</span><span class="m">${esc(e.match)}${l.isValue ? ` <span class="badge">value +${fmt(l.value, 1)} %</span>` : ""}<br><span class="mut small">${esc(l.label)} · ${hm(e.start_ts)}</span></span><span class="c">${fmt(l.cote)}</span><span class="x" title="Retirer">✕</span></div>`);
@@ -429,6 +447,7 @@ function render(step, msg) {
       });
       c.querySelector("input").onchange = e => { setValidated(t, e.target.checked); c.classList.toggle("done", e.target.checked); if (e.target.checked && cap && spentThisWeek() > cap) toast("Plafond hebdomadaire dépassé"); };
       c.querySelector("[data-a=regen]").onclick = () => regenTicket(i);
+      c.querySelector("[data-a=wa]").onclick = () => envoyer(t);
       c.querySelector("[data-a=copy]").onclick = () => copy(t.link, "Lien copié");
       m.appendChild(c);
     });
@@ -461,10 +480,11 @@ function renderClaude(m) {
       <div class="kpi"><span>Cote <b>${fmt(t.cote)}</b>${t.boost ? ` <span class="ok">+${fmt(t.boost * 100, 0)} %</span>` : ""}</span><span>Gain <b>${fmt(t.gain)} €</b> pour ${fmt(t.mise)} €</span><span title="Retour théorique au joueur de ce ticket, calculé côté serveur">TRJ <b class="${t.trj < 0.5 ? 'bad' : t.trj < 0.7 ? 'warn' : ''}">${pct(t.trj)}</b></span><span class="${off || late ? 'bad' : ''}">${off ? `fermé depuis <b>${hm(t.deadline)}</b>` : `avant <b>${hm(t.deadline)}</b>`}</span></div>
       ${dispo}<div class="legs"></div>
       <a class="open" href="${esc(t.link)}" target="_blank" rel="noopener">Ouvrir dans Parions Sport</a>
-      <div class="row" style="margin-top:8px"><button class="sm" data-a="copy">Copier le lien</button></div></div>`);
+      <div class="row" style="margin-top:8px"><button class="sm" data-a="copy">Copier le lien</button><button class="sm" data-a="wa">Envoyer à ${esc(contact().nom)}</button></div></div>`);
     t.legs.forEach(l => c.querySelector(".legs").appendChild(el(`<div class="leg"><span class="t">${TYPES[l.type] || esc(l.type)}</span><span class="m">${esc(legMatch(l))}${l.isValue ? ` <span class="badge">value +${fmt(l.value, 1)} %</span>` : ""}<br><span class="mut small">${esc(l.label)} · ${hm(legStart(l))}</span>${l.why ? `<br><span class="why">${esc(l.why)}</span>` : ""}</span><span class="c">${fmt(l.cote)}</span></div>`)));
     c.querySelector("input").onchange = e => { setValidated(t, e.target.checked); c.classList.toggle("done", e.target.checked); if (e.target.checked && cap && spentThisWeek() > cap) toast("Plafond hebdomadaire dépassé"); };
     c.querySelector("[data-a=copy]").onclick = () => copy(t.link, "Lien copié");
+    c.querySelector("[data-a=wa]").onclick = () => envoyer(t);
     m.appendChild(c);
   });
   const notes = cl.notes || [], excl = cl.exclusions || [], warns = cl.check?.warnings || [];
@@ -573,7 +593,9 @@ function renderSuivi(m) {
     : `<div class="strow"><span class="m">Buts en plus à la dernière journée</span><span></span><span>${(d.reglages || {}).derniere_journee_bonus_buts ? "+" + fmt(d.reglages.derniere_journee_bonus_buts, 1) : "désactivé"}</span></div>
       <div class="strow"><span class="m">Ticket de couverture (mode pro)</span><span></span><span>${(d.reglages || {}).couverture_active ? "actif" : "coupé"}</span></div>
       <div class="strow"><span class="m">Buts maximum pour la cohérence</span><span></span><span>${(d.reglages || {}).coherence_max_buts ?? 5}</span></div>
+      <div class="strow"><span class="m">Contact WhatsApp : ${esc(contact().nom)}${contact().tel ? " (+" + esc(contact().tel) + ")" : " (numéro non saisi)"}</span><span></span><span><a href="#" id="chgContact">changer</a></span></div>
       <p class="mut small" style="margin:8px 0 0">Ces réglages vivent dans le dépôt (config.json) : l'appli les affiche, elle ne peut pas les modifier. Pour en changer un, demande-le à Claude. Saisonnalité : seul l'effet « dernière journée » est solide (<a href="https://github.com/${REPO.owner}/${REPO.name}/blob/${REPO.branch}/data/saisonnalite.md" target="_blank" rel="noopener">étude</a>), et il ne bat pas les cotes.</p><p class="mut small">« Joué par moi » est enregistré sur ce téléphone uniquement : le dépôt des données est public.</p>`;
+  const cg = $("#chgContact"); if (cg) cg.onclick = (e) => { e.preventDefault(); if (reglerContact()) render(STEP_SUIVI); };
 }
 function nav(m, prev, next, check, label) {
   const n = el(`<div class="nav"><button id="prev">← Retour</button>${next != null ? `<button class="pri" id="next">${label || "Suivant →"}</button>` : ""}</div>`);
