@@ -363,11 +363,15 @@ function render(step, msg) {
       if (S.claudeTickets.length) $("#goClaude").onclick = () => render(STEP_CLAUDE);
     }
     m.appendChild(el(`<div class="card"><button class="${play.length ? "" : "pri"}" id="go" ${S.offre ? "" : "disabled"} style="width:100%">${play.length ? "Composer moi-même" : "Préparer ma soirée →"}</button>
-      <div class="row" style="margin-top:8px"><button class="sm" id="goSuivi">Suivi</button><button class="sm" id="reload">Recharger les données</button><button class="sm" id="exp0">Exporter le journal (${validated.length})</button></div>
+      <div class="row" style="margin-top:8px"><button class="sm" id="goSuivi">Suivi</button><button class="sm" id="share">Partager l'appli</button><button class="sm" id="reload">Recharger les données</button><button class="sm" id="exp0">Exporter le journal (${validated.length})</button></div>
       <p class="mut small" style="margin-top:8px">Outil d'organisation : il ne crée pas d'avantage, que les tickets soient composés par Claude ou ici. Le TRJ point de vente est plafonné à 76,5 %, un combiné multiplie les marges ; chaque ticket affiche son TRJ effectif.</p></div>`));
     if (S.offre) $("#go").onclick = () => render(1);
     $("#reload").onclick = () => { S.loadError = null; load(); };
     $("#goSuivi").onclick = () => render(STEP_SUIVI);
+    // Partage de l'adresse de l'appli : feuille de partage du téléphone (WhatsApp, SMS…), sinon copie dans le presse-papiers.
+    $("#share").onclick = () => { const url = location.origin + location.pathname;
+      if (navigator.share) navigator.share({ title: "PariApp", text: "Les tickets Parions Sport du jour", url }).catch(() => { });
+      else copy(url, "Adresse de l'appli copiée"); };
     $("#exp0").onclick = exportJournal;
   }
   if (step === 1) {
