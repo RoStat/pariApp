@@ -487,7 +487,7 @@ const estJoue = (cle) => joues.has(cle) || isValidated(cle);
 function setJoue(cle, on) { if (on) joues.add(cle); else { joues.delete(cle); validated = validated.filter(v => v.key !== cle); saveValidated(); } ls.set("pariapp.joues", [...joues]); }
 const SV = { tab: "hist", page: 0, open: null, qui: "tous", dim: "global", data: null, err: null };
 const RES = { G: ["gagné", "ok"], P: ["perdu", "bad"], A: ["annulé", "mut"], "?": ["en attente", "warn"], I: ["introuvable", "mut"] };
-const STYLE_LIB = { melange: "Mélange", safe: "Safe", discipline: "Discipliné", risque: "Risqué", couverture: "Couverture", jackpot: "Gros gain 2–5 k€", superjackpot: "Gros gain 10–20 k€" };
+const STYLE_LIB = { melange: "Mélange", safe: "Safe", discipline: "Discipliné", risque: "Risqué", couverture: "Couverture", jackpot: "Gros gain 2–5 k€", superjackpot: "Gros gain 10–20 k€", jackpot_leger: "Allégé 200–500 €", superjackpot_leger: "Allégé 1,6–3,4 k€" };
 const TRANCHES = [[1.5, "moins de 1,50"], [2, "1,50 à 1,99"], [3, "2,00 à 2,99"], [6, "3,00 à 5,99"], [1e9, "6,00 et plus"]];
 const pageRows = (reserve, h) => Math.max(3, Math.floor((window.innerHeight - reserve) / h));
 function agg(rows, key) {
