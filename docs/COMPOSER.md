@@ -75,6 +75,20 @@ mise hors fourchette.
   en première ligne des `notes` et du compte rendu.
 - Compte rendu : donner pour chacun cote, mise, gain, TRJ et la probabilité approximative de gain (TRJ / cote).
 
+## 3 bis-2. Versions allégées des gros gains, à chaque passage (décision de Jtab, 17/12/2026)
+Sous les deux tickets gros gain du passage, ajouter leurs deux versions allégées, dans cet ordre :
+- `"style": "jackpot_leger"` : gain entre **200 et 500 €**, viser environ **10 fois moins** que le gros gain 2 000–5 000 € ;
+- `"style": "superjackpot_leger"` : gain entre **1 600 et 3 400 €**, viser environ **6 fois moins** que le gros gain 10 000–20 000 €.
+
+Même mise (1 à 3 €), mêmes règles de risque que les gros gains, fourchettes contrôlées par le vérificateur (`config.json > tickets > jackpots`).
+- Partir du gros gain correspondant, **mêmes matchs**, et alléger en exigeant moins de buts : « +2,5 buts » → « +1,5 but » ; « l'équipe gagne » →
+  « l'équipe marque deux fois » ou « gagne ou mène de 2 buts » ; « les 2 équipes marquent » → buts du seul favori. Ne changer que le nombre de
+  jambes nécessaire pour atteindre le rapport visé ; garder au moins 4 jambes à cote ≥ 1,20 pour le Combi Boosté.
+- Chaque jambe allégée doit rester compatible avec le gros gain d'origine et les autres tickets (contrôle de cohérence du vérificateur).
+- `story` et `why` disent ce qui a été allégé par rapport au gros gain. Nommer les tickets « Version allégée — … ».
+- Le ticket de couverture (§3 ter) ne couvre que les deux gros gains, pas les versions allégées, sauf demande contraire de Jtab.
+- Si un gros gain n'a pas pu être composé, pas de version allégée correspondante.
+
 ## 3 quater. Saisonnalité (réglage désactivé par défaut)
 `config.json > tickets > saisonnalite > derniere_journee_bonus_buts` vaut 0 : ne rien faire. S'il est supérieur à 0 (décision de Jtab), et
 seulement pour les matchs de la DERNIÈRE journée d'un championnat : pas de « moins de 2,5 buts » ni de « une équipe ne marque pas »,
