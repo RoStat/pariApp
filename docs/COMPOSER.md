@@ -86,7 +86,7 @@ Même mise (1 à 3 €), mêmes règles de risque que les gros gains, fourchette
   jambes nécessaire pour atteindre le rapport visé ; garder au moins 4 jambes à cote ≥ 1,20 pour le Combi Boosté.
 - Chaque jambe allégée doit rester compatible avec le gros gain d'origine et les autres tickets (contrôle de cohérence du vérificateur).
 - `story` et `why` disent ce qui a été allégé par rapport au gros gain. Nommer les tickets « Version allégée — … ».
-- Le ticket de couverture (§3 ter) ne couvre que les deux gros gains, pas les versions allégées, sauf demande contraire de Jtab.
+- Le ticket de couverture (§3 ter) couvre les quatre tickets : les deux gros gains et les deux versions allégées.
 - Si un gros gain n'a pas pu être composé, pas de version allégée correspondante.
 
 ## 3 quater. Saisonnalité (réglage désactivé par défaut)
@@ -96,13 +96,13 @@ préférer les marchés à buts. Source et limites : `data/saisonnalite.md` (auc
 
 ## 3 ter. Mode parieur pro : le ticket de couverture (demande de Jtab, 16/12/2026)
 Si `config.json > tickets > couverture > actif` est vrai, ajouter à chaque passage UN ticket `"style": "couverture"`, placé juste avant
-les tickets gros gain du passage, avec `"couvre": ["<nom du gros gain 1>", "<nom du gros gain 2>"]` (les gros gains composés à CE passage,
-pas ceux conservés d'un passage précédent, déjà couverts).
+les tickets gros gain du passage, avec `"couvre": [...]` nommant les QUATRE tickets osés du passage : les deux gros gains ET leurs deux versions allégées
+(décision de Jtab, 17/12/2026). Ne pas y mettre les tickets conservés d'un passage précédent, déjà couverts.
 - But : si ce ticket passe, son **gain net rembourse les mises des tickets osés** qu'il nomme. Le vérificateur le contrôle (erreur sinon)
   et écrit le montant remboursé (`rembourse`).
 - Composition : 2 sélections (3 au plus), les plus sûres du passage, chacune ≤ 1,60, ni nul ni doublé, de préférence « gagne ou mène de
   2 buts », double chance ou buts d'un gros favori ; cote totale entre 1,70 et 2,60. Aucune sélection en contradiction avec les autres tickets.
-- Mise : `mises à rembourser / (cote − 1)`, arrondie au demi-euro supérieur, 12 € au plus. Exemple : 6 € de gros gains, cote 2,00 → 6 €.
+- Mise : `mises à rembourser / (cote − 1)`, arrondie au demi-euro supérieur, 15 € au plus. Exemple : 10 € de tickets osés, cote 2,00 → 10 €.
 - Fermeture : le ticket doit rester jouable aussi longtemps que les tickets qu'il couvre sont à valider (même première échéance ou plus tard).
 - Dans `story` et dans le compte rendu, dire la vérité : la couverture ne crée pas d'avantage, elle augmente la somme engagée ; elle passe
   environ une fois sur deux, et quand elle perd la soirée coûte la couverture PLUS les tickets osés.
