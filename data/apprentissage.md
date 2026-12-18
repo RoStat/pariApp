@@ -1,6 +1,6 @@
 # Carnet d'apprentissage
 
-Mis à jour le 2026-12-17T21:00:04Z par `scripts/suivi.py`. Source : toutes les propositions du journal (`data/journal/`), jouées ou non ; résultats ESPN (tableau des scores public), temps réglementaire.
+Mis à jour le 2026-12-18T00:52:18Z par `scripts/suivi.py`. Source : toutes les propositions du journal (`data/journal/`), jouées ou non ; résultats ESPN (tableau des scores public), temps réglementaire.
 
 **Règle** : aucune conclusion tant qu'un segment a moins de 100 sélections réglées (« à confirmer »). Ce carnet ne modifie jamais la logique de proposition : il suggère, Jtab valide.
 
@@ -8,55 +8,56 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 
 ## Constats
 
-- Tickets : 6 gagnés sur 97 réglés ; 290 € misés pour 104 € revenus (bilan -186 €) si tout avait été joué.
-- Sélections : 249 gagnées sur 488 (51%) [mesuré]. À ce taux, un ticket de 3 sélections passe environ 13% du temps, de 6 sélections 1.8%, de 9 sélections 0.23%.
-- Type de marché « buts d'une équipe » : 82/175 gagnées (47%), rendement -29% par euro [mesuré, 175 sélections].
-- Type de marché « victoire du favori » : 78/142 gagnées (55%), rendement -10% par euro [mesuré, 142 sélections].
-- Niveau de cote « moins de 1,50 » : 124/205 gagnées (60%), rendement -18% par euro [mesuré, 205 sélections].
-- Niveau de cote « 1,50 à 1,99 » : 100/198 gagnées (50%), rendement -16% par euro [mesuré, 198 sélections].
-- Pays « Europe » : 82/162 gagnées (51%), rendement -23% par euro [mesuré, 162 sélections].
+- Tickets : 9 gagnés sur 106 réglés ; 318 € misés pour 136 € revenus (bilan -182 €) si tout avait été joué.
+- Sélections : 283 gagnées sur 541 (52%) [mesuré]. À ce taux, un ticket de 3 sélections passe environ 14% du temps, de 6 sélections 2.0%, de 9 sélections 0.29%.
+- Type de marché « buts d'une équipe » : 96/195 gagnées (49%), rendement -25% par euro [mesuré, 195 sélections].
+- Type de marché « victoire du favori » : 81/147 gagnées (55%), rendement -10% par euro [mesuré, 147 sélections].
+- Niveau de cote « moins de 1,50 » : 144/227 gagnées (63%), rendement -15% par euro [mesuré, 227 sélections].
+- Niveau de cote « 1,50 à 1,99 » : 106/208 gagnées (51%), rendement -15% par euro [mesuré, 208 sélections].
+- Pays « Europe » : 106/205 gagnées (52%), rendement -18% par euro [mesuré, 205 sélections].
 - 33 segments ont moins de 100 sélections réglées : leurs chiffres sont « à confirmer », aucune conclusion n'en est tirée.
 
 ## Type de marché
 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
-| buts d'une équipe | 175 | 82 | 47% | -29% | mesuré |
-| victoire du favori | 142 | 78 | 55% | -10% | mesuré |
-| les 2 équipes marquent | 76 | 43 | 57% | -17% | à confirmer |
-| double chance | 32 | 20 | 62% | -19% | à confirmer |
-| plus/moins 2,5 buts | 23 | 11 | 48% | -30% | à confirmer |
+| buts d'une équipe | 195 | 96 | 49% | -25% | mesuré |
+| victoire du favori | 147 | 81 | 55% | -10% | mesuré |
+| les 2 équipes marquent | 79 | 44 | 56% | -18% | à confirmer |
+| double chance | 35 | 23 | 66% | -15% | à confirmer |
+| plus/moins 2,5 buts | 26 | 14 | 54% | -23% | à confirmer |
 | match nul | 21 | 6 | 29% | -10% | à confirmer |
-| victoire de l'outsider | 11 | 3 | 27% | -26% | à confirmer |
-| gagne ou mène de 2 buts | 8 | 6 | 75% | +35% | à confirmer |
+| victoire de l'outsider | 20 | 5 | 25% | -18% | à confirmer |
+| gagne ou mène de 2 buts | 18 | 14 | 78% | +31% | à confirmer |
 
 ## Niveau de cote
 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
-| moins de 1,50 | 205 | 124 | 60% | -18% | mesuré |
-| 1,50 à 1,99 | 198 | 100 | 50% | -16% | mesuré |
-| 2,00 à 2,99 | 53 | 19 | 36% | -19% | à confirmer |
-| 3,00 à 5,99 | 32 | 6 | 19% | -41% | à confirmer |
+| moins de 1,50 | 227 | 144 | 63% | -15% | mesuré |
+| 1,50 à 1,99 | 208 | 106 | 51% | -15% | mesuré |
+| 2,00 à 2,99 | 64 | 26 | 41% | -7% | à confirmer |
+| 3,00 à 5,99 | 42 | 7 | 17% | -42% | à confirmer |
 
 ## Pays
 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
-| Europe | 162 | 82 | 51% | -23% | mesuré |
+| Europe | 205 | 106 | 52% | -18% | mesuré |
 | France | 90 | 37 | 41% | -36% | à confirmer |
-| Espagne | 80 | 42 | 52% | -10% | à confirmer |
-| Angleterre | 56 | 32 | 57% | -9% | à confirmer |
+| Espagne | 84 | 46 | 55% | -8% | à confirmer |
+| Angleterre | 58 | 34 | 59% | -7% | à confirmer |
 | Italie | 50 | 26 | 52% | -10% | à confirmer |
 | Allemagne | 41 | 24 | 58% | -12% | à confirmer |
 | Pays-Bas | 6 | 4 | 67% | -14% | à confirmer |
-| Portugal | 2 | 2 | 100% | +30% | à confirmer |
+| Portugal | 6 | 6 | 100% | +29% | à confirmer |
 | Colombie | 1 | 0 | 0% | -100% | à confirmer |
 
 ## Compétition
 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
+| Europa Conf. | 71 | 39 | 55% | -8% | à confirmer |
 | Premier League | 49 | 27 | 55% | -15% | à confirmer |
 | LaLiga | 49 | 28 | 57% | -6% | à confirmer |
 | L1 McDonald's | 48 | 19 | 40% | -37% | à confirmer |
@@ -66,25 +67,27 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 | Ligue 2 BKT | 42 | 18 | 43% | -35% | à confirmer |
 | Bundesliga 1 | 41 | 24 | 58% | -12% | à confirmer |
 | Europa League | 36 | 23 | 64% | -8% | à confirmer |
-| Copa del Rey | 31 | 14 | 45% | -17% | à confirmer |
-| Europa Conf. | 28 | 15 | 54% | -23% | à confirmer |
+| Copa del Rey | 35 | 18 | 51% | -11% | à confirmer |
 | LDC (F) | 12 | 7 | 58% | -15% | à confirmer |
-| EFL Cup | 7 | 5 | 71% | +37% | à confirmer |
+| EFL Cup | 9 | 7 | 78% | +36% | à confirmer |
 | Coupe d'Italie | 6 | 0 | 0% | -100% | à confirmer |
 | Coupe Pays-Bas | 6 | 4 | 67% | -14% | à confirmer |
-| Cpe Portugal | 2 | 2 | 100% | +30% | à confirmer |
+| Cpe Portugal | 6 | 6 | 100% | +29% | à confirmer |
 | D1 Colombie | 1 | 0 | 0% | -100% | à confirmer |
 
 ## Tickets par style
 
 | Style | Réglés | Gagnés | Misé | Revenu |
 |---|---|---|---|---|
-| melange | 40 | 1 | 120 € | 42 € |
+| melange | 42 | 1 | 126 € | 42 € |
 | discipline | 29 | 4 | 87 € | 45 € |
-| safe | 16 | 1 | 48 € | 16 € |
+| safe | 18 | 3 | 54 € | 38 € |
 | risque | 8 | 0 | 24 € | 0 € |
-| jackpot | 2 | 0 | 6 € | 0 € |
-| superjackpot | 2 | 0 | 5 € | 0 € |
+| jackpot | 3 | 0 | 9 € | 0 € |
+| superjackpot | 3 | 0 | 7 € | 0 € |
+| couverture | 1 | 1 | 6 € | 11 € |
+| jackpot_leger | 1 | 0 | 3 € | 0 € |
+| superjackpot_leger | 1 | 0 | 2 € | 0 € |
 
 <!-- manuel : tout ce qui suit est écrit à la main (suggestions, décisions de Jtab) et n'est jamais réécrit par le relais -->
 
