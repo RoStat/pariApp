@@ -606,4 +606,17 @@ function nav(m, prev, next, check, label) {
   const n = el(`<div class="nav"><button id="prev">← Retour</button>${next != null ? `<button class="pri" id="next">${label || "Suivant →"}</button>` : ""}</div>`);
   n.querySelector("#prev").onclick = () => render(prev); if (next != null) n.querySelector("#next").onclick = () => { if (!check || check()) render(next); }; m.appendChild(n);
 }
+// ---------- ouverture du panier Parions Sport ----------
+// Sur Android, le lien adj.st ouvert dans un nouvel onglet (target=_blank) ne déclenche pas toujours l'appli : l'onglet reçoit une
+// redirection vers intent:// sans geste de l'utilisateur et le navigateur (ou l'appli installée, ou un navigateur intégré) la bloque.
+// On ouvre donc directement l'appli, dans l'onglet courant, avec le même lien profond que celui que renvoie adj.st ;
+// si l'appli n'est pas installée, Android retombe sur le lien adj.st d'origine.
+function intentUrl(link) {
+  const u = new URL(link);
+  return `intent://betslip${u.search}#Intent;scheme=parionssport;package=com.fdj.parionssport;S.browser_fallback_url=${encodeURIComponent(link)};end`;
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a.open"); if (!a || !/Android/i.test(navigator.userAgent)) return;
+  e.preventDefault(); location.href = intentUrl(a.href);
+});
 load();
