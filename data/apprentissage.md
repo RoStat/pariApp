@@ -1,6 +1,6 @@
 # Carnet d'apprentissage
 
-Mis à jour le 2026-12-19T12:59:04Z par `scripts/suivi.py`. Source : toutes les propositions du journal (`data/journal/`), jouées ou non ; résultats ESPN (tableau des scores public), temps réglementaire.
+Mis à jour le 2026-12-19T15:58:59Z par `scripts/suivi.py`. Source : toutes les propositions du journal (`data/journal/`), jouées ou non ; résultats ESPN (tableau des scores public), temps réglementaire.
 
 **Règle** : aucune conclusion tant qu'un segment a moins de 100 sélections réglées (« à confirmer »). Ce carnet ne modifie jamais la logique de proposition : il suggère, Jtab valide.
 
@@ -9,10 +9,10 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 ## Constats
 
 - Tickets : 10 gagnés sur 114 réglés ; 351 € misés pour 160 € revenus (bilan -191 €) si tout avait été joué.
-- Sélections : 307 gagnées sur 586 (52%) [mesuré]. À ce taux, un ticket de 3 sélections passe environ 14% du temps, de 6 sélections 2.1%, de 9 sélections 0.30%.
+- Sélections : 308 gagnées sur 587 (52%) [mesuré]. À ce taux, un ticket de 3 sélections passe environ 14% du temps, de 6 sélections 2.1%, de 9 sélections 0.30%.
 - Type de marché « buts d'une équipe » : 109/219 gagnées (50%), rendement -23% par euro [mesuré, 219 sélections].
 - Type de marché « victoire du favori » : 83/150 gagnées (55%), rendement -9% par euro [mesuré, 150 sélections].
-- Niveau de cote « moins de 1,50 » : 161/244 gagnées (66%), rendement -12% par euro [mesuré, 244 sélections].
+- Niveau de cote « moins de 1,50 » : 162/245 gagnées (66%), rendement -12% par euro [mesuré, 245 sélections].
 - Niveau de cote « 1,50 à 1,99 » : 108/221 gagnées (49%), rendement -19% par euro [mesuré, 221 sélections].
 - Pays « Europe » : 106/205 gagnées (52%), rendement -18% par euro [mesuré, 205 sélections].
 - Pays « France » : 46/110 gagnées (42%), rendement -32% par euro [mesuré, 110 sélections].
@@ -25,7 +25,7 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 | buts d'une équipe | 219 | 109 | 50% | -23% | mesuré |
 | victoire du favori | 150 | 83 | 55% | -9% | mesuré |
 | les 2 équipes marquent | 80 | 44 | 55% | -18% | à confirmer |
-| double chance | 40 | 28 | 70% | -11% | à confirmer |
+| double chance | 41 | 29 | 71% | -10% | à confirmer |
 | gagne ou mène de 2 buts | 29 | 17 | 59% | -6% | à confirmer |
 | plus/moins 2,5 buts | 27 | 15 | 56% | -21% | à confirmer |
 | match nul | 21 | 6 | 29% | -10% | à confirmer |
@@ -35,7 +35,7 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
-| moins de 1,50 | 244 | 161 | 66% | -12% | mesuré |
+| moins de 1,50 | 245 | 162 | 66% | -12% | mesuré |
 | 1,50 à 1,99 | 221 | 108 | 49% | -19% | mesuré |
 | 2,00 à 2,99 | 75 | 31 | 41% | -4% | à confirmer |
 | 3,00 à 5,99 | 46 | 7 | 15% | -47% | à confirmer |
@@ -48,7 +48,7 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 | France | 110 | 46 | 42% | -32% | mesuré |
 | Espagne | 84 | 46 | 55% | -8% | à confirmer |
 | Angleterre | 58 | 34 | 59% | -7% | à confirmer |
-| Italie | 57 | 31 | 54% | -9% | à confirmer |
+| Italie | 58 | 32 | 55% | -8% | à confirmer |
 | Allemagne | 47 | 27 | 57% | -15% | à confirmer |
 | Pays-Bas | 7 | 5 | 71% | -9% | à confirmer |
 | Portugal | 6 | 6 | 100% | +29% | à confirmer |
@@ -63,7 +63,7 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
 | Europa Conf. | 71 | 39 | 55% | -8% | à confirmer |
-| Serie A | 51 | 31 | 61% | +2% | à confirmer |
+| Serie A | 52 | 32 | 62% | +2% | à confirmer |
 | Premier League | 49 | 27 | 55% | -15% | à confirmer |
 | LaLiga | 49 | 28 | 57% | -6% | à confirmer |
 | L1 McDonald's | 48 | 19 | 40% | -37% | à confirmer |
