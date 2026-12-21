@@ -1,6 +1,6 @@
 # Carnet d'apprentissage
 
-Mis à jour le 2026-12-20T22:14:40Z par `scripts/suivi.py`. Source : toutes les propositions du journal (`data/journal/`), jouées ou non ; résultats ESPN (tableau des scores public), temps réglementaire.
+Mis à jour le 2026-12-21T12:52:26Z par `scripts/suivi.py`. Source : toutes les propositions du journal (`data/journal/`), jouées ou non ; résultats ESPN (tableau des scores public), temps réglementaire.
 
 **Règle** : aucune conclusion tant qu'un segment a moins de 100 sélections réglées (« à confirmer »). Ce carnet ne modifie jamais la logique de proposition : il suggère, Jtab valide.
 
@@ -9,13 +9,13 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 ## Constats
 
 - Tickets : 15 gagnés sur 149 réglés ; 496 € misés pour 230 € revenus (bilan -267 €) si tout avait été joué.
-- Sélections : 418 gagnées sur 790 (53%) [mesuré]. À ce taux, un ticket de 3 sélections passe environ 15% du temps, de 6 sélections 2.2%, de 9 sélections 0.33%.
+- Sélections : 419 gagnées sur 792 (53%) [mesuré]. À ce taux, un ticket de 3 sélections passe environ 15% du temps, de 6 sélections 2.2%, de 9 sélections 0.32%.
 - Type de marché « buts d'une équipe » : 138/293 gagnées (47%), rendement -25% par euro [mesuré, 293 sélections].
-- Type de marché « victoire du favori » : 93/170 gagnées (55%), rendement -9% par euro [mesuré, 170 sélections].
+- Type de marché « victoire du favori » : 93/171 gagnées (54%), rendement -10% par euro [mesuré, 171 sélections].
 - Type de marché « les 2 équipes marquent » : 57/103 gagnées (55%), rendement -18% par euro [mesuré, 103 sélections].
-- Niveau de cote « moins de 1,50 » : 220/323 gagnées (68%), rendement -10% par euro [mesuré, 323 sélections].
+- Niveau de cote « moins de 1,50 » : 221/324 gagnées (68%), rendement -10% par euro [mesuré, 324 sélections].
 - Niveau de cote « 1,50 à 1,99 » : 138/274 gagnées (50%), rendement -16% par euro [mesuré, 274 sélections].
-- Niveau de cote « 2,00 à 2,99 » : 48/131 gagnées (37%), rendement -15% par euro [mesuré, 131 sélections].
+- Niveau de cote « 2,00 à 2,99 » : 48/132 gagnées (36%), rendement -16% par euro [mesuré, 132 sélections].
 - Pays « Europe » : 106/205 gagnées (52%), rendement -18% par euro [mesuré, 205 sélections].
 - Pays « France » : 65/147 gagnées (44%), rendement -28% par euro [mesuré, 147 sélections].
 - Pays « Espagne » : 74/128 gagnées (58%), rendement -3% par euro [mesuré, 128 sélections].
@@ -26,9 +26,9 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
 | buts d'une équipe | 293 | 138 | 47% | -25% | mesuré |
-| victoire du favori | 170 | 93 | 55% | -9% | mesuré |
+| victoire du favori | 171 | 93 | 54% | -10% | mesuré |
 | les 2 équipes marquent | 103 | 57 | 55% | -18% | mesuré |
-| double chance | 77 | 56 | 73% | -7% | à confirmer |
+| double chance | 78 | 57 | 73% | -7% | à confirmer |
 | gagne ou mène de 2 buts | 72 | 42 | 58% | +2% | à confirmer |
 | plus/moins 2,5 buts | 30 | 17 | 57% | -21% | à confirmer |
 | victoire de l'outsider | 24 | 9 | 38% | +15% | à confirmer |
@@ -38,9 +38,9 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 
 | Segment | Sélections réglées | Gagnées | Taux | Rendement | Statut |
 |---|---|---|---|---|---|
-| moins de 1,50 | 323 | 220 | 68% | -10% | mesuré |
+| moins de 1,50 | 324 | 221 | 68% | -10% | mesuré |
 | 1,50 à 1,99 | 274 | 138 | 50% | -16% | mesuré |
-| 2,00 à 2,99 | 131 | 48 | 37% | -15% | mesuré |
+| 2,00 à 2,99 | 132 | 48 | 36% | -16% | mesuré |
 | 3,00 à 5,99 | 62 | 12 | 19% | -35% | à confirmer |
 
 ## Pays
@@ -53,9 +53,9 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 | Italie | 85 | 42 | 49% | -19% | à confirmer |
 | Angleterre | 84 | 50 | 60% | -4% | à confirmer |
 | Allemagne | 75 | 45 | 60% | -8% | à confirmer |
+| Autre | 19 | 12 | 63% | -16% | à confirmer |
 | Belgique | 18 | 9 | 50% | -3% | à confirmer |
 | Pays-Bas | 17 | 8 | 47% | -27% | à confirmer |
-| Autre | 17 | 11 | 65% | -14% | à confirmer |
 | Portugal | 6 | 6 | 100% | +29% | à confirmer |
 | Arkema (F) | 3 | 0 | 0% | -100% | à confirmer |
 | Grèce | 3 | 1 | 33% | -61% | à confirmer |
@@ -82,11 +82,11 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
 | LDC (F) | 12 | 7 | 58% | -15% | à confirmer |
 | D1 Pays-Bas | 11 | 4 | 36% | -34% | à confirmer |
 | EFL Cup | 9 | 7 | 78% | +36% | à confirmer |
+| Liga Portugal | 8 | 3 | 38% | -52% | à confirmer |
 | Coupe d'Italie | 6 | 0 | 0% | -100% | à confirmer |
 | Coupe Pays-Bas | 6 | 4 | 67% | -14% | à confirmer |
 | Cpe Portugal | 6 | 6 | 100% | +29% | à confirmer |
 | LaLiga 2 | 6 | 4 | 67% | -16% | à confirmer |
-| Liga Portugal | 6 | 2 | 33% | -58% | à confirmer |
 | D1 Arkema (F) | 3 | 0 | 0% | -100% | à confirmer |
 | Championship | 3 | 3 | 100% | +49% | à confirmer |
 | D1 Grèce | 3 | 1 | 33% | -61% | à confirmer |
