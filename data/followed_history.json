@@ -1,13 +1,4 @@
 {
- "1327417": {
-  "match": "Paris SG-Paris FC",
-  "home": "Paris SG",
-  "away": "Paris FC",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1797092100,
-  "fin_ts": 1797091800
- },
  "1327423": {
   "match": "Angers-Strasbourg",
   "home": "Angers",
