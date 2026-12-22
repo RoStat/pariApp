@@ -1,40 +1,4 @@
 {
- "1327423": {
-  "match": "Angers-Strasbourg",
-  "home": "Angers",
-  "away": "Strasbourg",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1797104700,
-  "fin_ts": 1797104400
- },
- "1327421": {
-  "match": "Brest-Troyes",
-  "home": "Brest",
-  "away": "Troyes",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1797104700,
-  "fin_ts": 1797104400
- },
- "1327424": {
-  "match": "Le Havre-Le Mans",
-  "home": "Le Havre",
-  "away": "Le Mans",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1797104700,
-  "fin_ts": 1797104400
- },
- "1327416": {
-  "match": "Nice-Lens",
-  "home": "Nice",
-  "away": "Lens",
-  "sport_key": "soccer_france_ligue_one",
-  "comp": "L1 McDonald's",
-  "start_ts": 1797104700,
-  "fin_ts": 1797104400
- },
  "1327419": {
   "match": "Lorient-Lille",
   "home": "Lorient",
