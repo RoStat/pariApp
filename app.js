@@ -19,6 +19,7 @@ const MAX_LEGS = 12;
 const TRJ = { "1N2": 0.843, DC: 0.901, OU25: 0.832, BTTS: 0.824, team_total: 0.83, buteur: 0.75, double: 0.70, decisif: 0.75, double_match: 0.80 };
 const TRJ_KEY = { fav: "1N2", outsider: "1N2", nul: "1N2", dc: "DC", total: "OU25", btts: "BTTS", buts_eq: "team_total", buteur: "buteur", double: "double", decisif: "decisif", double_match: "double_match" };
 const TYPES = { fav: "1N2", outsider: "Outsider", nul: "Nul", dc: "Dbl chance", buts_eq: "Buts équipe", total: "+/- 2,5", buteur: "Buteur", double: "Doublé", decisif: "Décisif", double_match: "Doublé match", btts: "2 marquent", mene2: "Gagne ou +2" };
+TRJ_KEY.mene2 = "1N2";
 // Libellé de marché tel qu'attendu par journal/tickets.csv et clv.py
 const MARKET_LIB = { fav: "1/N/2", outsider: "1/N/2", nul: "1/N/2", dc: "Double chance", total: "Plus/Moins 2,5", btts: "Les 2 équipes marquent", buts_eq: "Plus/Moins équipe", buteur: "Buteur", double: "Buteur 2 fois ou plus", decisif: "Joueur décisif", double_match: "Un doublé sera-t-il marqué ?" };
 
@@ -78,6 +79,7 @@ async function load() {
     S.offre = offre; S.summary = summary || {}; S.value = value || { rows: [], picks: [], min_value_pct: 3 }; S.claude = claude;
     prepare();
     S.claudeTickets = (claude?.tickets || []).filter(t => Array.isArray(t.legs) && t.legs.length).map(claudeTicket);
+    appliquerRemplacements();
     render(0);
   } catch (e) { S.loadError = e.message; render(0, "Impossible de lire l'offre relayée : " + e.message); }
 }
@@ -242,6 +244,71 @@ function claudeTicket(t) {
   const cote = t.cote ?? legs.reduce((p, l) => p * l.cote, 1);
   return { id: t.id, name: t.name || "Ticket", story: t.story || "", style: t.style, legs, cote, boost: t.boost || 0, gain: t.gain ?? 0, trj: t.trj ?? 0, rembourse: t.rembourse || 0, mise: t.mise ?? S.prefs.mise,
     deadline: t.deadline_ts ?? (t.deadline ? Date.parse(t.deadline) / 1000 : Math.min(...legs.map(l => S.byId[l.ev]?.fin_ts ?? legStart(l)))), link: t.link || linkFor(legs), key: keyFor(legs), checks: t.checks || {} };
+}
+// ---------- remplacement d'une sélection par l'utilisateur ----------
+// Toutes les sélections jouables d'un match (hors nul et paris joueur), lues dans l'offre relayée, sans les filtres du générateur.
+function optionsDuMatch(e) {
+  const out = []; const m = e.markets; const home = e.home, away = e.away;
+  const add = (type, label, mk, o, market) => { if (o && o.cote > 1) out.push({ ev: e.event_id, match: e.match, start_ts: e.start_ts, comp: e.comp, type, label, cote: +o.cote, mid: mk.market_id, pos: o.pos, player: null, market, pick: o.lib, value: null, isValue: false, why: "Choisi par toi" }); };
+  if (m["1N2"]) { const os = m["1N2"].outcomes; const h = os.find(o => o.lib === "1"), a = os.find(o => o.lib === "2");
+    if (h && a) { add(h.cote <= a.cote ? "fav" : "outsider", home + " gagne", m["1N2"], h, "1/N/2"); add(a.cote < h.cote ? "fav" : "outsider", away + " gagne", m["1N2"], a, "1/N/2"); } }
+  if (m.mene2) m.mene2.outcomes.forEach(o => add("mene2", o.lib + " gagne ou mène de 2 buts", m.mene2, o, "Equipe mène de 2 buts ou gagne"));
+  if (m.DC) m.DC.outcomes.forEach(o => add("dc", { "1/N": home + " ou nul", "N/2": away + " ou nul", "1/2": "Pas de nul" }[o.lib] || o.lib, m.DC, o, "Double chance"));
+  if (m.OU25) m.OU25.outcomes.forEach(o => add("total", /^Plus/.test(o.lib) ? "+2,5 buts dans le match" : "−2,5 buts dans le match", m.OU25, o, "Plus/Moins 2,5"));
+  if (m.BTTS) m.BTTS.outcomes.forEach(o => add("btts", o.lib === "Oui" ? "Les 2 équipes marquent" : "Une équipe ne marque pas", m.BTTS, o, "Les 2 équipes marquent"));
+  (m.team_totals || []).forEach(tt => { const p = tt.outcomes.find(o => /^Plus/.test(o.lib)); add("buts_eq", tt.team + " +" + tt.line + " buts", { market_id: tt.market_id }, p, "Plus/Moins " + tt.team); });
+  return out;
+}
+// 3 sélections du même match (marchés différents, cotes les plus proches) + 2 sur d'autres matchs absents du ticket.
+function remplacants(t, l) {
+  const now = nowS(); const proche = (a, b) => Math.abs(Math.log(a.cote / l.cote)) - Math.abs(Math.log(b.cote / l.cote));
+  const evs = (S.offre?.events || []).filter(e => e.fin_ts > now);
+  const e0 = evs.find(e => e.event_id === l.ev);
+  const meme = (e0 ? optionsDuMatch(e0) : []).filter(o => !(o.mid === l.mid && o.pos === l.pos)).sort(proche);
+  const pris = new Set(), a = [];
+  meme.forEach(o => { if (a.length < 3 && !pris.has(o.mid)) { pris.add(o.mid); a.push(o); } });
+  const dans = new Set(t.legs.map(x => x.ev));
+  const autres = evs.filter(e => !dans.has(e.event_id) && e.fin_ts > now + 15 * 60).flatMap(e => optionsDuMatch(e).filter(o => o.type === l.type).sort(proche).slice(0, 1)).sort(proche).slice(0, 2);
+  return { meme: a, autres };
+}
+// Recalcule cote, bonus, gain, TRJ, fermeture et lien d'un ticket après un remplacement (mise inchangée).
+function recalcule(t) {
+  t.legs.sort((x, y) => legStart(x) - legStart(y));
+  const cote = t.legs.reduce((p, l) => p * l.cote, 1); const boost = boostFor(t.legs); const b = S.offre.boost || {};
+  const bonus = Math.min(t.mise * (cote - 1) * boost, b.additional_winning_limit ?? Infinity);
+  t.cote = cote; t.boost = boost; t.gain = Math.min(t.mise * cote + bonus, b.max_win ?? Infinity);
+  t.trj = t.legs.reduce((p, l) => p * (TRJ[TRJ_KEY[l.type]] || 0.8), 1) * (1 + boost * (1 - 1 / cote));
+  const fin = (l) => (S.offre.events.find(e => e.event_id === l.ev) || {}).fin_ts ?? (legStart(l) - 300);
+  t.deadline = Math.min(...t.legs.map(fin)); t.link = linkFor(t.legs); t.key = keyFor(t.legs); t.rembourse = 0; t.modifie = true;
+}
+// Les remplacements restent sur ce téléphone, rangés par ticket d'origine, et sont rejoués au rechargement tant que le ticket existe.
+const rempl = () => ls.get("pariapp.remplacements", {});
+function remplacer(t, i, o) {
+  const r = rempl(); const k = t.key0 || t.key; (r[k] ||= {})[t.legs[i].mid0 || (t.legs[i].mid + ":" + t.legs[i].pos)] = o; ls.set("pariapp.remplacements", r);
+  o.mid0 = t.legs[i].mid0 || (t.legs[i].mid + ":" + t.legs[i].pos); t.key0 = k; t.legs[i] = o; recalcule(t);
+}
+function appliquerRemplacements() {
+  const r = rempl(); const now = nowS(); let garde = {};
+  S.claudeTickets.forEach(t => { const mine = r[t.key]; if (!mine) return; garde[t.key] = mine; t.key0 = t.key; let touche = false;
+    t.legs.forEach((l, i) => { const o = mine[l.mid + ":" + l.pos]; if (o && legStart(o) > now) { o.mid0 = l.mid + ":" + l.pos; t.legs[i] = o; touche = true; } });
+    if (touche) recalcule(t); });
+  ls.set("pariapp.remplacements", garde);
+}
+function annulerRemplacements(t) { const r = rempl(); delete r[t.key0 || t.key]; ls.set("pariapp.remplacements", r); load(); }
+function ouvrirRemplacement(t, i) {
+  const l = t.legs[i]; const { meme, autres } = remplacants(t, l);
+  const ligne = (o, j) => `<div class="ropt" data-j="${j}"><span class="m"><b>${esc(o.label)}</b><br><span class="mut small">${esc(o.match)} · ${hm(o.start_ts)}</span></span><span class="c">${fmt(o.cote)}</span></div>`;
+  const tous = [...meme, ...autres];
+  const box = el(`<div class="modal"><div class="mbox"><h2 style="margin:0 0 6px">Remplacer une sélection</h2>
+    <p class="small" style="margin:0 0 8px">Sélection actuelle : <b>${esc(l.label)}</b> (${fmt(l.cote)})<br><span class="mut">${esc(legMatch(l))}</span></p>
+    ${meme.length ? `<p class="mut small" style="margin:6px 0 2px">Sur le même match</p>` + meme.map((o, j) => ligne(o, j)).join("") : `<p class="mut small">Ce match n'est plus dans l'offre.</p>`}
+    ${autres.length ? `<p class="mut small" style="margin:8px 0 2px">Sur un autre match</p>` + autres.map((o, j) => ligne(o, meme.length + j)).join("") : ""}
+    <p class="mut small" style="margin:8px 0 0">La cote, le gain et le lien du ticket sont recalculés. Ton choix n'est pas vérifié contre les autres tickets, et le ticket modifié n'entre pas dans le suivi.</p>
+    <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="sm" id="rclose">Garder la sélection actuelle</button></div></div></div>`);
+  document.body.appendChild(box);
+  const fermer = () => box.remove();
+  box.onclick = (e) => { if (e.target === box) fermer(); }; box.querySelector("#rclose").onclick = fermer;
+  box.querySelectorAll(".ropt").forEach(r => r.onclick = () => { remplacer(t, i, tous[+r.dataset.j]); fermer(); render(STEP_CLAUDE); toast("Sélection remplacée"); });
 }
 const claudePlayable = () => S.claudeTickets.filter(t => t.deadline > nowS());   // jouable jusqu'à la fermeture réelle FDJ
 function regenTicket(i) {
@@ -486,7 +553,9 @@ function renderClaude(m) {
       ${dispo}<div class="legs"></div>
       ${off ? `<p class="closed">Match commencé : ce ticket n'est plus jouable, son lien ouvrirait un panier vide.</p>` : `<a class="open" href="${esc(t.link)}" target="_blank" rel="noopener">Ouvrir dans Parions Sport</a>`}
       <div class="row" style="margin-top:8px"><button class="sm" data-a="copy">Copier le lien</button>${contact().tel ? `<button class="sm" data-a="wa">Envoyer à ${esc(contact().nom)}</button>` : ""}</div></div>`);
-    t.legs.forEach(l => c.querySelector(".legs").appendChild(el(`<div class="leg"><span class="t">${TYPES[l.type] || esc(l.type)}</span><span class="m">${esc(legMatch(l))}${l.isValue ? ` <span class="badge">value +${fmt(l.value, 1)} %</span>` : ""}<br><span class="mut small">${esc(l.label)} · ${hm(legStart(l))}</span>${l.why ? `<br><span class="why">${esc(l.why)}</span>` : ""}</span><span class="c">${fmt(l.cote)}</span></div>`)));
+    t.legs.forEach(l => c.querySelector(".legs").appendChild(el(`<div class="leg"><span class="t">${TYPES[l.type] || esc(l.type)}</span><span class="m">${esc(legMatch(l))}${l.isValue ? ` <span class="badge">value +${fmt(l.value, 1)} %</span>` : ""}<br><span class="mut small">${esc(l.label)} · ${hm(legStart(l))}</span>${l.why ? `<br><span class="why">${esc(l.why)}</span>` : ""}${off ? "" : `<br><button class="sm rbtn" data-i="${t.legs.indexOf(l)}">Remplacement</button>`}</span><span class="c">${fmt(l.cote)}</span></div>`)));
+    c.querySelectorAll(".rbtn").forEach(b => b.onclick = () => ouvrirRemplacement(t, +b.dataset.i));
+    if (t.modifie) { const p = el(`<p class="small warn" style="margin:6px 0 0">Ticket modifié par toi : cote et gain recalculés ici, non vérifiés par Claude. <a href="#" class="rundo">Revenir au ticket d'origine</a></p>`); p.querySelector(".rundo").onclick = (e) => { e.preventDefault(); annulerRemplacements(t); }; c.querySelector(".legs").after(p); }
     c.querySelector("input").onchange = e => { setValidated(t, e.target.checked); c.classList.toggle("done", e.target.checked); if (e.target.checked && cap && spentThisWeek() > cap) toast("Plafond hebdomadaire dépassé"); };
     c.querySelector("[data-a=copy]").onclick = () => copy(t.link, "Lien copié");
     { const w = c.querySelector("[data-a=wa]"); if (w) w.onclick = () => envoyer(t); }

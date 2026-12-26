@@ -53,3 +53,8 @@ table.ko{width:100%;border-collapse:collapse;font-size:14px}table.ko td{padding:
 .strow{display:flex;gap:8px;height:26px;align-items:center;font-size:13px;border-bottom:1px dashed var(--line)}.strow:last-child{border:0}.strow .m{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.strow span:nth-child(2){flex:none;width:98px;text-align:right}.strow span:nth-child(3){flex:none;width:62px;text-align:right;font-weight:600}.strow.head{color:var(--mut);font-size:12px}
 .lecon{font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px dashed var(--line);max-height:64px;overflow:hidden}.lecon:last-of-type{border:0}
 .closed{text-align:center;border:1px dashed var(--bad);color:var(--bad);border-radius:10px;padding:10px;margin:8px 0 0;font-size:14px}
+.rbtn{margin-top:4px;padding:3px 9px;min-height:28px;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px;width:100%;max-width:720px;max-height:88vh;overflow:auto}
+.ropt{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;background:var(--chip)}
+.ropt .m{flex:1;min-width:0}.ropt .c{font-weight:700;font-variant-numeric:tabular-nums}
