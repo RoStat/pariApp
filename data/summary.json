@@ -1,12 +1,19 @@
 {
- "offer_created_at": "2026-12-26T15:53:40Z",
- "fetched_at": "2026-12-26T15:58:32Z",
+ "offer_created_at": "2026-12-26T16:20:16Z",
+ "fetched_at": "2026-12-26T16:28:31Z",
  "events_count": 50,
- "followed_count": 0,
- "next_followed_kickoffs": [],
+ "followed_count": 1,
+ "next_followed_kickoffs": [
+  {
+   "match": "Brest-Marseille",
+   "comp": "L1 McDonald's",
+   "start": "2027-01-02T16:00:00Z",
+   "fin": "2027-01-02T15:55:00Z"
+  }
+ ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-26T15:58:33Z",
+ "updated_at": "2026-12-26T16:28:32Z",
  "picks_count": 0,
  "value_rows": 110,
  "last_snapshot_at": "2026-12-17T19:50:10Z",
