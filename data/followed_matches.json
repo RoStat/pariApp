@@ -48,5 +48,15 @@
   "comp": "L1 McDonald's",
   "start_ts": 1798920000,
   "fin_ts": 1798919700
+ },
+ {
+  "event_id": 1330758,
+  "match": "Le Mans-Lyon",
+  "home": "Le Mans",
+  "away": "Lyon",
+  "sport_key": "soccer_france_ligue_one",
+  "comp": "L1 McDonald's",
+  "start_ts": 1798984800,
+  "fin_ts": 1798984500
  }
 ]
