@@ -58,5 +58,25 @@
   "comp": "L1 McDonald's",
   "start_ts": 1798984800,
   "fin_ts": 1798984500
+ },
+ {
+  "event_id": 1330762,
+  "match": "Lille-Strasbourg",
+  "home": "Lille",
+  "away": "Strasbourg",
+  "sport_key": "soccer_france_ligue_one",
+  "comp": "L1 McDonald's",
+  "start_ts": 1798992900,
+  "fin_ts": 1798992600
+ },
+ {
+  "event_id": 1330761,
+  "match": "Paris FC-Le Havre",
+  "home": "Paris FC",
+  "away": "Le Havre",
+  "sport_key": "soccer_france_ligue_one",
+  "comp": "L1 McDonald's",
+  "start_ts": 1798992900,
+  "fin_ts": 1798992600
  }
 ]
