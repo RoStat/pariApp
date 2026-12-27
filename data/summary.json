@@ -1,8 +1,8 @@
 {
- "offer_created_at": "2026-12-27T19:39:30Z",
- "fetched_at": "2026-12-27T19:41:58Z",
- "events_count": 50,
- "followed_count": 8,
+ "offer_created_at": "2026-12-27T20:06:05Z",
+ "fetched_at": "2026-12-27T20:11:58Z",
+ "events_count": 52,
+ "followed_count": 9,
  "next_followed_kickoffs": [
   {
    "match": "Brest-Marseille",
@@ -51,11 +51,17 @@
    "comp": "L1 McDonald's",
    "start": "2027-01-03T16:15:00Z",
    "fin": "2027-01-03T16:10:00Z"
+  },
+  {
+   "match": "Lens-Paris SG",
+   "comp": "L1 McDonald's",
+   "start": "2027-01-03T19:45:00Z",
+   "fin": "2027-01-03T19:40:00Z"
   }
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-27T19:41:59Z",
+ "updated_at": "2026-12-27T20:11:59Z",
  "picks_count": 0,
  "value_rows": 110,
  "last_snapshot_at": "2026-12-17T19:50:10Z",
@@ -73,5 +79,5 @@
  "suivi_tickets_regles": 190,
  "suivi_tickets_gagnes": 17,
  "suivi_selections_reglees": 960,
- "suivi_en_attente": 82
+ "suivi_en_attente": 78
 }

@@ -78,5 +78,15 @@
   "comp": "L1 McDonald's",
   "start_ts": 1798992900,
   "fin_ts": 1798992600
+ },
+ {
+  "event_id": 1330759,
+  "match": "Lens-Paris SG",
+  "home": "Lens",
+  "away": "Paris SG",
+  "sport_key": "soccer_france_ligue_one",
+  "comp": "L1 McDonald's",
+  "start_ts": 1799005500,
+  "fin_ts": 1799005200
  }
 ]
