@@ -1,7 +1,7 @@
 {
- "offer_created_at": "2026-12-30T17:46:37Z",
- "fetched_at": "2026-12-30T17:51:27Z",
- "events_count": 106,
+ "offer_created_at": "2026-12-30T18:16:47Z",
+ "fetched_at": "2026-12-30T18:21:26Z",
+ "events_count": 102,
  "followed_count": 9,
  "next_followed_kickoffs": [
   {
@@ -61,7 +61,7 @@
  ],
  "fetch_error": null,
  "last_error": null,
- "updated_at": "2026-12-30T17:51:32Z",
+ "updated_at": "2026-12-30T18:21:32Z",
  "picks_count": 0,
  "value_rows": 110,
  "last_snapshot_at": "2026-12-17T19:50:10Z",
@@ -79,5 +79,5 @@
  "suivi_tickets_regles": 208,
  "suivi_tickets_gagnes": 18,
  "suivi_selections_reglees": 1054,
- "suivi_en_attente": 124
+ "suivi_en_attente": 121
 }
