@@ -27,7 +27,7 @@ Pour chaque joueur envisagé (Buteur, Buteur 2 fois ou plus, Joueur décisif) :
 2. `offre.json > events[].avis` (texte Pronosoft : « privés de X, suspendu », « amoindris par les blessures de… »).
 3. Si le match n'est pas dans `dispo.json` (`status` ≠ `ok` ou non apparié) : une recherche web ciblée par match
    (« <équipe> compo probable <adversaire> » : L'Équipe, Maxifoot, Foot Mercato) pour confirmer que le joueur est dans le groupe et titulaire probable.
-4. Sans confirmation : pas de jambe joueur sur ce match. Remplacer par un marché équipe (buts équipe, +/−2,5, les 2 marquent).
+4. Sans confirmation : pas de jambe joueur sur ce match. Remplacer par un marché équipe (gagne ou mène de 2, double chance, les 2 marquent, +/−2,5).
 Noter chaque joueur écarté dans `exclusions` (match, joueur, raison, source).
 
 ## 3. Choisir les sélections
@@ -36,6 +36,11 @@ Règle de risque de Jtab (25/11/2026) : **pas de match nul, pas de doublé joueu
 - **Victoire d'une équipe : toujours jouer « mène de 2 buts ou gagne » (`mk: "mene2"`) à la place de « gagne » (`1N2`)** quand le marché
   existe pour le match (demande de Jtab, 15/12/2026) : payé si l'équipe gagne OU mène de 2 buts à un moment, pour une cote à peine
   plus basse (≈ 2 à 4 %). Le `1N2` sec ne sert que si `mene2` est absent du match. Vaut pour tous les tickets, gros gains compris.
+- **Peu de paris « buts d'une équipe » (+1,5 / +2,5) — décision de Jtab, 30/12/2026.** C'est le marché le plus joué et l'un des moins
+  rentables au suivi (431 sélections, −19 % par euro, contre −7 % pour « gagne ou mène de 2 »), sans référence Pinnacle. Tickets habituels et
+  couverture : **au plus 1 jambe « buts d'une équipe » par ticket** ; le reste en « gagne ou mène de 2 », double chance, victoire du favori,
+  les 2 marquent. Gros gains et versions allégées : **au plus la moitié des jambes** (§3 bis). Le vérificateur refuse le ticket sinon
+  (`config.json > tickets > max_jambes_buts_equipe` et `jackpots > part_max_buts_equipe`).
 - Jambes de base : favoris 1,15–1,80, double chance 1,15–1,65, buts équipe +1,5, +/−2,5 ≤ 1,75, les 2 marquent ≤ 1,80.
 - Jambes plus payées (1–2 par ticket, toujours ≤ 2,50) : favori court ou équipe en forme 1,80–2,50, buts équipe +2,5 d'un gros favori.
   Jamais de nul, jamais de doublé, jamais d'outsider au-delà de 2,50, même pour atteindre la fourchette de gains.
@@ -67,8 +72,12 @@ mise hors fourchette.
 - Règle de risque propre à ces deux tickets (décision de Jtab) : jambes jusqu'à **16,00**, **pas de nul, pas de doublé**, paris joueur
   toujours soumis au §2. Les autres tickets gardent la règle stricte (≤ 2,50, ni nul ni doublé).
 - **Le moins de jambes possible** (viser 5 à 8) : chaque jambe ajoute ~16 % de marge FDJ ; 12 jambes courtes rendent ~12 % de la mise,
-  6 jambes longues ~35 %. Prendre d'abord les sélections à meilleure `value_pct` du jour (outsiders, buts équipe +2,5, « une équipe ne marque pas »),
+  6 jambes longues ~35 %. Prendre d'abord les sélections à meilleure `value_pct` du jour (outsiders, « une équipe ne marque pas »),
   jamais sous −8 % quand le relevé Pinnacle du jour existe.
+- **Au plus la moitié des jambes en « buts d'une équipe »** (décision de Jtab, 30/12/2026, contrôlé par le vérificateur). Monter la cote
+  d'abord avec des victoires d'outsiders courts (cote 2 à 4, équipe en forme ou adversaire en crise d'après l'avis), puis des victoires de
+  favoris en « gagne ou mène de 2 » ; les « +2,5 buts » d'un gros favori ne viennent qu'en complément. Dire dans le compte rendu que ces
+  tickets passent encore plus rarement qu'avec des favoris qui marquent.
 - Une sélection par match ; aucune sélection incompatible avec un autre ticket (le vérificateur le refuse) ; ces deux tickets peuvent
   partager des matchs entre eux et avec les autres (pas de limite de matchs communs), mais varier les sélections entre les deux.
 - Périmètre trop mince pour atteindre une fourchette sous ces règles : ne pas forcer, ne livrer que ce qui est atteignable et le dire
@@ -81,9 +90,11 @@ Sous les deux tickets gros gain du passage, ajouter leurs deux versions allégé
 - `"style": "superjackpot_leger"` : gain entre **1 600 et 3 400 €**, viser environ **6 fois moins** que le gros gain 10 000–20 000 €.
 
 Même mise (1 à 3 €), mêmes règles de risque que les gros gains, fourchettes contrôlées par le vérificateur (`config.json > tickets > jackpots`).
-- Partir du gros gain correspondant, **mêmes matchs**, et alléger en exigeant moins de buts : « +2,5 buts » → « +1,5 but » ; « l'équipe gagne » →
-  « l'équipe marque deux fois » ou « gagne ou mène de 2 buts » ; « les 2 équipes marquent » → buts du seul favori. Ne changer que le nombre de
-  jambes nécessaire pour atteindre le rapport visé ; garder au moins 4 jambes à cote ≥ 1,20 pour le Combi Boosté.
+- Partir du gros gain correspondant, **mêmes matchs**, et alléger **d'abord sans passer par les buts d'une équipe** (décision de Jtab,
+  30/12/2026) : « l'équipe gagne » → « gagne ou mène de 2 buts » ou double chance (« l'équipe ou nul ») ; victoire d'un outsider → double
+  chance. En dernier recours seulement : « +2,5 buts » → « +1,5 but ». La version allégée reste soumise à la limite de la moitié des jambes
+  en « buts d'une équipe ». Ne changer que le nombre de jambes nécessaire pour atteindre le rapport visé ; garder au moins 4 jambes à
+  cote ≥ 1,20 pour le Combi Boosté.
 - Chaque jambe allégée doit rester compatible avec le gros gain d'origine et les autres tickets (contrôle de cohérence du vérificateur).
 - `story` et `why` disent ce qui a été allégé par rapport au gros gain. Nommer les tickets « Version allégée — … ».
 - Le ticket de couverture (§3 ter) couvre les quatre tickets : les deux gros gains et les deux versions allégées.

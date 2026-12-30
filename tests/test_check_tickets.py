@@ -15,6 +15,8 @@ VALUE = {"rows": [{"market_id": 101, "pos": 3, "value_pct": 4.2}]}
 RISK = {"cote_max_jambe": ct.T["cote_max_jambe"], "marches_interdits": list(ct.T.get("marches_interdits", []))}
 ct.T["cote_max_jambe"], ct.T["marches_interdits"] = 99, []
 JACKPOTS = json.loads(json.dumps(ct.T.get("jackpots", {})))
+BUTS_EQ = ct.T.get("max_jambes_buts_equipe")
+ct.T["max_jambes_buts_equipe"] = None   # neutralisé pour les autres tests, testé à part (TestButsEquipe)
 
 
 def run(tickets, dispo=DISPO, now=NOW):
@@ -191,6 +193,47 @@ class TestPlafondRisque(unittest.TestCase):
     def test_ticket_sobre_accepte(self):
         c, _ = run([{"name": "S", "legs": [{"event_id": 1, "mk": "1N2", "pick": "1"}, {"event_id": 2, "mk": "1N2", "pick": "1"}]}])
         self.assertEqual(c.errors, [])
+
+
+class TestButsEquipe(unittest.TestCase):
+    """Part des paris « buts d'une équipe » (décision de Jtab, 30/12/2026) : nombre maximal par ticket habituel, part maximale par gros gain."""
+    def setUp(self):
+        self.saved = (ct.T["max_jambes_buts_equipe"], ct.T.get("jackpots"))
+        ct.T["max_jambes_buts_equipe"] = 1
+        ct.T["jackpots"] = {"jackpot": {"gain_min": 0, "gain_max": 10**6, "mise_min": 1, "mise_max": 3, "cote_max_jambe": 99, "marches_interdits": [],
+                                        "max_jambes_buts_equipe": None, "part_max_buts_equipe": 0.5}}
+        self.offre = json.loads(json.dumps(OFFRE))   # le jeu d'essai n'a qu'un marché « buts d'une équipe » : on en ajoute un au match 2
+        e2 = next(e for e in self.offre["events"] if e["event_id"] == 2)
+        e2["markets"]["team_totals"] = [{"team": e2["home"], "line": "1,5", "market_id": 905,
+                                         "outcomes": [{"pos": 1, "lib": "Plus 1,5", "cote": 1.7}, {"pos": 2, "lib": "Moins 1,5", "cote": 2.0}]}]
+        self.tt1 = {"event_id": 1, "mk": "team_total", "team": "Toulouse", "line": "1,5", "pick": "Plus"}
+        self.tt2 = {"event_id": 2, "mk": "team_total", "team": e2["home"], "line": "1,5", "pick": "Plus"}
+        self.v2 = {"event_id": 2, "mk": "1N2", "pick": "1"}
+
+    def tearDown(self):
+        ct.T["max_jambes_buts_equipe"], ct.T["jackpots"] = self.saved
+
+    def go(self, ticket):
+        c = ct.Checker(NOW, offre=self.offre, value=VALUE, dispo=DISPO)
+        c.run({"params": {"nb": 2, "mise": 3, "gmin": 30, "gmax": 2000}, "tickets": [ticket]})
+        return [e for e in c.errors if "buts d'une équipe" in e], c.errors
+
+    def test_config_reelle(self):
+        self.assertEqual(BUTS_EQ, 1)
+        for j in JACKPOTS.values():
+            self.assertIsNone(j["max_jambes_buts_equipe"]); self.assertEqual(j["part_max_buts_equipe"], 0.5)
+
+    def test_ticket_habituel_deux_refuses_un_accepte(self):
+        be, tout = self.go({"name": "H", "legs": [self.tt1, self.tt2]})
+        self.assertEqual(len(be), 1, tout); self.assertIn("> 1", be[0])
+        be, tout = self.go({"name": "H", "legs": [self.tt1, self.v2]})
+        self.assertEqual(tout, [])
+
+    def test_gros_gain_moitie_acceptee_au_dela_refuse(self):
+        be, tout = self.go({"name": "J", "style": "jackpot", "mise": 3, "legs": [self.tt1, self.v2]})
+        self.assertEqual(tout, [])
+        be, tout = self.go({"name": "J", "style": "jackpot", "mise": 3, "legs": [self.tt1, self.tt2]})
+        self.assertEqual(len(be), 1, tout); self.assertIn("part_max_buts_equipe", be[0])
 
 
 if __name__ == "__main__":

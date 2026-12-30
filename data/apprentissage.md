@@ -125,7 +125,9 @@ Rendement = gain moyen par euro si chaque sélection était jouée seule (0 % = 
    −30 % par euro contre −11 % pour les victoires de favoris (137 sélections) et une marge FDJ attendue d'environ −16 %. L'écart est d'environ
    deux écarts-types : suspect, pas prouvé. Ce marché n'a par ailleurs aucune référence Pinnacle dans l'outil, donc aucune façon de voir si
    la cote est mal payée. Proposition : au plus 1 jambe « buts d'une équipe » par ticket habituel, à réévaluer à 300 sélections.
-   Décision de Jtab : _en attente_.
+   Décision de Jtab : **appliquée le 30/12/2026**, élargie : au plus 1 jambe par ticket habituel, au plus la moitié des jambes dans les gros gains
+   et les versions allégées, et allègement par « gagne ou mène de 2 » ou double chance plutôt que par « +1,5 but ». Au 30/12 : 431 sélections,
+   −19 % par euro. À réévaluer quand 100 sélections « gagne ou mène de 2 » de plus seront réglées.
 2. **Raccourcir les tickets habituels** (proposée le 16/12/2026, non appliquée). Une sélection passe une fois sur deux (231/458) : un ticket de
    6 sélections passe donc environ 1,6 % du temps, et aucun des 53 tickets « mélange » ou « safe » réglés n'a gagné. Les 4 tickets gagnés sont
    tous des « disciplinés » de 2 à 3 sélections. Proposition : tickets habituels de 2 à 4 sélections. Décision de Jtab : _en attente_.

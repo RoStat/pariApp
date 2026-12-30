@@ -249,6 +249,13 @@ class Checker:
                         self.errors.append(f"[{name}] : « {l['label']} » couvre « {u['leg']['label']} » du ticket {u['ticket']} ({l['match']})")
                         self.rejets.append({"match": l["match"], "event_id": l["event_id"], "raison": "sélections opposées",
                                             "selections": [{"ticket": name, "label": l["label"], "cote": l["cote"]}, {"ticket": u["ticket"], "label": u["leg"]["label"], "cote": u["leg"]["cote"]}]})
+            # Part des paris « buts d'une équipe » (décision de Jtab, 30/12/2026) : nombre maximal par ticket habituel, part maximale par ticket gros gain.
+            n_be = sum(1 for l in legs if l["mk"] == "team_total")
+            mx, part = R.get("max_jambes_buts_equipe"), R.get("part_max_buts_equipe")
+            if mx is not None and n_be > mx:
+                self.errors.append(f"[{name}] : {n_be} sélections « buts d'une équipe » > {mx} (config.json > tickets > max_jambes_buts_equipe)")
+            if part is not None and n_be > part * len(legs) + 1e-9:
+                self.errors.append(f"[{name}] : {n_be} sélections « buts d'une équipe » sur {len(legs)}, plus de {part:.0%} (part_max_buts_equipe)")
             dispo_status = "ok"
             for l in legs:
                 s = self.check_dispo(l, f"[{name}]")
