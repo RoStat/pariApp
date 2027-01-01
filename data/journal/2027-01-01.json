@@ -1,0 +1,63 @@
+{
+ "date": "2027-01-01",
+ "propositions": [
+  {
+   "cle": "37593306:3|37607010:1",
+   "propose_le": "2027-01-01T16:27:48Z",
+   "ticket": "Duo du Nouvel An",
+   "style": "discipline",
+   "mise": 3.0,
+   "cote": 3.6,
+   "gain": 10.8,
+   "deadline": "2027-01-01T17:25:00Z",
+   "offre_du": "2027-01-01T16:05:51Z",
+   "selections": [
+    {
+     "event_id": 1334753,
+     "match": "Burnley-Sheffield Utd",
+     "home": "Burnley",
+     "away": "Sheffield Utd",
+     "pays": "Autre",
+     "competition": "Championship",
+     "coup_d_envoi": "2027-01-01T17:30:00Z",
+     "mk": "mene2",
+     "marche": "Equipe mène de 2 buts ou gagne",
+     "selection": "Sheffield Utd gagne ou mène de 2 buts",
+     "pick": "Sheffield Utd",
+     "type": "mene2",
+     "cote": 2.0,
+     "market_id": 37593306,
+     "pos": 3,
+     "equipe": null,
+     "ligne": null,
+     "cote_equipe": null,
+     "joueur": null,
+     "opportunite": false
+    },
+    {
+     "event_id": 1331649,
+     "match": "Leeds Utd-Everton",
+     "home": "Leeds Utd",
+     "away": "Everton",
+     "pays": "Angleterre",
+     "competition": "Premier League",
+     "coup_d_envoi": "2027-01-01T20:00:00Z",
+     "mk": "mene2",
+     "marche": "Equipe mène de 2 buts ou gagne",
+     "selection": "Leeds Utd gagne ou mène de 2 buts",
+     "pick": "Leeds Utd",
+     "type": "mene2",
+     "cote": 1.8,
+     "market_id": 37607010,
+     "pos": 1,
+     "equipe": null,
+     "ligne": null,
+     "cote_equipe": null,
+     "joueur": null,
+     "opportunite": false
+    }
+   ]
+  }
+ ],
+ "rejets": []
+}
