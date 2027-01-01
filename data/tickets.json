@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T16:27:41Z",
- "offer_created_at": "2026-12-31T15:54:56Z",
+ "generated_at": "2027-01-01T16:27:48Z",
+ "offer_created_at": "2027-01-01T16:05:51Z",
  "author": "claude",
  "params": {
   "nb": 5,
@@ -9,16 +9,91 @@
   "gmax": 2000
  },
  "notes": [
-  "Jeudi 31/12 : aucun ticket ce soir. Un seul match jouable avant demain 05h00 (Auckland FC–Adelaide, coup d'envoi à 05h00 Paris) et Al Ittihad–Al Taawon ferme dans moins de 45 min : il faut au moins deux matchs pour un combiné.",
-  "Prochains matchs : vendredi 1er janvier à partir de 13h30 Paris (Millwall–Wolverhampton, puis Arabie saoudite et pays de Galles)."
+  "Vendredi 1er janvier : 2 matchs seulement ce soir (Burnley–Sheffield Utd, Leeds–Everton). Un seul ticket de 2 sélections ; aucun gros gain, aucune version allégée, aucune couverture : inatteignables avec 2 matchs, je n'ai pas forcé.",
+  "Aucune comparaison Pinnacle du jour (dernier relevé le 17/12). Aucun pari joueur : compositions non vérifiables (dispo en erreur).",
+  "Ticket sous la fourchette 200–2 000 € : règle de risque prioritaire."
  ],
  "exclusions": [],
  "rejets": [],
- "tickets": [],
+ "tickets": [
+  {
+   "id": "2027-01-01-1",
+   "name": "Duo du Nouvel An",
+   "style": "discipline",
+   "story": "Les deux matchs du soir, deux favoris en « gagne ou mène de 2 buts ».",
+   "legs": [
+    {
+     "event_id": 1334753,
+     "match": "Burnley-Sheffield Utd",
+     "comp": "Championship",
+     "start": "2027-01-01T17:30:00Z",
+     "start_ts": 1798824600,
+     "fin_ts": 1798824300,
+     "mk": "mene2",
+     "market": "Equipe mène de 2 buts ou gagne",
+     "pick": "Sheffield Utd",
+     "type": "mene2",
+     "label": "Sheffield Utd gagne ou mène de 2 buts",
+     "market_id": 37593306,
+     "pos": 3,
+     "cote": 2.0,
+     "player": null,
+     "team": null,
+     "line": null,
+     "side": null,
+     "home": "Burnley",
+     "away": "Sheffield Utd",
+     "comp_id": 45458,
+     "value_pct": null,
+     "why": "Burnley : pire défense (45 buts encaissés), aucun succès à domicile cette saison ; Sheffield 9e, Pronosoft 1-2"
+    },
+    {
+     "event_id": 1331649,
+     "match": "Leeds Utd-Everton",
+     "comp": "Premier League",
+     "start": "2027-01-01T20:00:00Z",
+     "start_ts": 1798833600,
+     "fin_ts": 1798833300,
+     "mk": "mene2",
+     "market": "Equipe mène de 2 buts ou gagne",
+     "pick": "Leeds Utd",
+     "type": "mene2",
+     "label": "Leeds Utd gagne ou mène de 2 buts",
+     "market_id": 37607010,
+     "pos": 1,
+     "cote": 1.8,
+     "player": null,
+     "team": null,
+     "line": null,
+     "side": null,
+     "home": "Leeds Utd",
+     "away": "Everton",
+     "comp_id": 45457,
+     "value_pct": null,
+     "why": "Leeds 5e, 2e meilleure défense (14 buts encaissés), Pronosoft 2-0"
+    }
+   ],
+   "cote": 3.6,
+   "mise": 3.0,
+   "gain": 10.8,
+   "boost": 0.0,
+   "trj": 0.711,
+   "deadline": "2027-01-01T17:25:00Z",
+   "deadline_ts": 1798824300,
+   "couvre": null,
+   "link": "https://33xb.adj.st/betslip?bet_type=1&market_id=37593306,3&market_id=37607010,1&adj_t=1toqzbnl&pr=0",
+   "key": "37593306:3|37607010:1",
+   "checks": {
+    "one_per_match": true,
+    "no_hedge": true,
+    "dispo": "ok"
+   }
+  }
+ ],
  "check": {
   "ok": true,
   "errors": [],
   "warnings": [],
-  "checked_at": "2026-12-31T16:27:41Z"
+  "checked_at": "2027-01-01T16:27:48Z"
  }
 }
