@@ -294,7 +294,7 @@ function appliquerRemplacements() {
     if (touche) recalcule(t); });
   ls.set("pariapp.remplacements", garde);
 }
-function annulerRemplacements(t) { const r = rempl(); delete r[t.key0 || t.key]; ls.set("pariapp.remplacements", r); load(); }
+function annulerRemplacements(t) { const r = rempl(); delete r[t.key0 || t.key]; ls.set("pariapp.remplacements", r); const k = t.key0 || t.key; load().then(() => { if (S.claudeTickets.length) { S.focus = { k }; render(STEP_CLAUDE); } }); }
 function ouvrirRemplacement(t, i) {
   const l = t.legs[i]; const { meme, autres } = remplacants(t, l);
   const ligne = (o, j) => `<div class="ropt" data-j="${j}"><span class="m"><b>${esc(o.label)}</b><br><span class="mut small">${esc(o.match)} · ${hm(o.start_ts)}</span></span><span class="c">${fmt(o.cote)}</span></div>`;
@@ -308,7 +308,7 @@ function ouvrirRemplacement(t, i) {
   document.body.appendChild(box);
   const fermer = () => box.remove();
   box.onclick = (e) => { if (e.target === box) fermer(); }; box.querySelector("#rclose").onclick = fermer;
-  box.querySelectorAll(".ropt").forEach(r => r.onclick = () => { remplacer(t, i, tous[+r.dataset.j]); fermer(); render(STEP_CLAUDE); toast("Sélection remplacée"); });
+  box.querySelectorAll(".ropt").forEach(r => r.onclick = () => { const o = tous[+r.dataset.j]; remplacer(t, i, o); fermer(); S.focus = { k: t.key0, sel: o.mid + ":" + o.pos }; render(STEP_CLAUDE); toast("Sélection remplacée"); });
 }
 const claudePlayable = () => S.claudeTickets.filter(t => t.deadline > nowS());   // jouable jusqu'à la fermeture réelle FDJ
 function regenTicket(i) {
@@ -533,7 +533,13 @@ function render(step, msg) {
   }
   if (step === STEP_CLAUDE) renderClaude(m);
   if (step === STEP_SUIVI) renderSuivi(m);
-  window.scrollTo(0, 0);
+  // Après un remplacement, on revient sur la sélection changée (S.focus) au lieu de remonter en haut de page.
+  const f = S.focus; S.focus = null;
+  const carte = f && [...document.querySelectorAll(".ticket")].find(c => c.dataset.k === f.k);
+  const cible = carte && ([...carte.querySelectorAll(".leg")].find(x => x.dataset.sel === f.sel) || carte);
+  if (!cible) { window.scrollTo(0, 0); return; }
+  cible.scrollIntoView({ block: "center" });
+  if (cible !== carte) { cible.classList.add("flash"); setTimeout(() => cible.classList.remove("flash"), 2500); }
 }
 // Écran « Tickets du jour » : même présentation que l'étape 5, sans régénération ni retrait de jambe (tickets vérifiés côté serveur).
 function renderClaude(m) {
@@ -547,13 +553,13 @@ function renderClaude(m) {
   [...S.claudeTickets].sort((a, b) => (a.deadline <= now) - (b.deadline <= now)).forEach(t => {
     const done = isValidated(t.key); const off = t.deadline <= now; const late = !off && t.deadline <= limit;   // jamais grisé, lien toujours cliquable
     const dispo = t.checks.dispo === "warn" ? `<p class="small warn" style="margin:4px 0 0">Disponibilité d'un joueur à vérifier.</p>` : t.checks.dispo === "unknown" ? `<p class="mut small" style="margin:4px 0 0">Disponibilité des joueurs non vérifiée.</p>` : "";
-    const c = el(`<div class="card ticket ${done ? 'done' : ''}"><div class="row between"><h2 style="margin:0">${esc(t.name)}</h2><label class="small row" style="gap:6px"><input type="checkbox" ${done ? 'checked' : ''} style="width:22px;height:22px;margin:0"> validé</label></div>
+    const c = el(`<div class="card ticket ${done ? 'done' : ''}" data-k="${esc(t.key0 || t.key)}"><div class="row between"><h2 style="margin:0">${esc(t.name)}</h2><label class="small row" style="gap:6px"><input type="checkbox" ${done ? 'checked' : ''} style="width:22px;height:22px;margin:0"> validé</label></div>
       ${t.story ? `<p class="story">${esc(t.story)}</p>` : ""}${t.rembourse ? `<p class="small ok" style="margin:2px 0">Couverture : s'il passe, rembourse ${fmt(t.rembourse)} € de mises osées.</p>` : ""}
       <div class="kpi"><span>Cote <b>${fmt(t.cote)}</b>${t.boost ? ` <span class="ok">+${fmt(t.boost * 100, 0)} %</span>` : ""}</span><span>Gain <b>${fmt(t.gain)} €</b> pour ${fmt(t.mise)} €</span><span title="Retour théorique au joueur de ce ticket, calculé côté serveur">TRJ <b class="${t.trj < 0.5 ? 'bad' : t.trj < 0.7 ? 'warn' : ''}">${pct(t.trj)}</b></span><span class="${off || late ? 'bad' : ''}">${off ? `fermé depuis <b>${hm(t.deadline)}</b>` : `avant <b>${hm(t.deadline)}</b>`}</span></div>
       ${dispo}<div class="legs"></div>
       ${off ? `<p class="closed">Match commencé : ce ticket n'est plus jouable, son lien ouvrirait un panier vide.</p>` : `<a class="open" href="${esc(t.link)}" target="_blank" rel="noopener">Ouvrir dans Parions Sport</a>`}
       <div class="row" style="margin-top:8px"><button class="sm" data-a="copy">Copier le lien</button>${contact().tel ? `<button class="sm" data-a="wa">Envoyer à ${esc(contact().nom)}</button>` : ""}</div></div>`);
-    t.legs.forEach(l => c.querySelector(".legs").appendChild(el(`<div class="leg"><span class="t">${TYPES[l.type] || esc(l.type)}</span><span class="m">${esc(legMatch(l))}${l.isValue ? ` <span class="badge">value +${fmt(l.value, 1)} %</span>` : ""}<br><span class="mut small">${esc(l.label)} · ${hm(legStart(l))}</span>${l.why ? `<br><span class="why">${esc(l.why)}</span>` : ""}${off ? "" : `<br><button class="sm rbtn" data-i="${t.legs.indexOf(l)}">Remplacement</button>`}</span><span class="c">${fmt(l.cote)}</span></div>`)));
+    t.legs.forEach(l => c.querySelector(".legs").appendChild(el(`<div class="leg" data-sel="${esc(l.mid + ":" + l.pos)}"><span class="t">${TYPES[l.type] || esc(l.type)}</span><span class="m">${esc(legMatch(l))}${l.isValue ? ` <span class="badge">value +${fmt(l.value, 1)} %</span>` : ""}<br><span class="mut small">${esc(l.label)} · ${hm(legStart(l))}</span>${l.why ? `<br><span class="why">${esc(l.why)}</span>` : ""}${off ? "" : `<br><button class="sm rbtn" data-i="${t.legs.indexOf(l)}">Remplacement</button>`}</span><span class="c">${fmt(l.cote)}</span></div>`)));
     c.querySelectorAll(".rbtn").forEach(b => b.onclick = () => ouvrirRemplacement(t, +b.dataset.i));
     if (t.modifie) { const p = el(`<p class="small warn" style="margin:6px 0 0">Ticket modifié par toi : cote et gain recalculés ici, non vérifiés par Claude. <a href="#" class="rundo">Revenir au ticket d'origine</a></p>`); p.querySelector(".rundo").onclick = (e) => { e.preventDefault(); annulerRemplacements(t); }; c.querySelector(".legs").after(p); }
     c.querySelector("input").onchange = e => { setValidated(t, e.target.checked); c.classList.toggle("done", e.target.checked); if (e.target.checked && cap && spentThisWeek() > cap) toast("Plafond hebdomadaire dépassé"); };

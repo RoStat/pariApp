@@ -58,3 +58,6 @@ table.ko{width:100%;border-collapse:collapse;font-size:14px}table.ko td{padding:
 .mbox{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px;width:100%;max-width:720px;max-height:88vh;overflow:auto}
 .ropt{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;background:var(--chip)}
 .ropt .m{flex:1;min-width:0}.ropt .c{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* sélection que l'on vient de remplacer : surlignée 2,5 s */
+.leg.flash { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; transition: outline-color .4s; }
