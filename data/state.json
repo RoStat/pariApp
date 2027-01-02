@@ -8,12 +8,13 @@
   "plan_error": "API-Football : plan: Free plans do not have access to this season, try from 2023 to 2025. \u2014 source indisponible : l'agent compositeur se rabat sur l'avis Pronosoft et une recherche web"
  },
  "usage": {
-  "remaining": 498,
-  "used": 2,
+  "remaining": 496,
+  "used": 4,
   "last": 2
  },
  "last_error": null,
  "done": {
-  "soccer_france_ligue_one|1798905600|pre": "2027-01-02T14:40:05Z"
+  "soccer_france_ligue_one|1798905600|pre": "2027-01-02T14:40:05Z",
+  "soccer_france_ligue_one|1798905600|close": "2027-01-02T15:50:04Z"
  }
 }
